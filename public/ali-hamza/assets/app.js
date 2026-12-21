@@ -66,11 +66,20 @@ Object.assign(translations.ar, {
   ecoGreenSolutionsDesc: "مزود لحلول الطاقة المستدامة والحلول الصديقة للبيئة.",
 });
 
-function setLanguage(lang){const dict=translations[lang]||translations.en;document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(dict[key])el.textContent=dict[key]});const toggle=document.getElementById("langToggle");if(toggle)toggle.textContent=lang==="en"?"العربية":"English";try{localStorage.setItem("aliPortfolioLanguage",lang)}catch(e){}}
+function setLanguage(lang){const dict=translations[lang]||translations.en;document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i18n]").forEach(el=>{if(el.dataset.i18nOriginal===undefined)el.dataset.i18nOriginal=el.innerHTML;const key=el.dataset.i18n;if(lang==="en"){el.innerHTML=el.dataset.i18nOriginal;return}if(dict[key])el.textContent=dict[key]});const toggle=document.getElementById("langToggle");if(toggle)toggle.textContent=lang==="en"?"العربية":"English";try{localStorage.setItem("aliPortfolioLanguage",lang)}catch(e){}}
 const root=document.documentElement;
+const themeToggle=document.getElementById("themeToggle");
+function setTheme(theme){root.dataset.theme=theme;if(themeToggle)themeToggle.textContent=theme==="dark"?"☼":"☾";const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=theme==="dark"?"#0a1012":"#f4f2ec"}
+try{const saved=localStorage.getItem("aliPortfolioTheme");if(saved==="light"||saved==="dark")setTheme(saved)}catch(e){}
 document.getElementById("langToggle")?.addEventListener("click",()=>setLanguage(root.lang==="en"?"ar":"en"));
-document.getElementById("themeToggle")?.addEventListener("click",()=>{const next=root.dataset.theme==="dark"?"light":"dark";root.dataset.theme=next;document.getElementById("themeToggle").textContent=next==="dark"?"☼":"☾";try{localStorage.setItem("aliPortfolioTheme",next)}catch(e){}});
-document.querySelectorAll("[data-career]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("[data-career]").forEach(b=>b.classList.toggle("active",b===btn));document.getElementById("techTimeline").hidden=btn.dataset.career!=="tech";document.getElementById("opsTimeline").hidden=btn.dataset.career!=="ops"}));
-document.getElementById("menuToggle")?.addEventListener("click",()=>document.querySelector(".sidebar")?.classList.toggle("open"));
-document.querySelectorAll(".side-nav a").forEach(a=>a.addEventListener("click",()=>{document.querySelectorAll(".side-nav a").forEach(x=>x.classList.toggle("active",x===a));document.querySelector(".sidebar")?.classList.remove("open")}));
+themeToggle?.addEventListener("click",()=>{const next=root.dataset.theme==="dark"?"light":"dark";setTheme(next);try{localStorage.setItem("aliPortfolioTheme",next)}catch(e){}});
+const nav=document.querySelector(".sidebar"),menuToggle=document.getElementById("menuToggle");
+function setMenu(open){nav?.classList.toggle("open",open);menuToggle?.setAttribute("aria-expanded",String(open));if(menuToggle){menuToggle.textContent=open?"✕":"☰";menuToggle.setAttribute("aria-label",open?"Close menu":"Open menu")}}
+menuToggle?.addEventListener("click",()=>setMenu(!nav?.classList.contains("open")));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nav?.classList.contains("open")){setMenu(false);menuToggle?.focus()}});
+document.addEventListener("click",e=>{if(nav?.classList.contains("open")&&!nav.contains(e.target)&&!menuToggle?.contains(e.target))setMenu(false)});
+const navLinks=[...document.querySelectorAll(".side-nav a")];
+function setActive(id){navLinks.forEach(a=>{const on=a.getAttribute("href")==="#"+id;a.classList.toggle("active",on);if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")})}
+navLinks.forEach(a=>a.addEventListener("click",()=>{setActive(a.getAttribute("href").slice(1));setMenu(false)}));
+if("IntersectionObserver" in window){const targets=navLinks.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);const io=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting)setActive(entry.target.id)})},{rootMargin:"-35% 0px -60% 0px"});targets.forEach(t=>io.observe(t))}
 try{const lang=localStorage.getItem("aliPortfolioLanguage");if(lang==="ar")setLanguage("ar");}catch(e){}

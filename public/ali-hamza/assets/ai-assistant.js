@@ -1,7 +1,7 @@
 
 (()=>{
 const $=id=>document.getElementById(id);
-const launcher=$('aiRecruitLauncher'),panel=$('aiRecruitPanel'),close=$('aiRecruitClose'),form=$('aiRecruitForm'),input=$('aiRecruitInput'),messages=$('aiRecruitMessages'),send=$('aiRecruitSend'),booking=$('aiRecruitBooking'),bookToggle=$('aiRecruitBookToggle'),bookForm=$('aiRecruitBookForm'),dateInput=$('aiInterviewDate'),slotSelect=$('aiInterviewSlot'),bookStatus=$('aiRecruitBookStatus'),quick=$('aiRecruitQuick');
+const launcher=$('aiRecruitLauncher'),panel=$('aiRecruitPanel'),close=$('aiRecruitClose'),form=$('aiRecruitForm'),input=$('aiRecruitInput'),messages=$('aiRecruitMessages'),send=$('aiRecruitSend'),booking=$('aiRecruitBooking'),bookToggle=$('aiRecruitBookToggle'),bookForm=$('aiRecruitBookForm')||$('aiRecruitBooking'),dateInput=$('aiInterviewDate'),slotSelect=$('aiInterviewSlot'),bookStatus=$('aiRecruitBookStatus'),quick=$('aiRecruitQuick');
 if(!launcher||!panel)return;
 let history=[],calendarReady=false,busy=false;
 function addMessage(role,text){const node=document.createElement('div');node.className='ai-recruit-msg '+role;node.textContent=text;messages.append(node);messages.scrollTop=messages.scrollHeight;}
