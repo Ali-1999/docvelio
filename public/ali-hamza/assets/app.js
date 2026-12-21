@@ -1,86 +1,100 @@
-const translations={
-en:{
-roleShort:"Software Engineer",menu:"MENU",overview:"Overview",about:"About me",experience:"Experience",skills:"Tech stack",projects:"Projects",education:"Education",certifications:"Certificates",contact:"Contact",based:"Based in Riyadh",portfolio:"Personal Portfolio",dashboard:"Dashboard",available:"Available for opportunities",introEyebrow:"SOFTWARE ENGINEERING · WEB DEVELOPMENT",hello:"Hello, I'm",heroRole:"Full Stack Developer | Software Engineer",heroText:"I build fast, SEO-ready websites and online stores with PHP, WordPress and JavaScript. Building and maintaining web platforms since 2022, from CodeIgniter applications to WooCommerce stores, for teams and clients in Pakistan, the UK and Canada.",viewWork:"Explore my work",profileCard:"PROFILE CARD",profileSub:"Software Engineer & Digital Builder",openTo:"Open to opportunities",yearsScope:"Professional roles",techSkills:"Technologies & platforms",portfolioProjects:"Portfolio projects",riyadh:"Riyadh",currentLocation:"Current location",career:"CAREER",experienceTitle:"Experience",technologyCareer:"Technology",operationsCareer:"Operations",capabilities:"CAPABILITIES",skillsTitle:"Technology ecosystem",skillsNote:"Tools used across professional work",frontendDesc:"Interfaces & responsive web",backendDesc:"Application logic & storage",cmsDesc:"Content and online stores",cloudDesc:"Deployment and business systems",analyticsDesc:"Measurement and design tools",portfolioWork:"PORTFOLIO",projectsTitle:"Selected projects",docvelioDesc:"What it is: Free browser-based PDF, Word and image tools, with no installation required. My role: Built and launched the platform, including its tool pages and SEO structure. Stack: JavaScript, Cloudflare, SEO.",applinovoDesc:"What it is: An online store where customers can browse products by brand and model. My role: Developed and customised the store experience, catalogue structure and administration workflows. Stack: WordPress, WooCommerce, PHP, MySQL.",asanDesc:"What it is: An education website for programme discovery and student enquiries. My role: Website development and presentation of programme and enquiry information. Stack: WordPress, forms, SEO.",learning:"LEARNING",educationTitle:"Education",completed:"COMPLETED",certTitle:"Coursera certificates",connect:"CONNECT",contactTitle:"Let's talk about your next hire or project.",contactText:"I reply within 24 hours. The quickest way to reach me is WhatsApp or a booked interview.",footerText:"Designed with purpose · Riyadh, Saudi Arabia"
-},
-ar:{
-roleShort:"مهندس برمجيات",menu:"القائمة",overview:"نظرة عامة",about:"نبذة عني",experience:"الخبرات",skills:"المهارات التقنية",projects:"المشاريع",education:"التعليم",certifications:"الشهادات",contact:"تواصل",based:"مقيم في الرياض",portfolio:"الملف الشخصي",dashboard:"لوحة المعلومات",available:"متاح للفرص المهنية",introEyebrow:"هندسة البرمجيات · تطوير الويب",hello:"مرحباً، أنا",heroRole:"مطور Full Stack | مهندس برمجيات",heroText:"أعمل على تطوير وإدارة تجارب الويب العملية ومنصات التجارة الإلكترونية وسير العمل الرقمي، من خلال تطوير الواجهات وتطبيقات PHP وأنظمة إدارة المحتوى والتكاملات والعمليات التقنية.",viewWork:"استكشف أعمالي",profileCard:"بطاقة الملف الشخصي",profileSub:"مهندس برمجيات وبناء حلول رقمية",openTo:"متاح للفرص المهنية",yearsScope:"أدوار مهنية",techSkills:"تقنيات ومنصات",portfolioProjects:"مشاريع في الملف الشخصي",riyadh:"الرياض",currentLocation:"الموقع الحالي",career:"المسار المهني",experienceTitle:"الخبرات والمسيرة المهنية",technologyCareer:"التقنية",operationsCareer:"العمليات",capabilities:"المهارات",skillsTitle:"المنظومة التقنية",skillsNote:"أدوات مستخدمة في العمل المهني",frontendDesc:"واجهات الويب والتصميم المتجاوب",backendDesc:"منطق التطبيقات وقواعد البيانات",cmsDesc:"إدارة المحتوى والمتاجر الإلكترونية",cloudDesc:"النشر والأنظمة التشغيلية",analyticsDesc:"التحليلات وأدوات التصميم",portfolioWork:"الأعمال",projectsTitle:"مشاريع مختارة",docvelioDesc:"منصة إنتاجية تعمل عبر المتصفح وتضم أدوات للمستندات وصفحات محسّنة لمحركات البحث وتجربة استخدام متجاوبة.",applinovoDesc:"منصة تجارة إلكترونية تركز على اكتشاف المنتجات والتنقل حسب العلامة التجارية والطراز ورحلة العميل وإدارة المتجر.",asanDesc:"موقع تعليمي يدعم استكشاف البرامج وتسجيل الطلاب واستقبال الاستفسارات.",learning:"التعليم",educationTitle:"المؤهلات التعليمية",completed:"مكتمل",certTitle:"شهادات Coursera",connect:"تواصل",contactTitle:"لنبنِ شيئاً مفيداً معاً.",contactText:"للتواصل بشأن تطوير البرمجيات أو مواقع الويب أو التجارة الإلكترونية أو العمليات الرقمية أو الفرص المهنية، يسعدني تواصلكم.",footerText:"صُمم بهدف واضح · الرياض، المملكة العربية السعودية"
+/* Ali Hamza Sabir portfolio: language, theme, menu and section highlighting.
+   English text lives in the HTML; switching back to English restores it exactly. */
+const translations={ar:{
+navWork:"الأعمال",navSeo:"السيو والإعلانات",experience:"الخبرات",skills:"المهارات",certifications:"الشهادات",contact:"تواصل",
+introName:"علي حمزة صابر، مطور Full Stack في الرياض",
+headline:"أبني مواقع يجدها الناس ويثقون بها ويشترون منها.",
+lead:"منذ عام 2022 أبني وأدير متاجر إلكترونية ومواقع لجذب العملاء المحتملين وتطبيقات ويب لعملاء في باكستان والمملكة المتحدة وكندا، إلى جانب أعمال السيو وإعلانات Google التي تجلب الزوار إليها.",
+ctaWhatsapp:"راسلني على واتساب",ctaCv:"اطلب سيرتي الذاتية بالبريد",
+factPlace:"مقيم في الرياض، المملكة العربية السعودية، بإقامة قابلة للنقل.",factAvailable:"متاح فوراً للعمل بدوام كامل أو عن بُعد.",
+workTitle:"الأعمال",workIntro:"بعض المشاريع التي صممتها وبنيتها وما زلت أديرها. 18 مشروعاً في المجموع.",
+elorawellDesc:"متجر إلكتروني متكامل لبيع الكتب الإلكترونية المسيحية. صممته وبنيته بالكامل بنفسي باستخدام التطوير بمساعدة الذكاء الاصطناعي (Vibe Engineering)، من الكتالوج وصفحات المنتجات إلى السلة والدفع.",
+ecoGreenDesc:"موقع لجذب العملاء المحتملين لشركة بريطانية للعزل والأسقف والطاقة الشمسية. كل شيء مبني بشكل مخصص دون نظام إدارة محتوى: صفحات الخدمات ونماذج حجز المعاينة والاستفسار، ونظام CRM يجمع كل عميل محتمل ويتابعه.",
+docvelioDesc:"أدوات مجانية لملفات PDF وWord والصور تعمل في المتصفح. بنيت المنصة وأطلقتها، بما في ذلك مئات صفحات الأدوات والأدلة بعشر لغات وبنية السيو الخاصة بها.",
+applinovoDesc:"متجر إلكتروني يتصفح فيه العملاء المنتجات حسب العلامة التجارية والطراز. طورت المتجر وبنية الكتالوج وسير عمل الإدارة.",
+asanDesc:"موقع تعليمي يستكشف فيه الطلاب البرامج ويرسلون استفساراتهم. بنيت الموقع وطريقة عرض البرامج ونماذج الاستفسار.",
+additionalProjects:"مواقع أخرى بنيتها أو أدرتها",
+seoTitle:"السيو وإعلانات Google",seoIntro:"الموقع لا يفيد النشاط التجاري إلا إذا وجده الناس. إلى جانب التطوير، توليت تحسين محركات البحث والإعلانات المدفوعة في معظم أدواري.",
+seoHeading:"تحسين محركات البحث",
+seo1:"بنيت هيكل السيو لموقع Docvelio: البيانات الوصفية وخرائط الموقع وhreflang بعشر لغات والبيانات المنظمة.",
+seo2:"في Degenrex حسّنت البيانات الوصفية وبنية الصفحات وسرعة التحميل وتحسين الصور في الصفحات الموجهة للسيو.",
+seo3:"في Veraco UK أنشأت صفحات هبوط موجهة للسيو ونفذت عمليات نقل WordPress دون فقدان الصفحات.",
+seo4:"في AAAAI نقلت المحتوى إلى WordPress وأعدت هيكلة الصفحات لتحسين سهولة الاستخدام والسيو.",
+seo5:"كتبت ونظمت صفحات الخدمات لمواقع جذب العملاء مثل Eco Green Solutions.",
+adsHeading:"إعلانات Google والتحليلات",
+ads1:"في Veraco UK أدرت حملات إعلانات Google وتابعت أداءها.",
+ads2:"أعددت GA4 وتكاملات التحليلات وتتبع التحويلات في Degenrex.",
+ads3:"ربطت نماذج الاستفسار والمعاينة بتتبع العملاء المحتملين لمتابعة كل استفسار.",
+ads4:"أكملت دورة Google Ads for Beginners على Coursera.",
+toolsUsed:"الأدوات التي أستخدمها:",
+experienceTitle:"الخبرات",skillsTitle:"المهارات",
+skFront:"الواجهات الأمامية",skBack:"الخلفية والبيانات",skCms:"أنظمة المحتوى والتجارة الإلكترونية",skMarketing:"البحث والتسويق",skOps:"الاستضافة والعمليات",skDesign:"التصميم والأدوات",skAi:"التطوير بمساعدة الذكاء الاصطناعي",
+skAiText:"بناء مواقع كاملة وإطلاقها باستخدام أدوات البرمجة بالذكاء الاصطناعي (Vibe Engineering)، مع مراجعتي واختباري الخاص",
+educationTitle:"التعليم",degreeMeta:"من ربيع 2019 إلى يوليو 2023. منحت الدرجة في يوليو 2023، المعدل 2.90.",
+certTitle:"الشهادات",downloadCertificate:"تنزيل PDF",verifyCertificate:"التحقق عبر Coursera",
+issuerIbm:"IBM عبر Coursera",issuerCoursera:"مشروع Coursera",issuerColorado:"جامعة كولورادو بولدر عبر Coursera",issuerDuke:"جامعة ديوك عبر Coursera",
+date20261114:"14 نوفمبر 2026",date20240519:"19 مايو 2024",date20240403:"3 أبريل 2024",date20220828:"28 أغسطس 2022",date20220515:"15 مايو 2022",date20211116:"16 نوفمبر 2021",
+contactTitle:"تبحث عن موظف أو لديك موقع يحتاج إلى عمل؟ أسرع طريقة للتواصل معي هي واتساب. عادةً أرد خلال يوم.",
+whatsapp:"واتساب",email:"البريد الإلكتروني",askAi:"اسأل عن علي",
+garageAOneDesc:"موقع لخدمات إصلاح السيارات وصيانتها في رأس الخيمة، الإمارات العربية المتحدة.",
+americaSportsHubDesc:"منصة للأخبار والفعاليات والمستجدات الرياضية للجمهور في الولايات المتحدة.",
+xlanticSolutionsDesc:"مزود لحلول الأعمال والخدمات التقنية.",
+rpsExpertsDesc:"استشارات تعليمية للدراسة في الخارج والتوجيه المهني.",
+marksolsDesc:"وكالة للتسويق الرقمي وحلول تقنية المعلومات في باكستان.",
+digitalWaqeelDesc:"منصة لخدمات الاستشارات القانونية وإعداد الوثائق.",
+shahidSkinCareDesc:"موقع لعيادة الأمراض الجلدية وخدمات العناية بالبشرة.",
+veracoDesc:"شركة بريطانية تصنّع منتجات النظافة والمنتجات المضادة للميكروبات.",
+royalWatchesDesc:"متجر إلكتروني للساعات الفاخرة والإكسسوارات.",
+degenrexDesc:"منصة للتعليم عبر الإنترنت.",
+evincewayDesc:"شركة كندية لتطوير البرمجيات واستشارات تقنية المعلومات.",
+skopeSecurityDesc:"مزود لأنظمة الأمن وحلول المراقبة.",
+jadoreCakesDesc:"متجر بريطاني للحلويات والكعك المصمم حسب الطلب."
 }};
-
-Object.assign(translations.en, {
-  additionalProjects: "Additional projects",
-  downloadCertificate: "Download PDF",
-  verifyCertificate: "Verify on Coursera",
-  issuerIbm: "IBM via Coursera",
-  issuerCoursera: "Coursera project",
-  issuerColorado: "University of Colorado Boulder via Coursera",
-  issuerDuke: "Duke University via Coursera",
-  date20261114: "14 Nov 2026",
-  date20240519: "19 May 2024",
-  date20240403: "3 Apr 2024",
-  date20220828: "28 Aug 2022",
-  date20220515: "15 May 2022",
-  date20211116: "16 Nov 2021",
-  garageAOneDesc: "Auto repair and maintenance service website in Ras Al Khaimah, UAE.",
-  americaSportsHubDesc: "Sports news, events and updates platform for US audiences.",
-  xlanticSolutionsDesc: "Business solutions and technology services provider.",
-  rpsExpertsDesc: "Educational consultancy for study abroad and career guidance.",
-  marksolsDesc: "Digital marketing and IT solutions agency in Pakistan.",
-  digitalWaqeelDesc: "Legal advisory and documentation service platform.",
-  shahidSkinCareDesc: "Dermatology clinic and skincare services website.",
-  veracoDesc: "Hygiene and antimicrobial product manufacturer in the UK.",
-  royalWatchesDesc: "Online shop for luxury watches and accessories.",
-  degenrexDesc: "Online education platform.",
-  evincewayDesc: "Canadian software development and IT consultancy.",
-  skopeSecurityDesc: "Security systems and surveillance solutions provider.",
-  jadoreCakesDesc: "UK-based custom cake bakery and dessert shop.",
-  ecoGreenSolutionsDesc: "Sustainable energy and eco-friendly solutions provider.",
-});
-
-Object.assign(translations.ar, {
-  additionalProjects: "مشاريع إضافية",
-  downloadCertificate: "تنزيل PDF",
-  verifyCertificate: "التحقق عبر Coursera",
-  issuerIbm: "IBM عبر Coursera",
-  issuerCoursera: "مشروع Coursera",
-  issuerColorado: "جامعة كولورادو بولدر عبر Coursera",
-  issuerDuke: "جامعة ديوك عبر Coursera",
-  date20261114: "14 نوفمبر 2026",
-  date20240519: "19 مايو 2024",
-  date20240403: "3 أبريل 2024",
-  date20220828: "28 أغسطس 2022",
-  date20220515: "15 مايو 2022",
-  date20211116: "16 نوفمبر 2021",
-  garageAOneDesc: "موقع لخدمات إصلاح السيارات وصيانتها في رأس الخيمة، الإمارات العربية المتحدة.",
-  americaSportsHubDesc: "منصة للأخبار والفعاليات والمستجدات الرياضية للجمهور في الولايات المتحدة.",
-  xlanticSolutionsDesc: "مزود لحلول الأعمال والخدمات التقنية.",
-  rpsExpertsDesc: "استشارات تعليمية للدراسة في الخارج والتوجيه المهني.",
-  marksolsDesc: "وكالة للتسويق الرقمي وحلول تقنية المعلومات في باكستان.",
-  digitalWaqeelDesc: "منصة لخدمات الاستشارات القانونية وإعداد الوثائق.",
-  shahidSkinCareDesc: "موقع لعيادة الأمراض الجلدية وخدمات العناية بالبشرة.",
-  veracoDesc: "شركة بريطانية تصنّع منتجات النظافة والمنتجات المضادة للميكروبات.",
-  royalWatchesDesc: "متجر إلكتروني للساعات الفاخرة والإكسسوارات.",
-  degenrexDesc: "منصة للتعليم عبر الإنترنت.",
-  evincewayDesc: "شركة كندية لتطوير البرمجيات واستشارات تقنية المعلومات.",
-  skopeSecurityDesc: "مزود لأنظمة الأمن وحلول المراقبة.",
-  jadoreCakesDesc: "متجر بريطاني للحلويات والكعك المصمم حسب الطلب.",
-  ecoGreenSolutionsDesc: "مزود لحلول الطاقة المستدامة والحلول الصديقة للبيئة.",  elorawellDesc: "متجر إلكتروني متكامل لبيع الكتب الإلكترونية المسيحية للإيمان والنمو الشخصي. صممه علي وبناه بالكامل باستخدام التطوير بمساعدة الذكاء الاصطناعي (Vibe Engineering)، من الكتالوج وصفحات المنتجات إلى السلة والدفع. التقنيات: WordPress وWooCommerce وElementor.",
-  ecoGreenDesc: "موقع لتوليد العملاء المحتملين لشركة بريطانية متخصصة في العزل والتلبيس والأسقف والطاقة الشمسية. بُني بالكامل بشكل مخصص دون نظام إدارة محتوى، بما في ذلك حجز المعاينات ونماذج الاستفسار ونظام CRM لإدارة العملاء المحتملين وصفحات الخدمات.",
-});
-
-function setLanguage(lang){const dict=translations[lang]||translations.en;document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i18n]").forEach(el=>{if(el.dataset.i18nOriginal===undefined)el.dataset.i18nOriginal=el.innerHTML;const key=el.dataset.i18n;if(lang==="en"){el.innerHTML=el.dataset.i18nOriginal;return}if(dict[key])el.textContent=dict[key]});const toggle=document.getElementById("langToggle");if(toggle)toggle.textContent=lang==="en"?"العربية":"English";try{localStorage.setItem("aliPortfolioLanguage",lang)}catch(e){}}
 const root=document.documentElement;
+
+function setLanguage(lang){
+ const dict=translations[lang]||{};
+ root.lang=lang;root.dir=lang==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  if(el.dataset.i18nOriginal===undefined)el.dataset.i18nOriginal=el.innerHTML;
+  if(lang==="en"){el.innerHTML=el.dataset.i18nOriginal;return}
+  const text=dict[el.dataset.i18n];if(text)el.textContent=text;
+ });
+ const toggle=document.getElementById("langToggle");if(toggle)toggle.textContent=lang==="en"?"العربية":"English";
+ try{localStorage.setItem("aliPortfolioLanguage",lang)}catch(e){}
+}
+
 const themeToggle=document.getElementById("themeToggle");
-function setTheme(theme){root.dataset.theme=theme;if(themeToggle)themeToggle.textContent=theme==="dark"?"☼":"☾";const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=theme==="dark"?"#0a1012":"#f4f2ec"}
-try{const saved=localStorage.getItem("aliPortfolioTheme");if(saved==="light"||saved==="dark")setTheme(saved)}catch(e){}
-document.getElementById("langToggle")?.addEventListener("click",()=>setLanguage(root.lang==="en"?"ar":"en"));
-themeToggle?.addEventListener("click",()=>{const next=root.dataset.theme==="dark"?"light":"dark";setTheme(next);try{localStorage.setItem("aliPortfolioTheme",next)}catch(e){}});
+const icons={dark:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'};
+function setTheme(theme){
+ root.dataset.theme=theme;
+ const next=theme==="dark"?"light":"dark";
+ if(themeToggle){themeToggle.setAttribute("aria-label","Switch to "+next+" theme");const svg=themeToggle.querySelector("svg");if(svg)svg.innerHTML=icons[next];}
+ const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=theme==="dark"?"#161B22":"#EDF0EB";
+}
+try{const saved=localStorage.getItem("aliPortfolioTheme2");if(saved==="light"||saved==="dark")setTheme(saved)}catch(e){}
+themeToggle?.addEventListener("click",()=>{const next=root.dataset.theme==="dark"?"light":"dark";setTheme(next);try{localStorage.setItem("aliPortfolioTheme2",next)}catch(e){}});
+document.getElementById("langToggle")?.addEventListener("click",()=>setLanguage(root.lang==="ar"?"en":"ar"));
+
 const nav=document.querySelector(".sidebar"),menuToggle=document.getElementById("menuToggle");
-function setMenu(open){nav?.classList.toggle("open",open);menuToggle?.setAttribute("aria-expanded",String(open));if(menuToggle){menuToggle.textContent=open?"✕":"☰";menuToggle.setAttribute("aria-label",open?"Close menu":"Open menu")}}
+const menuIcons={open:'<path d="M6 6l12 12M18 6L6 18"/>',closed:'<path d="M4 7h16M4 12h16M4 17h16"/>'};
+function setMenu(open){
+ nav?.classList.toggle("open",open);
+ if(!menuToggle)return;
+ menuToggle.setAttribute("aria-expanded",String(open));
+ menuToggle.setAttribute("aria-label",open?"Close menu":"Open menu");
+ const svg=menuToggle.querySelector("svg");if(svg)svg.innerHTML=open?menuIcons.open:menuIcons.closed;
+}
 menuToggle?.addEventListener("click",()=>setMenu(!nav?.classList.contains("open")));
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nav?.classList.contains("open")){setMenu(false);menuToggle?.focus()}});
 document.addEventListener("click",e=>{if(nav?.classList.contains("open")&&!nav.contains(e.target)&&!menuToggle?.contains(e.target))setMenu(false)});
+
 const navLinks=[...document.querySelectorAll(".side-nav a")];
 function setActive(id){navLinks.forEach(a=>{const on=a.getAttribute("href")==="#"+id;a.classList.toggle("active",on);if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")})}
 navLinks.forEach(a=>a.addEventListener("click",()=>{setActive(a.getAttribute("href").slice(1));setMenu(false)}));
-if("IntersectionObserver" in window){const targets=navLinks.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);const io=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting)setActive(entry.target.id)})},{rootMargin:"-35% 0px -60% 0px"});targets.forEach(t=>io.observe(t))}
-try{const lang=localStorage.getItem("aliPortfolioLanguage");if(lang==="ar")setLanguage("ar");}catch(e){}
+if("IntersectionObserver" in window){
+ const targets=navLinks.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+ const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)setActive(entry.target.id)}),{rootMargin:"-30% 0px -60% 0px"});
+ targets.forEach(t=>io.observe(t));
+}
+try{if(localStorage.getItem("aliPortfolioLanguage")==="ar")setLanguage("ar")}catch(e){}

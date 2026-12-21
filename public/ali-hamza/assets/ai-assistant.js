@@ -1,24 +1,67 @@
-
 (()=>{
 const $=id=>document.getElementById(id);
-const launcher=$('aiRecruitLauncher'),panel=$('aiRecruitPanel'),close=$('aiRecruitClose'),form=$('aiRecruitForm'),input=$('aiRecruitInput'),messages=$('aiRecruitMessages'),send=$('aiRecruitSend'),booking=$('aiRecruitBooking'),bookToggle=$('aiRecruitBookToggle'),bookForm=$('aiRecruitBookForm')||$('aiRecruitBooking'),dateInput=$('aiInterviewDate'),slotSelect=$('aiInterviewSlot'),bookStatus=$('aiRecruitBookStatus'),quick=$('aiRecruitQuick');
-if(!launcher||!panel)return;
-let history=[],calendarReady=false,busy=false;
-function addMessage(role,text){const node=document.createElement('div');node.className='ai-recruit-msg '+role;node.textContent=text;messages.append(node);messages.scrollTop=messages.scrollHeight;}
-function setPanel(open){panel.classList.toggle('open',open);launcher.setAttribute('aria-expanded',String(open));if(open)input.focus();}
-launcher.addEventListener('click',()=>setPanel(!panel.classList.contains('open')));close.addEventListener('click',()=>setPanel(false));
-async function init(){try{const r=await fetch('/api/recruitment/status',{cache:'no-store'});const d=await r.json();calendarReady=!!d.calendarConfigured;bookToggle.textContent=calendarReady?'Book an interview':'Interview booking setup pending';}catch{bookToggle.textContent='Interview booking unavailable';}}
-function toggleBooking(){booking.classList.toggle('open');if(booking.classList.contains('open')){if(!calendarReady){bookStatus.textContent='Calendar connection is not configured yet. Please contact Ali directly at alihamzasbr@gmail.com.';return;}dateInput.min=riyadhToday();const max=new Date(Date.now()+30*86400000);dateInput.max=max.toLocaleDateString('en-CA',{timeZone:'Asia/Riyadh'});if(!dateInput.value)dateInput.value=dateInput.min;loadSlots();}}
-function riyadhToday(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Riyadh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
-bookToggle.addEventListener('click',toggleBooking);
-document.querySelectorAll('[data-open-interview]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();setPanel(true);if(!booking.classList.contains('open'))toggleBooking();}));
+const launcher=$('aiRecruitLauncher'),panel=$('aiRecruitPanel'),closeBtn=$('aiRecruitClose'),form=$('aiRecruitForm'),input=$('aiRecruitInput'),messages=$('aiRecruitMessages'),send=$('aiRecruitSend'),quick=$('aiRecruitQuick');
+if(!launcher||!panel||!form||!input||!messages)return;
+const root=document.documentElement;
+const mobile=window.matchMedia('(max-width:560px)');
+const finePointer=window.matchMedia('(pointer:fine)');
+let history=[],busy=false,greeted=false;
 
-async function loadSlots(){slotSelect.innerHTML='<option value="">Checking live availability…</option>';bookStatus.textContent='';if(!dateInput.value)return;try{const r=await fetch('/api/recruitment/availability?date='+encodeURIComponent(dateInput.value));const d=await r.json();if(!r.ok)throw new Error(d.error||'Could not check availability');slotSelect.innerHTML='';if(!d.slots.length){slotSelect.add(new Option('No available times',''));bookStatus.textContent='No available 30-minute slots on this date. Choose another weekday.';return;}slotSelect.add(new Option('Select an available time',''));d.slots.forEach(s=>slotSelect.add(new Option(s,s)));bookStatus.textContent='Live availability · '+d.timezone+' · 30 minutes';}catch(e){slotSelect.innerHTML='<option value="">Availability unavailable</option>';bookStatus.textContent=e.message;bookStatus.classList.add('ai-recruit-error');}}
-dateInput.addEventListener('change',loadSlots);
-async function sendMessage(text){if(busy||!text.trim())return;busy=true;send.disabled=true;input.disabled=true;let answer='';history.push({role:'user',content:text.trim()});addMessage('user',text.trim());const pending=document.createElement('div');pending.className='ai-recruit-msg assistant';pending.textContent='Connecting…';messages.append(pending);messages.scrollTop=messages.scrollHeight;try{const r=await fetch('/api/recruitment/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-4)})});if(!r.ok){const d=await r.json().catch(()=>({}));throw new Error(d.error||'Assistant unavailable');}if(!r.body)throw new Error('Streaming is unavailable in this browser. Please try again.');pending.textContent='';const reader=r.body.getReader(),decoder=new TextDecoder();let buffer='';while(true){const {value,done}=await reader.read();if(done)break;buffer+=decoder.decode(value,{stream:true});const lines=buffer.split('\n');buffer=lines.pop()||'';for(const line of lines){if(!line.startsWith('data:'))continue;const raw=line.slice(5).trim();if(!raw||raw==='[DONE]')continue;try{const part=JSON.parse(raw);const token=part.response||part.output||'';if(typeof token==='string'&&token){answer+=token;pending.textContent=answer;messages.scrollTop=messages.scrollHeight;}}catch{}}}if(buffer.startsWith('data:')){const raw=buffer.slice(5).trim();if(raw&&raw!=='[DONE]'){try{const part=JSON.parse(raw);if(typeof part.response==='string'&&part.response){answer+=part.response;}}catch{}}}if(!answer.trim())throw new Error('The assistant returned an empty answer. Please try again.');pending.textContent=answer;history.push({role:'assistant',content:answer});}catch(e){pending.remove();addMessage('assistant',e.message+' You can contact Ali at alihamzasbr@gmail.com.');}finally{busy=false;send.disabled=false;input.disabled=false;input.focus();}}
-form.addEventListener('submit',e=>{e.preventDefault();const value=input.value;input.value='';sendMessage(value);});
-quick.addEventListener('click',e=>{const b=e.target.closest('button[data-question]');if(b)sendMessage(b.dataset.question);});
-bookForm.addEventListener('submit',async e=>{e.preventDefault();if(!calendarReady){bookStatus.textContent='Calendar booking is not configured yet.';return;}const data=Object.fromEntries(new FormData(bookForm).entries());if(!data.date||!data.time){bookStatus.textContent='Choose a date and available time.';return;}const btn=bookForm.querySelector('button[type=submit]');btn.disabled=true;bookStatus.textContent='Rechecking calendar and creating the invitation…';try{const r=await fetch('/api/recruitment/book',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const d=await r.json();if(!r.ok)throw new Error(d.error||'Booking failed');bookStatus.classList.remove('ai-recruit-error');bookStatus.textContent='Confirmed. Google Calendar invitations sent. '+(d.meetLink?'Google Meet: '+d.meetLink:'');addMessage('assistant','Interview confirmed for '+data.date+' at '+data.time+' (Riyadh time). Google Calendar invitations have been sent to both attendees.');bookForm.reset();dateInput.min=riyadhToday();}catch(err){bookStatus.textContent=err.message;bookStatus.classList.add('ai-recruit-error');if(err.message.includes('taken'))loadSlots();}finally{btn.disabled=false;}});
-addMessage('assistant',"Hi, thanks for stopping by. I’m here to help with questions about Ali’s experience, technical skills and projects. If you’d like to speak with him, I can also help you arrange an interview. What would you like to know?");
-init();
+function addMessage(role,text){const node=document.createElement('div');node.className='ai-recruit-msg '+role;node.textContent=text;messages.append(node);scrollToEnd();return node;}
+function scrollToEnd(){messages.scrollTop=messages.scrollHeight;}
+
+/* Keep the sheet inside the visible area when the on-screen keyboard opens (iOS Safari and Android). */
+function fitToViewport(){
+ const vv=window.visualViewport;
+ if(!vv||!mobile.matches||panel.hidden){root.style.removeProperty('--ai-vv-height');root.style.removeProperty('--ai-vv-top');return;}
+ root.style.setProperty('--ai-vv-height',vv.height+'px');
+ root.style.setProperty('--ai-vv-top',vv.offsetTop+'px');
+ scrollToEnd();
+}
+if(window.visualViewport){visualViewport.addEventListener('resize',fitToViewport);visualViewport.addEventListener('scroll',fitToViewport);}
+mobile.addEventListener?.('change',fitToViewport);
+
+function setPanel(open){
+ panel.hidden=!open;
+ launcher.setAttribute('aria-expanded',String(open));
+ root.classList.toggle('ai-chat-open',open&&mobile.matches);
+ fitToViewport();
+ if(open){
+  if(!greeted){greeted=true;addMessage('assistant',"Hi! Ask me anything about Ali’s experience, skills or projects, including his SEO and Google Ads work. If you’d rather talk to him directly, WhatsApp is the quickest way.");}
+  if(finePointer.matches)input.focus();else closeBtn.focus();
+ }else{input.blur();launcher.focus();}
+}
+launcher.addEventListener('click',()=>setPanel(panel.hidden));
+closeBtn.addEventListener('click',()=>setPanel(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)setPanel(false);});
+
+function autosize(){input.style.height='auto';input.style.height=Math.min(input.scrollHeight,120)+'px';}
+input.addEventListener('input',autosize);
+input.addEventListener('focus',()=>setTimeout(fitToViewport,250));
+input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();form.requestSubmit();}});
+
+async function sendMessage(text){
+ text=text.trim();if(busy||!text)return;
+ busy=true;send.disabled=true;
+ if(quick)quick.hidden=true;
+ history.push({role:'user',content:text});addMessage('user',text);
+ const pending=addMessage('assistant pending','Thinking…');
+ let answer='';
+ try{
+  const r=await fetch('/api/recruitment/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-4)})});
+  if(!r.ok){const d=await r.json().catch(()=>({}));throw new Error(d.error||'The assistant isn’t available right now.');}
+  if(!r.body)throw new Error('This browser can’t show streamed answers.');
+  const reader=r.body.getReader(),decoder=new TextDecoder();let buffer='';
+  const take=line=>{if(!line.startsWith('data:'))return;const raw=line.slice(5).trim();if(!raw||raw==='[DONE]')return;try{const part=JSON.parse(raw);const token=part.response||part.output||'';if(typeof token==='string'&&token){answer+=token;pending.classList.remove('pending');pending.textContent=answer;scrollToEnd();}}catch{}};
+  while(true){const {value,done}=await reader.read();if(done)break;buffer+=decoder.decode(value,{stream:true});const lines=buffer.split('\n');buffer=lines.pop()||'';lines.forEach(take);}
+  take(buffer);
+  if(!answer.trim())throw new Error('The assistant sent an empty answer. Try asking again.');
+  history.push({role:'assistant',content:answer});
+ }catch(e){
+  pending.classList.remove('pending');
+  pending.textContent=e.message+' You can also reach Ali on WhatsApp (+966 57 082 6521) or at alihamzasbr@gmail.com.';
+ }finally{busy=false;send.disabled=false;if(finePointer.matches)input.focus();}
+}
+form.addEventListener('submit',e=>{e.preventDefault();const value=input.value;input.value='';autosize();sendMessage(value);});
+quick?.addEventListener('click',e=>{const b=e.target.closest('button[data-question]');if(b)sendMessage(b.dataset.question);});
 })();

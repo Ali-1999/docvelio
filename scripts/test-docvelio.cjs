@@ -270,7 +270,9 @@ assert(portfolio.includes('assets/ai-assistant.css')&&portfolio.includes('assets
 const aiAssistantJs=fs.readFileSync(path.join(root,'ali-hamza','assets','ai-assistant.js'),'utf8');
 const aiAssistantCss=fs.readFileSync(path.join(root,'ali-hamza','assets','ai-assistant.css'),'utf8');
 assert.doesNotThrow(()=>new Function(aiAssistantJs),'AI recruitment assistant JavaScript must parse without syntax errors');
-assert(aiAssistantJs.includes('/api/recruitment/chat')&&aiAssistantJs.includes('/api/recruitment/availability')&&aiAssistantJs.includes('/api/recruitment/book'),'AI recruitment API integration missing');
+assert(aiAssistantJs.includes('/api/recruitment/chat')&&!aiAssistantJs.includes('/api/recruitment/book'),'AI assistant must use chat only, without interview booking');
+assert(aiAssistantJs.includes('visualViewport')&&aiAssistantCss.includes('--ai-vv-height'),'AI assistant must keep its composer above the mobile keyboard');
+assert(!portfolio.includes('class="hero-copy"'),'Portfolio must not use .hero-copy, which Docvelio scripts inject a logo into');
 assert(aiAssistantJs.includes('aria-live')||portfolio.includes('aria-live="polite"'),'AI recruitment status is not announced accessibly');
 assert(aiAssistantCss.includes('.ai-recruit-panel')&&aiAssistantCss.includes('@media(max-width:560px)'),'AI recruitment responsive styles missing');
 const workerSource=fs.readFileSync(path.join(__dirname,'..','src','excel-formula-worker.js'),'utf8');
@@ -280,13 +282,13 @@ const wranglerConfig=JSON.parse(fs.readFileSync(path.join(__dirname,'..','wrangl
 assert(!wranglerConfig.analytics_engine_datasets?.length,'Deployment must not require an Analytics Engine dataset');
 assert(!workerSource.includes('RECRUITMENT_ANALYTICS')&&!workerSource.includes('/api/recruitment/metrics')&&!aiAssistantJs.includes('/api/recruitment/metrics'),'Unsupported recruitment metrics integration must be removed');
 const portfolioCss=fs.readFileSync(path.join(root,'ali-hamza','assets','styles.css'),'utf8');
-assert(portfolioCss.includes('--purple:#66d1b5')&&portfolioCss.includes('--orange:#e8b978'),'Portfolio colour system missing');
+assert(portfolioCss.includes('--paper:#EDF0EB')&&portfolioCss.includes('--pen:#2B44C6')&&portfolioCss.includes('html[data-theme]{'),'Portfolio colour system missing or not scoped above injected :root variables');
 assert(portfolio.includes('class="project-card glass"')&&portfolio.includes('Docvelio')&&portfolio.includes('Applinovo')&&portfolio.includes('Asan Education'),'Portfolio project cards missing');
 assert(portfolioCss.includes('.project-grid{display:grid')&&portfolioCss.includes('.project-card{overflow:hidden'),'Responsive project-card layout missing');
 assert(portfolio.includes('id="langToggle"')&&portfolio.includes('id="themeToggle"'),'Bilingual and theme controls missing');
 assert(portfolio.includes('id="techTimeline"')&&portfolio.includes('Warehouse Administrator')&&!portfolio.includes('id="opsTimeline"'),'Unified experience timeline with Riyadh operations role last missing');
 assert(portfolio.indexOf('id="projects"')<portfolio.indexOf('id="experience"'),'Recruiter-focused projects-before-experience order missing');
-assert(portfolio.includes('Book a 30-min interview')&&portfolio.includes('data-open-interview'),'Recruiter interview CTA missing');
+assert(portfolio.includes('Message me on WhatsApp')&&!portfolio.includes('data-open-interview')&&!portfolio.includes('aiRecruitBooking'),'Portfolio must lead with WhatsApp and have no interview booking UI');
 assert(portfolio.includes('Transferable Iqama')&&portfolio.includes('Available immediately'),'Recruiter availability facts missing');
 const additionalProjects=portfolio.match(/<ul class="project-grid portfolio-list"[^>]*>([\s\S]*?)<\/ul>/)?.[1] || '';
 assert.equal((additionalProjects.match(/<li class="portfolio-entry glass">/g)||[]).length,13,'Expected 13 additional portfolio projects');
