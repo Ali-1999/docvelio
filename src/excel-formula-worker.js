@@ -100,6 +100,7 @@ const candidateFacts=[
 'Selected projects listed in CV: GarageAOne, America Sports Hub, Xlantic Solutions, RPS Experts, Marksols, Digital Waqeel, Dr. Shahid Skin Care, Veraco, Royal Watches, Degenrex, Evinceway, Skope Security, and J’adore Cakes. Portfolio features Docvelio, Applinovo, Asan Education, Elora Well and Eco Green Solutions.',
 'Elora Well (https://elorawell.com/): a full e-commerce store selling Christian eBooks, designed and built end to end by Ali using AI-assisted development (vibe engineering) on WordPress, WooCommerce and Elementor.',
 'Eco Green Solutions (https://ecogreensolution.co.uk/): a lead-generation website for a UK insulation, rendering, roofing and solar company; custom-built by Ali without a CMS, including survey booking and enquiry flows, a CRM and lead management.',
+'Client review on Ali’s LinkedIn services page: Stephen Rogan, freelance event producer and marketing consultant in Cannes, France, rated Ali 5.0 for WordPress design (July 2024): "I’ve found it easy to work with Ali to help make updates to our website. He is responsive and helpful. I am happy to recommend him." This is the only published review; do not invent others.',
 'Coursera course and project certificates with PDFs and verification links: https://docvelio.com/ali-hamza/#certifications',
 'Introduction to Cybersecurity Tools & Cyberattacks (IBM, 14 Nov 2026).',
 'Penetration Testing, Threat Hunting, and Cryptography (IBM, 14 Nov 2026).',

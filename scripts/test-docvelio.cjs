@@ -294,6 +294,7 @@ const additionalProjects=portfolio.match(/<ul class="project-grid portfolio-list
 assert.equal((additionalProjects.match(/<li class="portfolio-entry glass">/g)||[]).length,13,'Expected 13 additional portfolio projects');
 assert(portfolio.includes('https://elorawell.com/')&&portfolio.includes('https://ecogreensolution.co.uk/')&&(portfolio.match(/class="project-card glass"/g)||[]).length===5,'Elora Well and Eco Green featured project cards missing');
 assert(portfolio.includes('href="#certifications"'),'Portfolio certificate navigation is missing');
+assert(portfolio.includes('id="reviews"')&&portfolio.includes('Stephen Rogan')&&portfolio.includes('linkedin.com/services/page/2819a6323816788b80'),'LinkedIn client review section missing');
 const certificateSection=portfolio.match(/<section [^>]*id="certifications"[^>]*>([\s\S]*?)<\/section>/)?.[1] || '';
 const certificatePdfs=[...certificateSection.matchAll(/href="assets\/certificates\/([a-z-]+\.pdf)" download/g)].map(match=>match[1]);
 const verificationLinks=[...certificateSection.matchAll(/href="https:\/\/coursera\.org\/verify\/([A-Z0-9]+)"/g)].map(match=>match[1]);

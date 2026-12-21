@@ -112,6 +112,16 @@ body a.btn-quiet:hover{background:var(--ink);color:var(--paper)}
 .timeline-main ul{margin-top:10px;padding-inline-start:20px;display:grid;gap:5px;color:var(--ink-soft);font-size:16px}
 .timeline-main li::marker{color:var(--ink-faint)}
 
+/* Reviews */
+.review blockquote{margin:0;padding-inline-start:28px;border-inline-start:3px solid var(--pen)}
+.review blockquote p{max-width:40ch;font-size:clamp(1.4rem,2.4vw,1.85rem);line-height:1.35;font-weight:500;letter-spacing:-.012em;color:var(--ink)}
+.review figcaption{margin-top:20px;padding-inline-start:31px;display:grid;gap:2px}
+.review-name{font-weight:650}
+.review-role{color:var(--ink-soft);font-size:15.5px}
+.review-meta{color:var(--ink-faint);font-size:14.5px}
+.review-source{margin-top:28px;font-size:15.5px}
+.review-source a{text-decoration:underline;text-underline-offset:3px}
+
 /* Skills */
 .skill-list{display:grid;gap:0}
 .skill-list>div{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;padding-block:14px;border-top:1px solid var(--rule)}
