@@ -63,7 +63,8 @@ Object.assign(translations.ar, {
   evincewayDesc: "شركة كندية لتطوير البرمجيات واستشارات تقنية المعلومات.",
   skopeSecurityDesc: "مزود لأنظمة الأمن وحلول المراقبة.",
   jadoreCakesDesc: "متجر بريطاني للحلويات والكعك المصمم حسب الطلب.",
-  ecoGreenSolutionsDesc: "مزود لحلول الطاقة المستدامة والحلول الصديقة للبيئة.",
+  ecoGreenSolutionsDesc: "مزود لحلول الطاقة المستدامة والحلول الصديقة للبيئة.",  elorawellDesc: "متجر إلكتروني متكامل لبيع الكتب الإلكترونية المسيحية للإيمان والنمو الشخصي. صممه علي وبناه بالكامل باستخدام التطوير بمساعدة الذكاء الاصطناعي (Vibe Engineering)، من الكتالوج وصفحات المنتجات إلى السلة والدفع. التقنيات: WordPress وWooCommerce وElementor.",
+  ecoGreenDesc: "موقع لتوليد العملاء المحتملين لشركة بريطانية متخصصة في العزل والتلبيس والأسقف والطاقة الشمسية. بُني بالكامل بشكل مخصص دون نظام إدارة محتوى، بما في ذلك حجز المعاينات ونماذج الاستفسار ونظام CRM لإدارة العملاء المحتملين وصفحات الخدمات.",
 });
 
 function setLanguage(lang){const dict=translations[lang]||translations.en;document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i18n]").forEach(el=>{if(el.dataset.i18nOriginal===undefined)el.dataset.i18nOriginal=el.innerHTML;const key=el.dataset.i18n;if(lang==="en"){el.innerHTML=el.dataset.i18nOriginal;return}if(dict[key])el.textContent=dict[key]});const toggle=document.getElementById("langToggle");if(toggle)toggle.textContent=lang==="en"?"العربية":"English";try{localStorage.setItem("aliPortfolioLanguage",lang)}catch(e){}}

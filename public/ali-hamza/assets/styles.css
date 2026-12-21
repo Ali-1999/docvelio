@@ -137,6 +137,8 @@ html[dir=rtl] .profile-card::before{inset:-12px 36px 48px -10px}
 .project-visual.docvelio{background:radial-gradient(circle at 85% 15%,#3fb79a55,transparent 50%),linear-gradient(135deg,#0f3a35,#0b1f22)}
 .project-visual.applinovo{background:radial-gradient(circle at 85% 15%,#e8b97855,transparent 50%),linear-gradient(135deg,#3b2a14,#1a1410)}
 .project-visual.asan{background:radial-gradient(circle at 85% 15%,#79b9c755,transparent 50%),linear-gradient(135deg,#123045,#0c1824)}
+.project-visual.elorawell{background:radial-gradient(circle at 85% 15%,#dba5a055,transparent 50%),linear-gradient(135deg,#3a1f2a,#1a1015)}
+.project-visual.ecogreen{background:radial-gradient(circle at 85% 15%,#83d5a655,transparent 50%),linear-gradient(135deg,#173a22,#0d1c12)}
 .project-info{padding:22px;display:flex;flex-direction:column;gap:14px;flex:1}
 .project-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .project-title-row h3{font-size:20px}

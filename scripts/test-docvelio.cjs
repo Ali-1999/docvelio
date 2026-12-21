@@ -289,7 +289,8 @@ assert(portfolio.indexOf('id="projects"')<portfolio.indexOf('id="experience"'),'
 assert(portfolio.includes('Book a 30-min interview')&&portfolio.includes('data-open-interview'),'Recruiter interview CTA missing');
 assert(portfolio.includes('Transferable Iqama')&&portfolio.includes('Available immediately'),'Recruiter availability facts missing');
 const additionalProjects=portfolio.match(/<ul class="project-grid portfolio-list"[^>]*>([\s\S]*?)<\/ul>/)?.[1] || '';
-assert.equal((additionalProjects.match(/<li class="portfolio-entry glass">/g)||[]).length,14,'Expected 14 additional portfolio projects');
+assert.equal((additionalProjects.match(/<li class="portfolio-entry glass">/g)||[]).length,13,'Expected 13 additional portfolio projects');
+assert(portfolio.includes('https://elorawell.com/')&&portfolio.includes('https://ecogreensolution.co.uk/')&&(portfolio.match(/class="project-card glass"/g)||[]).length===5,'Elora Well and Eco Green featured project cards missing');
 assert(portfolio.includes('href="#certifications"'),'Portfolio certificate navigation is missing');
 const certificateSection=portfolio.match(/<section [^>]*id="certifications"[^>]*>([\s\S]*?)<\/section>/)?.[1] || '';
 const certificatePdfs=[...certificateSection.matchAll(/href="assets\/certificates\/([a-z-]+\.pdf)" download/g)].map(match=>match[1]);
