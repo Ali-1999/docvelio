@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'../public');
 function walk(dir,files=[]){
- for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
+ for(const entry of fs.readdirSync(dir,{withFileTypes:true}).filter(e=>e.name!=='profile-template')){
   const file=path.join(dir,entry.name);
   if(entry.isDirectory())walk(file,files);
   else if(entry.name==='index.html')files.push(file);

@@ -73,7 +73,7 @@ console.log('PASS: compact social icons available on 180 tool pages across 10 la
 /* Enforce one consistent server-rendered header and meaningful content on all routes. */
 const htmlPages=[];
 function listPages(folder){
- for(const f of fs.readdirSync(folder,{withFileTypes:true})){
+ for(const f of fs.readdirSync(folder,{withFileTypes:true}).filter(e=>e.name!=='profile-template')){
   const absolute=path.join(folder,f.name);
   if(f.isDirectory())listPages(absolute);
   else if(f.name.endsWith('.html'))htmlPages.push(absolute);
@@ -183,7 +183,7 @@ assert(homepage.includes('class="section dv-home-seo"'),'Missing people-first ho
 assert(homepage.includes('/assets/seo-content.css'),'Missing homepage SEO styling');
 const pagesForAlt=[];
 function collectHtml(folder){
- for(const item of fs.readdirSync(folder,{withFileTypes:true})){
+ for(const item of fs.readdirSync(folder,{withFileTypes:true}).filter(e=>e.name!=='profile-template')){
   const full=path.join(folder,item.name);
   if(item.isDirectory())collectHtml(full);
   else if(item.name==='index.html')pagesForAlt.push(full);

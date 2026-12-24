@@ -294,7 +294,7 @@ function labelFor(lang,slug){
 function anchor(lang,slug){const prefix='/'+(lang==='en'?'':lang+'/');return prefix+(slug.startsWith('guides/')||['about','privacy','cookies','terms','contact','disclaimer','accessibility','guides'].includes(slug)?slug:'tools/'+slug)+'/';}
 let toolsDone=0,otherDone=0;
 function walk(dir){
- for(const ent of fs.readdirSync(dir,{withFileTypes:true})){
+ for(const ent of fs.readdirSync(dir,{withFileTypes:true}).filter(e=>e.name!=='profile-template')){
   const file=path.join(dir,ent.name);
   if(ent.isDirectory()){walk(file);continue;}
   if(ent.name!=='index.html')continue;

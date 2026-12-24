@@ -45,7 +45,7 @@ function setMeta(html,kind,key,value){
 }
 const files=[];
 function walk(dir){
- for(const item of fs.readdirSync(dir,{withFileTypes:true})){
+ for(const item of fs.readdirSync(dir,{withFileTypes:true}).filter(e=>e.name!=='profile-template')){
   const name=path.join(dir,item.name);
   if(item.isDirectory())walk(name);
   else if(item.name==='index.html')files.push(name);

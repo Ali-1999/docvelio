@@ -35,7 +35,7 @@ function render(l,header,footer){const t=translations[l],url=link(l);const alter
 }
 function nav(html,l){const re=/(<div class="links" id="dv-primary-nav">)([\s\S]*?)(<\/div>)/;if(!re.test(html))throw Error('Missing shared navigation '+l);const href=prefix(l)+'image-editor/';return html.replace(re,(m,a,b,c)=>b.includes('href="'+href+'"')?m:a+b+'<a href="'+href+'">'+esc(translations[l][0])+'</a>'+c);}
 function discovery(html,l){if(html.includes('class="im-discovery"'))return html;const t=translations[l];return html.replace('</main>','<section class="im-discovery"><div class="container"><h2>'+esc(t[1])+'</h2><p>'+esc(t[2])+'</p><a href="'+prefix(l)+'image-editor/">'+esc(t[0])+' ↗</a></div></section></main>');}
-function walk(dir,cb){for(const d of fs.readdirSync(dir,{withFileTypes:true})){const f=path.join(dir,d.name);if(d.isDirectory())walk(f,cb);else if(d.name.endsWith('.html'))cb(f);}}
+function walk(dir,cb){for(const d of fs.readdirSync(dir,{withFileTypes:true}).filter(e=>e.name!=='profile-template')){const f=path.join(dir,d.name);if(d.isDirectory())walk(f,cb);else if(d.name.endsWith('.html'))cb(f);}}
 function main(){
  const headers={},footers={};
  for(const l of locales){

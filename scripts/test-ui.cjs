@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path');
 const root=path.join(__dirname,'..','public');
 const html=[];
 (function walk(dir){
- for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
+ for(const entry of fs.readdirSync(dir,{withFileTypes:true}).filter(e=>e.name!=='profile-template')){
   const file=path.join(dir,entry.name);
   if(entry.isDirectory())walk(file);
   else if(entry.name.endsWith('.html'))html.push(file);

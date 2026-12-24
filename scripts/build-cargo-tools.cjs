@@ -91,7 +91,7 @@ function discovery(lang){
  const l=lang==='en'?enLabels:translations[lang].ui;
  return '<section class="cargo-discovery" data-cargo-discovery="1"><div class="container"><h2>'+esc(l[0])+'</h2><p>'+esc(l[27])+'</p>'+links(lang)+'</div></section>';
 }
-function walk(dir,fn){for(const ent of fs.readdirSync(dir,{withFileTypes:true})){const f=path.join(dir,ent.name);if(ent.isDirectory())walk(f,fn);else if(ent.name.endsWith('.html'))fn(f);}}
+function walk(dir,fn){for(const ent of fs.readdirSync(dir,{withFileTypes:true}).filter(e=>e.name!=='profile-template')){const f=path.join(dir,ent.name);if(ent.isDirectory())walk(f,fn);else if(ent.name.endsWith('.html'))fn(f);}}
 function main(){
  if(topics.length!==6)throw Error('Six cargo topics expected');
  const headers={},footers={};

@@ -19,7 +19,7 @@ const ownerCopy={
 const locales=new Set(Object.keys(ownerCopy));
 let updated=0,count=0;
 function walk(dir){
- for(const item of fs.readdirSync(dir,{withFileTypes:true})){
+ for(const item of fs.readdirSync(dir,{withFileTypes:true}).filter(e=>e.name!=='profile-template')){
   const full=path.join(dir,item.name);
   if(item.isDirectory()){walk(full);continue;}
   if(!item.name.endsWith('.html'))continue;

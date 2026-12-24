@@ -22,7 +22,7 @@ function isOrganization(node){
  return types.some(type=>type==='Organization'||type==='Corporation');
 }
 function walk(dir){
- for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
+ for(const entry of fs.readdirSync(dir,{withFileTypes:true}).filter(e=>e.name!=='profile-template')){
   const file=path.join(dir,entry.name);
   if(entry.isDirectory())walk(file);
   else if(entry.name==='index.html')apply(file);

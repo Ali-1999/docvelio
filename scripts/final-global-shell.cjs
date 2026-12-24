@@ -62,7 +62,7 @@ for(const lang of langs){
  footers[lang]=match.includes('https://www.tiktok.com/@docvelio')?match:match.replace('</footer>','<div class="dv-social-footer" style="text-align:center;padding:12px 16px"><span>Follow Docvelio: </span>'+tiktok+'</div></footer>');
 }
 let count=0;
-function walk(dir){for(const ent of fs.readdirSync(dir,{withFileTypes:true})){
+function walk(dir){for(const ent of fs.readdirSync(dir,{withFileTypes:true}).filter(e=>e.name!=='profile-template')){
  const file=path.join(dir,ent.name);if(ent.isDirectory()){walk(file);continue;}
  if(ent.name!=='index.html'&&ent.name!=='404.html')continue;
  let h=fs.readFileSync(file,'utf8'),rel=path.relative(root,file).replaceAll('\\','/');

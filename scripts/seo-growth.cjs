@@ -21,7 +21,7 @@ const words={
 const htmlEsc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let modified=0,blocks=0,assetLinks=0;
 function findPages(dir){
- for(const item of fs.readdirSync(dir,{withFileTypes:true})){
+ for(const item of fs.readdirSync(dir,{withFileTypes:true}).filter(e=>e.name!=='profile-template')){
   const file=path.join(dir,item.name);
   if(item.isDirectory()){findPages(file);continue;}
   if(item.name!=='index.html')continue;

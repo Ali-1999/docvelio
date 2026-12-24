@@ -13,7 +13,7 @@ assert(!/adsbygoogle|gtag\s*\(|fbq\s*\(/i.test(consent),'A simple preference ban
 assert(!/document\.cookie\s*=/.test(consent),'Choice is in localStorage, no unsolicited cookies');
 
 const pages=[];
-(function walk(dir){for(const item of fs.readdirSync(dir,{withFileTypes:true})){
+(function walk(dir){for(const item of fs.readdirSync(dir,{withFileTypes:true}).filter(e=>e.name!=='profile-template')){
  const file=path.join(dir,item.name);
  if(item.isDirectory())walk(file);
  else if(item.name.endsWith('.html'))pages.push(file);

@@ -35,7 +35,7 @@ certTitle:"الشهادات",downloadCertificate:"تنزيل PDF",verifyCertific
 issuerIbm:"IBM عبر Coursera",issuerCoursera:"مشروع Coursera",issuerColorado:"جامعة كولورادو بولدر عبر Coursera",issuerDuke:"جامعة ديوك عبر Coursera",
 date20261114:"14 نوفمبر 2026",date20240519:"19 مايو 2024",date20240403:"3 أبريل 2024",date20220828:"28 أغسطس 2022",date20220515:"15 مايو 2022",date20211116:"16 نوفمبر 2021",
 contactTitle:"تبحث عن موظف أو لديك موقع يحتاج إلى عمل؟ أسرع طريقة للتواصل معي هي واتساب. عادةً أرد خلال يوم.",
-whatsapp:"واتساب",email:"البريد الإلكتروني",askAi:"اسأل عن علي",
+whatsapp:"واتساب",email:"البريد الإلكتروني",profileTemplate:"قالب الملف الشخصي",askAi:"اسأل عن علي",
 navReviews:"الآراء",reviewsTitle:"ماذا يقول العملاء",reviewMeta:"تقييم 5 من 5 لتصميم WordPress على LinkedIn، يوليو 2024",reviewLink:"اقرأ التقييمات على صفحة خدماتي في LinkedIn",
 garageAOneDesc:"موقع لخدمات إصلاح السيارات وصيانتها في رأس الخيمة، الإمارات العربية المتحدة.",
 americaSportsHubDesc:"منصة للأخبار والفعاليات والمستجدات الرياضية للجمهور في الولايات المتحدة.",

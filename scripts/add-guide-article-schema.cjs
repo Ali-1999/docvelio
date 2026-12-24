@@ -6,7 +6,7 @@ const safeJson=value=>JSON.stringify(value).replace(/</g,'\\u003c');
 const plain=value=>String(value||'').replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 const attr=(tag,key)=>tag?.match(new RegExp('(?:^|\\s)'+key+'=["\\x27]([^"\\x27]*)["\\x27]','i'))?.[1]||'';
 function walk(dir,files=[]){
- for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
+ for(const entry of fs.readdirSync(dir,{withFileTypes:true}).filter(e=>e.name!=='profile-template')){
   const file=path.join(dir,entry.name);
   if(entry.isDirectory())walk(file,files);
   else if(entry.name==='index.html')files.push(file);

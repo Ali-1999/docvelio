@@ -15,7 +15,7 @@ assert.equal(patch(once,'test'),once,'Repeated installer should not duplicate ba
 assert.equal((once.match(/dv-fazier-footer-badge/g)||[]).length,1);
 assert.throws(()=>patch('<main><h1>Missing footer</h1></main>','missing'),/exactly one footer/);
 assert.throws(()=>patch('<footer></footer><footer></footer>','double'),/exactly one footer/);
-function pages(dir,out=[]){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const file=path.join(dir,e.name);if(e.isDirectory())pages(file,out);else if(e.isFile()&&(e.name==='index.html'||e.name==='404.html'))out.push(file)}return out}
+function pages(dir,out=[]){for(const e of fs.readdirSync(dir,{withFileTypes:true}).filter(e=>e.name!=='profile-template')){const file=path.join(dir,e.name);if(e.isDirectory())pages(file,out);else if(e.isFile()&&(e.name==='index.html'||e.name==='404.html'))out.push(file)}return out}
 const files=pages(root);
 assert.ok(files.length>=490,'Expected the complete multilingual site to be built');
 let total=0,langs=new Set();

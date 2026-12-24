@@ -6,7 +6,7 @@ const items=[{url:'/tools/qr-code-generator/',title:'QR Code Generator',glyph:'â
 for(const item of items)if(!fs.existsSync(path.join(root,item.url.slice(1),'index.html')))throw Error('Missing tool page '+item.url);
 let changed=0;
 function walk(dir){
- for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
+ for(const entry of fs.readdirSync(dir,{withFileTypes:true}).filter(e=>e.name!=='profile-template')){
   const full=path.join(dir,entry.name);
   if(entry.isDirectory()){if(['assets','vendor'].includes(entry.name))continue;walk(full);continue;}
   if(!entry.name.endsWith('.html'))continue;

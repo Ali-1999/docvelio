@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path');
 const root=path.join(__dirname,'..','public');
 const host='https://docvelio.com';
 const pages=[],errors=[],warnings=[];
-function walk(dir){for(const d of fs.readdirSync(dir,{withFileTypes:true})){const f=path.join(dir,d.name);if(d.isDirectory())walk(f);else if(d.name==='index.html')pages.push(f);}}
+function walk(dir){for(const d of fs.readdirSync(dir,{withFileTypes:true}).filter(e=>e.name!=='profile-template')){const f=path.join(dir,d.name);if(d.isDirectory())walk(f);else if(d.name==='index.html')pages.push(f);}}
 walk(root);
 function attr(tag,key){const pattern=new RegExp('(?:^|\\s)'+key+'=["\\x27]([^"\\x27]*)["\\x27]','i');return tag.match(pattern)?.[1]||'';}
 let missingMeta=0,missingH1=0,missingCanon=0,brokenLinks=0,missingAlt=0,thinDesc=0;

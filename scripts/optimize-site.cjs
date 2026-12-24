@@ -11,7 +11,7 @@ if(!text.includes(marker)){
 }
 let pages=0,images=0;
 function walk(dir){
- for(const ent of fs.readdirSync(dir,{withFileTypes:true})){
+ for(const ent of fs.readdirSync(dir,{withFileTypes:true}).filter(e=>e.name!=='profile-template')){
   const file=path.join(dir,ent.name);
   if(ent.isDirectory()){walk(file);continue;}
   if(ent.name!=='index.html'&&ent.name!=='404.html')continue;

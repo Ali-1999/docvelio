@@ -11,7 +11,7 @@ const attr=(tag,key)=>tag?.match(new RegExp('(?:^|\\s)'+key+'\\s*=\\s*["\\x27]([
 const allTags=(s,tag)=>[...s.matchAll(new RegExp('<'+tag+'\\b[^>]*>','gi'))].map(x=>x[0]);
 const findMeta=(head,name)=>allTags(head,'meta').find(t=>attr(t,'name').toLowerCase()===name);
 const findLink=(head,rel)=>allTags(head,'link').filter(t=>attr(t,'rel').split(/\s+/).includes(rel));
-const walk=(d,a=[])=>{for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name);if(e.isDirectory())walk(p,a);else if(e.name==='index.html')a.push(p);}return a;};
+const walk=(d,a=[])=>{for(const e of fs.readdirSync(d,{withFileTypes:true}).filter(e=>e.name!=='profile-template')){const p=path.join(d,e.name);if(e.isDirectory())walk(p,a);else if(e.name==='index.html')a.push(p);}return a;};
 const files=walk(root),info=[],links=new Map(),serious=[],warnings=[];
 function routeOf(file){return path.relative(root,file).replaceAll('\\','/').replace(/index\.html$/,'');}
 const listedXml=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
