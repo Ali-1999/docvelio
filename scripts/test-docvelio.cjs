@@ -282,7 +282,7 @@ const wranglerConfig=JSON.parse(fs.readFileSync(path.join(__dirname,'..','wrangl
 assert(!wranglerConfig.analytics_engine_datasets?.length,'Deployment must not require an Analytics Engine dataset');
 assert(!workerSource.includes('RECRUITMENT_ANALYTICS')&&!workerSource.includes('/api/recruitment/metrics')&&!aiAssistantJs.includes('/api/recruitment/metrics'),'Unsupported recruitment metrics integration must be removed');
 const portfolioCss=fs.readFileSync(path.join(root,'ali-hamza','assets','styles.css'),'utf8');
-assert(portfolioCss.includes('--paper:#EDF0EB')&&portfolioCss.includes('--pen:#2B44C6')&&portfolioCss.includes('html[data-theme]{'),'Portfolio colour system missing or not scoped above injected :root variables');
+assert(portfolioCss.includes('--paper:#EEF1F6')&&portfolioCss.includes('--pen:#2D5BFF')&&portfolioCss.includes('html[data-theme]{'),'Portfolio colour system missing or not scoped above injected :root variables');
 assert(portfolio.includes('class="project-card glass"')&&portfolio.includes('Docvelio')&&portfolio.includes('Applinovo')&&portfolio.includes('Asan Education'),'Portfolio project cards missing');
 assert(portfolioCss.includes('.project-grid{display:grid')&&portfolioCss.includes('.project-card{overflow:hidden'),'Responsive project-card layout missing');
 assert(portfolio.includes('id="langToggle"')&&portfolio.includes('id="themeToggle"'),'Bilingual and theme controls missing');

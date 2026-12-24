@@ -49,7 +49,13 @@ royalWatchesDesc:"متجر إلكتروني للساعات الفاخرة وال
 degenrexDesc:"منصة للتعليم عبر الإنترنت.",
 evincewayDesc:"شركة كندية لتطوير البرمجيات واستشارات تقنية المعلومات.",
 skopeSecurityDesc:"مزود لأنظمة الأمن وحلول المراقبة.",
-jadoreCakesDesc:"متجر بريطاني للحلويات والكعك المصمم حسب الطلب."
+jadoreCakesDesc:"متجر بريطاني للحلويات والكعك المصمم حسب الطلب.",
+flowTitle:"كيف أربط الإعلان بالعميل المحتمل",
+flow1:"إعلان بحث",flow1d:"حملة إعلانات Google لما يبحث عنه الناس",
+flow2:"صفحة هبوط",flow2d:"صفحة سريعة وجاهزة للسيو مكتوبة لهذا البحث",
+flow3:"نموذج استفسار",flow3d:"نموذج معاينة أو عرض سعر أو تواصل",
+flow4:"وسم التحويل",flow4d:"يسجل GA4 وGoogle Tag الاستفسار",
+flow5:"CRM",flow5d:"يُحفظ العميل المحتمل وتتم متابعته"
 }};
 const root=document.documentElement;
 
@@ -71,7 +77,7 @@ function setTheme(theme){
  root.dataset.theme=theme;
  const next=theme==="dark"?"light":"dark";
  if(themeToggle){themeToggle.setAttribute("aria-label","Switch to "+next+" theme");const svg=themeToggle.querySelector("svg");if(svg)svg.innerHTML=icons[next];}
- const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=theme==="dark"?"#161B22":"#EDF0EB";
+ const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=theme==="dark"?"#0E1630":"#EEF1F6";
 }
 try{const saved=localStorage.getItem("aliPortfolioTheme2");if(saved==="light"||saved==="dark")setTheme(saved)}catch(e){}
 themeToggle?.addEventListener("click",()=>{const next=root.dataset.theme==="dark"?"light":"dark";setTheme(next);try{localStorage.setItem("aliPortfolioTheme2",next)}catch(e){}});
@@ -99,3 +105,11 @@ if("IntersectionObserver" in window){
  targets.forEach(t=>io.observe(t));
 }
 try{if(localStorage.getItem("aliPortfolioLanguage")==="ar")setLanguage("ar")}catch(e){}
+
+/* Hero deck: a small tilt that follows the pointer (mouse only, motion allowed). */
+const deck=document.querySelector(".deck"),intro=document.querySelector(".intro");
+if(deck&&intro&&matchMedia("(pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+ let raf=0;
+ intro.addEventListener("pointermove",e=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const r=intro.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;deck.style.setProperty("--ty",(x*10).toFixed(2)+"deg");deck.style.setProperty("--tx",(-y*8).toFixed(2)+"deg")})});
+ intro.addEventListener("pointerleave",()=>{cancelAnimationFrame(raf);deck.style.setProperty("--ty","0deg");deck.style.setProperty("--tx","0deg")});
+}
