@@ -1,4 +1,5 @@
 import {workerFreeTikTok} from './tiktok-worker-free.js';
+import {tajdeedAssistant} from './tajdeed-assistant.js';
 /* Docvelio multilingual Excel formula assistant.
  * Cloudflare Workers AI optional binding; static site files remain asset-first.
  * Formula generation sends only the visitor's instruction (not workbook contents).
@@ -128,6 +129,7 @@ async function recruitmentChat(request,env){if(request.headers.get('Origin')!=='
 export default {
  async fetch(request,env){
   const url=new URL(request.url);
+  if(url.pathname==='/api/tajdeed/assistant')return tajdeedAssistant(request,env);
   if(url.pathname==='/api/recruitment/chat')return recruitmentChat(request,env);
   if(url.pathname==='/api/recruitment/availability')return interviewAvailability(request,env);
   if(url.pathname==='/api/recruitment/book')return createInterviewBooking(request,env);
