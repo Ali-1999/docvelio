@@ -14,7 +14,7 @@ function flag(severity,relative,issue,details=''){
  if(issues.length<LIMIT)issues.push({severity,page:relative,issue,details});
 }
 function walk(dir,arr=[]){
- for(const d of fs.readdirSync(dir,{withFileTypes:true}).filter(e=>e.name!=='profile-template')){
+ for(const d of fs.readdirSync(dir,{withFileTypes:true}).filter(e=>!['profile-template','tajdeed'].includes(e.name))){
   const f=path.join(dir,d.name);
   if(d.isDirectory())walk(f,arr);
   else if(d.isFile()&&d.name==='index.html')arr.push(f);

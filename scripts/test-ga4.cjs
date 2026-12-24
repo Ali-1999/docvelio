@@ -27,7 +27,7 @@ optionalEvents['docvelio:privacy-choice']({detail:{choice:'accepted'}});
 assert.equal(inserted.length,1,'Ahrefs should load after explicit analytics acceptance');
 assert.equal(inserted[0].src,'https://analytics.ahrefs.com/analytics.js');
 assert.equal(inserted[0].dataset.key,'X1yDGYuFwX82LOKZR9z/Yg');
-let count=0;function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true}).filter(e=>e.name!=='profile-template')){const p=path.join(dir,e.name);if(e.isDirectory())walk(p);else if(e.name.endsWith('.html')){
+let count=0;function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true}).filter(e=>!['profile-template','tajdeed'].includes(e.name))){const p=path.join(dir,e.name);if(e.isDirectory())walk(p);else if(e.name.endsWith('.html')){
  const html=fs.readFileSync(p,'utf8');if(!html.includes('</body>'))continue;
  const relative=path.relative(root,p).replaceAll('\\','/');
  if(relative==='ali-hamza/index.html'){

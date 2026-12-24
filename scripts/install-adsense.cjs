@@ -9,7 +9,7 @@ const root=path.resolve(__dirname,'../public');
 const publisher='pub-1566581424297065',client='ca-'+publisher;
 let checked=0,removedAds=0,removedAhrefs=0;
 function walk(dir){
- for(const entry of fs.readdirSync(dir,{withFileTypes:true}).filter(e=>e.name!=='profile-template')){
+ for(const entry of fs.readdirSync(dir,{withFileTypes:true}).filter(e=>!['profile-template','tajdeed'].includes(e.name))){
   const file=path.join(dir,entry.name);
   if(entry.isDirectory()){walk(file);continue;}
   if(entry.name!=='index.html')continue;

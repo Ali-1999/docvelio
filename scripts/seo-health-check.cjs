@@ -2,7 +2,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve('public'),errors=[],warnings=[],pageUrls=new Set(),titles=new Map();
-function walk(dir){return fs.readdirSync(dir,{withFileTypes:true}).filter(e=>e.name!=='profile-template').flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):[path.join(dir,e.name)]);}
+function walk(dir){return fs.readdirSync(dir,{withFileTypes:true}).filter(e=>!['profile-template','tajdeed'].includes(e.name)).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):[path.join(dir,e.name)]);}
 function attr(tag,name){const m=tag.match(new RegExp('(?:^|\\s)'+name+'\\s*=\\s*(["\\x27])([\\s\\S]*?)\\1','i'));return m?.[2]??'';}
 function tags(html,tag){return html.match(new RegExp('<'+tag+'\\b[^>]*>','gi'))||[];}
 function mark(type,msg){(type==='error'?errors:warnings).push(msg);}

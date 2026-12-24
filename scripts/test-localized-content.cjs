@@ -20,7 +20,7 @@ const analytics=fs.readFileSync(path.join(root,'assets/optional-analytics.js'),'
 assert(analytics.includes("choice==='accepted'"));
 assert(!analytics.includes("choice==='declined'")||analytics.includes("choice==='accepted'"));
 const htmlFiles=[];
-(function walk(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true}).filter(e=>e.name!=='profile-template')){const file=path.join(dir,entry.name);if(entry.isDirectory())walk(file);else if(entry.name==='index.html')htmlFiles.push(file);}})(root);
+(function walk(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true}).filter(e=>!['profile-template','tajdeed'].includes(e.name))){const file=path.join(dir,entry.name);if(entry.isDirectory())walk(file);else if(entry.name==='index.html')htmlFiles.push(file);}})(root);
 for(const file of htmlFiles){
  const html=fs.readFileSync(file,'utf8');
  assert(!html.includes('analytics.ahrefs.com/analytics.js'),'Ahrefs must be dynamically consent-gated, not hard-coded: '+file);

@@ -26,7 +26,7 @@ function patch(html,location){
  return without.replace(/<\/footer>/i,badge+'</footer>');
 }
 function walk(dir,out){
- for(const e of fs.readdirSync(dir,{withFileTypes:true}).filter(e=>e.name!=='profile-template')){
+ for(const e of fs.readdirSync(dir,{withFileTypes:true}).filter(e=>!['profile-template','tajdeed'].includes(e.name))){
   const f=path.join(dir,e.name);
   if(e.isDirectory())walk(f,out);
   else if(e.isFile()&&(e.name==='index.html'||e.name==='404.html'))out.push(f);
