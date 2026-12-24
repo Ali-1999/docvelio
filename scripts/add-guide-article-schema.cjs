@@ -15,7 +15,7 @@ function walk(dir,files=[]){
 }
 let checked=0;
 for(const file of walk(root)){
- const relative=path.relative(root,file).replaceAll('\\\\','/');
+ const relative=path.relative(root,file).replaceAll('\\','/');
  const parts=relative.split('/');
  const guideIndex=parts.indexOf('guides');
  if(guideIndex<0||!parts[guideIndex+1]||parts[guideIndex+1]==='index.html')continue;

@@ -29,7 +29,7 @@ assert.equal(inserted[0].src,'https://analytics.ahrefs.com/analytics.js');
 assert.equal(inserted[0].dataset.key,'X1yDGYuFwX82LOKZR9z/Yg');
 let count=0;function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true}).filter(e=>e.name!=='profile-template')){const p=path.join(dir,e.name);if(e.isDirectory())walk(p);else if(e.name.endsWith('.html')){
  const html=fs.readFileSync(p,'utf8');if(!html.includes('</body>'))continue;
- const relative=path.relative(root,p).replaceAll('\\\\','/');
+ const relative=path.relative(root,p).replaceAll('\\','/');
  if(relative==='ali-hamza/index.html'){
   assert(!html.includes('/assets/docvelio-ga4.js')&&!html.includes('/assets/optional-analytics.js')&&!html.includes('googletagmanager.com/gtag/js'),'Standalone portfolio must remain analytics-free without a consent UI');
   count++;continue;

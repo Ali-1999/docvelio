@@ -39,7 +39,7 @@ function main(){
  let count=0;
  for(const f of pages){
   const html=fs.readFileSync(f,'utf8');
-  const next=patch(html,path.relative(root,f));
+  const next=patch(html,path.relative(root,f).replaceAll('\\','/'));
   if(next!==html)fs.writeFileSync(f,next,'utf8');
   count++;
  }

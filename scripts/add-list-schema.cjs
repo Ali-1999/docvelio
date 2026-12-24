@@ -53,7 +53,7 @@ const cards=[...homeHtml.matchAll(/<a\b[^>]*class=["'][^"']*\btool-card\b[^"']*[
 if(!insertList(home,'dv-home-tool-list','Docvelio online tools',cards))throw Error('Homepage ItemList could not be built from visible tool cards.');
 let lists=1;
 for(const file of walk(root)){
- const relative=path.relative(root,file).replaceAll('\\\\','/');
+ const relative=path.relative(root,file).replaceAll('\\','/');
  const isGuides=/(^|\/)guides\/index\.html$/.test(relative);
  const isBlog=/(^|\/)blog\/index\.html$/.test(relative);
  if(!isGuides&&!isBlog)continue;
