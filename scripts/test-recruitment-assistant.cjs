@@ -27,6 +27,13 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
  let sent;await call([{role:'system',content:'evil'},{role:'assistant',content:'old'},{role:'user',content:'Hi'}],async(m,o)=>{sent=o;return {response:'Hello'};});
  assert.deepEqual(sent.messages.map(m=>m.role),['system','user','system']);
  assert.ok(!JSON.stringify(sent).includes('evil'));
+ const refused=await ask('Capital of France?','OFF_TOPIC');
+ const system=async m=>{await call(m,async(_,o)=>{sent=o;return {response:'Hello'};});return sent.messages.at(-1).content;};
+ const last=await system([{role:'user',content:'Capital of France?'},{role:'assistant',content:refused},{role:'user',content:'Does he know React?'}]);
+ assert.ok(!JSON.stringify(sent.messages.slice(1,-1)).includes('France'),'Refused questions are not sent again');
+ assert.match(last,/Write in English/);
+ assert.match(await system([{role:'user',content:'Ali ne kahan kaam kiya hai?'}]),/Write in Roman Urdu/);
+ assert.match(await system([{role:'user',content:'ما هي شهاداته؟'}]),/Write in Arabic/);
  // Failure handling.
  let n=0;assert.equal(await read(await call([{role:'user',content:'Hi'}],async()=>{if(!n++)throw Error('down');return {choices:[{message:{content:'Second model'}}]};})),'Second model');
  assert.equal((await call([{role:'user',content:'Hi'}],async()=>{throw Error('quota');})).status,503);

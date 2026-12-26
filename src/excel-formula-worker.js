@@ -1,6 +1,6 @@
 import {workerFreeTikTok} from './tiktok-worker-free.js';
 import {tajdeedAssistant} from './tajdeed-assistant.js';
-import {clean,grounded,offTopic,refusal,reminder,unsure} from './recruitment-guard.js';
+import {clean,grounded,offTopic,refusal,reminder,unsure,withoutRefusals} from './recruitment-guard.js';
 /* Docvelio multilingual Excel formula assistant.
  * Cloudflare Workers AI optional binding; static site files remain asset-first.
  * Formula generation sends only the visitor's instruction (not workbook contents).
@@ -144,7 +144,7 @@ async function recruitmentChat(request,env){
  while(history[0]?.role==='assistant')history.shift();
  if(history.at(-1)?.role!=='user')return recruitmentJson({error:'Please send a valid question.'},400);
  if(!env.AI)return recruitmentJson({error:'AI assistant is not configured on the hosting account.'},503);
- const question=history.at(-1).content,messages=[{role:'system',content:recruitmentSystem},...history,{role:'system',content:reminder}];
+ const question=history.at(-1).content,messages=[{role:'system',content:recruitmentSystem},...withoutRefusals(history),{role:'system',content:reminder(question)}];
  // The answer is checked as a whole before the visitor sees it, then sent in the event format the page already reads.
  const send=text=>new Response('data: '+JSON.stringify({response:text})+'\n\ndata: [DONE]\n\n',{headers:{'Content-Type':'text/event-stream; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
  let answered=false;
