@@ -34,6 +34,8 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
  assert.match(last,/Write in English/);
  assert.match(await system([{role:'user',content:'Ali ne kahan kaam kiya hai?'}]),/Write in Roman Urdu/);
  assert.match(await system([{role:'user',content:'ما هي شهاداته؟'}]),/Write in Arabic/);
+ assert.match(await system([{role:'user',content:'What SEO and Google Ads work has Ali done?'}]),/Start with one or two sentences on his Google Ads/);
+ assert.doesNotMatch(await system([{role:'user',content:'What SEO work has he done?'}]),/two parts/);
  // Failure handling.
  let n=0;assert.equal(await read(await call([{role:'user',content:'Hi'}],async()=>{if(!n++)throw Error('down');return {choices:[{message:{content:'Second model'}}]};})),'Second model');
  assert.equal((await call([{role:'user',content:'Hi'}],async()=>{throw Error('quota');})).status,503);
