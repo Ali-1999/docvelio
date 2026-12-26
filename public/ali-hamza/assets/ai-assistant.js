@@ -48,11 +48,11 @@ async function sendMessage(text){
  const pending=addMessage('assistant pending','Thinking…');
  let answer='';
  try{
-  const r=await fetch('/api/recruitment/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-4)})});
+  const r=await fetch('/api/recruitment/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-5)})});
   if(!r.ok){const d=await r.json().catch(()=>({}));throw new Error(d.error||'The assistant isn’t available right now.');}
   if(!r.body)throw new Error('This browser can’t show streamed answers.');
   const reader=r.body.getReader(),decoder=new TextDecoder();let buffer='';
-  const take=line=>{if(!line.startsWith('data:'))return;const raw=line.slice(5).trim();if(!raw||raw==='[DONE]')return;try{const part=JSON.parse(raw);const token=part.response||part.output||'';if(typeof token==='string'&&token){answer+=token;pending.classList.remove('pending');pending.textContent=answer;scrollToEnd();}}catch{}};
+  const take=line=>{if(!line.startsWith('data:'))return;const raw=line.slice(5).trim();if(!raw||raw==='[DONE]')return;try{const part=JSON.parse(raw);const token=String(part.response??part.output??'');if(token){answer+=token;pending.classList.remove('pending');pending.textContent=answer;scrollToEnd();}}catch{}};
   while(true){const {value,done}=await reader.read();if(done)break;buffer+=decoder.decode(value,{stream:true});const lines=buffer.split('\n');buffer=lines.pop()||'';lines.forEach(take);}
   take(buffer);
   if(!answer.trim())throw new Error('The assistant sent an empty answer. Try asking again.');
