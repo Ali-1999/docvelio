@@ -19,8 +19,8 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
  const good='He has worked at Lx Pantos since June 2026 and set up GA4 at Degenrex from Aug 2024.';
  assert.equal(await ask('Where does he work?',good),good);
  assert.equal(await ask('Where does he work?','He raised sales by 45%.',good),good,'Second model is used when the first invents a number');
- for(const bad of ['He raised sales by 45%.','He joined in 2017.','He has 9 years of experience.','Call +966 55 111 2222.','He earns ٨٥٠٠ riyals.'])assert.match(await ask('Tell me more',bad),/can’t confirm/,bad);
- for(const ok of ['Message +966 57 082 6521.','Call +966570826521.','GPA 2.90, 2019-2023.','He has worked in web since 2022, about 4 years.'])assert.equal(await ask('Tell me more',ok),ok);
+ for(const bad of ['He started on 6 Jun 2026.','He started on June 6, 2026.','He raised sales by 45%.','He joined in 2017.','He has 9 years of experience.','Call +966 55 111 2222.','He earns ٨٥٠٠ riyals.'])assert.match(await ask('Tell me more',bad),/can’t confirm/,bad);
+ for(const ok of ['IBM certificate, 14 Nov 2026.','Since June 2026.','Aug 2024 to present.','Java certificate on November 16, 2021.','Message +966 57 082 6521.','Call +966570826521.','GPA 2.90, 2019-2023.','He has worked in web since 2022, about 4 years.'])assert.equal(await ask('Tell me more',ok),ok);
  assert.equal(await ask('Does he have 12 years of React?','The CV does not list 12 years of React.'),'The CV does not list 12 years of React.');
  assert.equal(await ask('Hi','<think>plan</think>**Hello**, ask me about Ali.'),'Hello, ask me about Ali.');
  // What the model receives.
