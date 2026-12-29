@@ -23,7 +23,7 @@
 <title>Ali Hamza Sabir | Full Stack Developer in Riyadh, Saudi Arabia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=20261229-1"><link rel="stylesheet" href="assets/ai-assistant.css?v=20261222-2"><script src="assets/app.js?v=20261229-1" defer></script><script src="assets/ai-assistant.js?v=20261226-1" defer></script>
+<link rel="stylesheet" href="assets/styles.css?v=20261229-2"><link rel="stylesheet" href="assets/ai-assistant.css?v=20261222-2"><script src="assets/app.js?v=20261229-2" defer></script><script src="assets/ai-assistant.js?v=20261226-1" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -79,9 +79,41 @@
 <section class="block block-wide" id="work" aria-labelledby="work-title">
 <div class="block-head">
 <h2 class="block-title" id="work-title"><span data-i18n="workTitle">Work</span></h2>
-<p class="block-intro" data-i18n="workIntro">A few things I’ve designed, built and still look after. 18 projects in total.</p>
+<p class="block-intro" data-i18n="workIntro">A few things I’ve designed, built and still look after. 19 projects in total.</p>
 </div>
 <div class="project-grid" id="projects">
+<article class="project-card glass product" id="tayyar">
+<figure class="shot"><div class="frame-bar"><i></i><i></i><i></i><span>Tayyar</span></div><img src="assets/projects/tayyar.webp" alt="Tayyar dashboard showing restaurant orders sorted by stage" width="1152" height="720" loading="lazy" decoding="async"></figure>
+<div class="project-info">
+<img class="project-logo" src="assets/logos/tayyar.svg" alt="Tayyar logo" width="64" height="64" loading="lazy">
+<div class="project-head"><h3>Tayyar</h3><a class="project-url" href="https://github.com/Ali-1999/tayyar-order-desk" target="_blank" rel="noopener" data-i18n="tyCode">Source code on GitHub</a></div>
+<p data-i18n="tyDesc">My own product: a WhatsApp ordering system for restaurants. Customers order in the chat, staff answer with one tap, and the owner runs everything from one dashboard. I built it using AI-assisted development.</p>
+<p class="project-stack">JavaScript, Cloudflare Workers, D1, WhatsApp Cloud API</p>
+<p class="product-actions"><a class="btn btn-primary" href="https://wa.me/966570826521?text=Hello%20Ali%2C%20I%20would%20like%20a%20demo%20of%20Tayyar." target="_blank" rel="noopener" data-i18n="tyDemo">Ask for a demo</a></p>
+</div>
+<div class="product-more">
+<video class="product-video" controls playsinline preload="none" width="720" height="1280" poster="assets/projects/tayyar/poster.webp" aria-label="Tayyar demo video, 58 seconds, with English captions on screen"><source src="assets/projects/tayyar/tayyar-demo.mp4" type="video/mp4"></video>
+<div class="product-facts">
+<h4 data-i18n="tyWhat">What it does</h4>
+<ul class="product-list"><li data-i18n="tyF1">Customers browse the menu, choose sizes and extras, and order inside the chat</li><li data-i18n="tyF2">Staff accept with one tap; if nobody answers, the order moves to the next person</li><li data-i18n="tyF3">Riders, delivery areas, opening hours, receipts with VAT, and sales reports</li><li data-i18n="tyF4">English, Arabic and Urdu for customers, and separate data for every restaurant</li></ul>
+<h4 data-i18n="tyHow">How it is made</h4>
+<dl class="product-spec"><div><dt data-i18n="tyS1">Built with</dt><dd lang="en" dir="ltr">JavaScript, HTML and CSS, with no framework</dd></div><div><dt data-i18n="tyS2">Runs on</dt><dd lang="en" dir="ltr">Cloudflare Workers, with a timer that checks every minute</dd></div><div><dt data-i18n="tyS3">Database</dt><dd lang="en" dir="ltr">Cloudflare D1 (SQLite)</dd></div><div><dt data-i18n="tyS4">Messaging</dt><dd lang="en" dir="ltr">WhatsApp Cloud API from Meta</dd></div><div><dt data-i18n="tyS5">Online payment</dt><dd lang="en" dir="ltr">Moyasar API</dd></div><div><dt data-i18n="tyS6">Security</dt><dd lang="en" dir="ltr">Signed webhooks, encrypted keys, hashed passwords, sign-in limits</dd></div><div><dt data-i18n="tyS7">Testing and release</dt><dd lang="en" dir="ltr">Automated tests, GitHub, automatic Cloudflare deploys</dd></div></dl>
+</div>
+</div>
+<div class="product-gallery">
+<h4 id="tayyar-gallery" data-i18n="tyGallery">Gallery</h4>
+<ul role="list" aria-labelledby="tayyar-gallery">
+<li><a class="gallery-item" href="assets/projects/tayyar/orders.webp"><img src="assets/projects/tayyar/orders-thumb.webp" alt="Tayyar order board with new, preparing, ready and closed orders" width="560" height="350" loading="lazy" decoding="async"><span data-i18n="tyG1">Order board</span></a></li>
+<li><a class="gallery-item" href="assets/projects/tayyar/whatsapp-flow.webp"><img src="assets/projects/tayyar/whatsapp-flow-thumb.webp" alt="Practice screen showing a customer ordering in chat and a staff member accepting the order" width="560" height="350" loading="lazy" decoding="async"><span data-i18n="tyG2">A customer orders while staff accept</span></a></li>
+<li><a class="gallery-item" href="assets/projects/tayyar/chats.webp"><img src="assets/projects/tayyar/chats-thumb.webp" alt="Chat screen with three customers and one open conversation" width="560" height="350" loading="lazy" decoding="async"><span data-i18n="tyG3">Customer chats</span></a></li>
+<li><a class="gallery-item" href="assets/projects/tayyar/reports.webp"><img src="assets/projects/tayyar/reports-thumb.webp" alt="Reports screen with totals and sales for each day" width="560" height="350" loading="lazy" decoding="async"><span data-i18n="tyG4">Sales reports</span></a></li>
+<li><a class="gallery-item" href="assets/projects/tayyar/menu.webp"><img src="assets/projects/tayyar/menu-thumb.webp" alt="Menu screen with prices, extras and in-stock switches" width="560" height="350" loading="lazy" decoding="async"><span data-i18n="tyG5">Menu and stock</span></a></li>
+<li><a class="gallery-item" href="assets/projects/tayyar/order-details.webp"><img src="assets/projects/tayyar/order-details-thumb.webp" alt="Order window with items, VAT, history and a print receipt button" width="560" height="350" loading="lazy" decoding="async"><span data-i18n="tyG6">Order details</span></a></li>
+<li><a class="gallery-item" href="assets/projects/tayyar/mobile.webp"><img src="assets/projects/tayyar/mobile-thumb.webp" alt="Orders, chats and reports screens at phone size" width="560" height="350" loading="lazy" decoding="async"><span data-i18n="tyG7">On a phone</span></a></li>
+</ul>
+<p class="product-note" data-i18n="tyNote">Screens show sample data. The live WhatsApp and payment connections are still being tested.</p>
+</div>
+</article>
 <article class="project-card glass">
 <figure class="shot"><div class="frame-bar"><i></i><i></i><i></i><span>elorawell.com</span></div><img src="assets/projects/elorawell.webp" alt="Elora Well home page, showing the book store’s featured title and search bar" width="1152" height="720" loading="lazy" decoding="async"></figure>
 <div class="project-info">
