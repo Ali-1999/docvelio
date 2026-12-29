@@ -108,6 +108,10 @@ html[dir=rtl] .project-card .shot{transform:rotateY(-14deg) rotateX(5deg);transf
 html[dir=rtl] .project-card:nth-child(even) .shot{transform:rotateY(14deg) rotateX(5deg);transform-origin:left center}
 html body .project-card:hover .shot,html body .project-card:focus-within .shot{transform:none}
 .project-video{grid-column:1/-1;order:3;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#0E1630;box-shadow:0 18px 30px -18px rgb(var(--depth) / .35)}
+.project-more{grid-column:1/-1;order:3;min-width:0}
+.feature-list{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 36px}
+.feature-list strong{display:block;font-weight:650;color:var(--ink)}
+.feature-list span{display:block;margin-top:3px;font-size:15.5px;line-height:1.5;color:var(--ink-soft)}
 .project-video iframe,.video-link,.video-link img{display:block;width:100%;height:100%;border:0}
 .video-link{position:relative}
 .video-link img{object-fit:cover}
@@ -253,6 +257,7 @@ body .board-title{color:#fff;font-size:20px;margin-bottom:24px}
  .flow{grid-template-columns:repeat(3,minmax(0,1fr))}
  .flow li:nth-child(3)::after{display:none}
  .project-grid.portfolio-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .feature-list{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:900px){
  .block,.block-head{grid-template-columns:1fr;gap:16px}
@@ -276,6 +281,7 @@ body .board-title{color:#fff;font-size:20px;margin-bottom:24px}
  .flow li .flow-icon{grid-row:1/span 2;margin:0}
  .flow li:not(:last-child)::after{display:block;top:auto;bottom:-12px;inset-inline-start:33px;inset-inline-end:auto;width:2px;height:12px}
  .project-grid.portfolio-list{grid-template-columns:1fr}
+ .feature-list{grid-template-columns:1fr;gap:18px}
 }
 @media(max-width:560px){
  .main-area,.header-inner{width:calc(100% - 36px)}

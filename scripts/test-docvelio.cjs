@@ -296,6 +296,10 @@ assert(portfolio.includes('https://elorawell.com/')&&portfolio.includes('https:/
 const tayyarImages=[...portfolio.matchAll(/(?:href|src|poster)="(assets\/projects\/tayyar[^"]+)"/g)].map(match=>match[1]);
 assert(portfolio.includes('id="tayyar"')&&tayyarImages.length>=17,'Tayyar product gallery missing');
 for(const file of tayyarImages)assert(fs.existsSync(path.join(root,'ali-hamza',file)),'Tayyar gallery file missing: '+file);
+const rabitaImages=[...portfolio.matchAll(/(?:href|src)="(assets\/projects\/rabita[^"]+)"/g)].map(match=>match[1]);
+assert(portfolio.includes('id="rabita"')&&rabitaImages.length===9,'Rabita product gallery missing');
+for(const file of rabitaImages)assert(fs.existsSync(path.join(root,'ali-hamza',file)),'Rabita gallery file missing: '+file);
+assert(workerSource.includes('Rabita (https://docvelio.com/ali-hamza/#rabita'),'Recruitment assistant Rabita facts are missing');
 assert(workerSource.includes('Tayyar (https://docvelio.com/ali-hamza/#tayyar'),'Recruitment assistant Tayyar facts are missing');
 assert(portfolio.includes('href="#certifications"'),'Portfolio certificate navigation is missing');
 assert(portfolio.includes('id="reviews"')&&portfolio.includes('Stephen Rogan')&&portfolio.includes('linkedin.com/services/page/2819a6323816788b80'),'LinkedIn client review section missing');
