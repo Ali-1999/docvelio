@@ -8,7 +8,7 @@
 ## Implemented in source
 
 - Floating recruiter chat on the standalone portfolio; the Docvelio global header/footer are not injected.
-- CV-grounded AI responses using the existing Cloudflare Workers AI binding (`AI`) and Llama 3.1 8B instruct model.
+- CV-grounded AI responses using the existing Cloudflare Workers AI binding (`AI`): Qwen3 30B, with Llama 3.1 8B as fallback. `src/recruitment-guard.js` refuses unrelated questions and blocks numbers that are not in the CV facts.
 - System instructions prevent invented experience, dates, certifications, salary, notice period, visa sponsorship or unsupported claims.
 - Public facts from the supplied 10 November 2026 Full Stack Developer CV and portfolio are embedded in the Worker prompt. It also recognises the warehouse role from the separate CV/portfolio and explicitly avoids inventing an explanation for the overlap between the two roles.
 - Recruiter form captures name, work email, company, role, interview type, date and slot.
