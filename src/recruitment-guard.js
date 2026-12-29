@@ -1,6 +1,8 @@
 /* Checks on the portfolio assistant's answers, so relevance and accuracy do not depend on the model alone. */
 export const PHONE='966570826521';
 const FIRST_ROLE=Date.UTC(2022,2,1);
+const MONTH='(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?';
+const DAY=new RegExp('\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of\\s+)?'+MONTH+'|\\b'+MONTH+'\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b(?!\\d)','gi');
 const latin=s=>s.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776);
 const numbers=s=>latin(s).match(/\d+/g)||[];
 export function clean(raw){
@@ -14,6 +16,9 @@ export function grounded(answer,facts,question,now=Date.now()){
  if(!ok)return false;
  const known=new Set([...numbers(facts),...numbers(question)]);
  if(numbers(text).some(n=>n.length>1&&!known.has(n)))return false;
+ // A day next to a month must match a full date in the facts: "Jun 2026" must not become "6 Jun 2026".
+ const days=s=>[...latin(s).matchAll(DAY)].map(m=>(m[1]||m[4])+(m[2]||m[3]).toLowerCase()),dated=new Set([...days(facts),...days(question)]);
+ if(days(text).some(d=>!dated.has(d)))return false;
  const max=Math.ceil((now-FIRST_ROLE)/31557600000),asked=new Set(numbers(question));
  return ![...text.matchAll(/(\d+)\+?\s*(?:years?|yrs?|saal|سال|سنوات|سنة)/gi)].some(m=>Number(m[1])>max&&!asked.has(m[1]));
 }

@@ -7,14 +7,41 @@ headline:"أبني مواقع يجدها الناس ويثقون بها ويشت
 lead:"منذ عام 2022 أبني وأدير متاجر إلكترونية ومواقع لجذب العملاء المحتملين وتطبيقات ويب لعملاء في باكستان والمملكة المتحدة وكندا، إلى جانب أعمال السيو وإعلانات Google التي تجلب الزوار إليها.",
 ctaWhatsapp:"راسلني على واتساب",ctaCv:"اطلب سيرتي الذاتية بالبريد",
 factPlace:"مقيم في الرياض، المملكة العربية السعودية، بإقامة قابلة للنقل.",factAvailable:"متاح فوراً للعمل بدوام كامل أو عن بُعد.",
-workTitle:"الأعمال",workIntro:"بعض المشاريع التي صممتها وبنيتها وما زلت أديرها. 19 مشروعاً في المجموع.",
+workTitle:"الأعمال",workIntro:"بعض المشاريع التي صممتها وبنيتها وما زلت أديرها. 20 مشروعاً في المجموع.",
+tyCode:"الشيفرة المصدرية على GitHub",
+tyDesc:"منتجي الخاص: نظام طلبات عبر واتساب للمطاعم. يطلب العميل داخل المحادثة، ويرد الموظف بضغطة واحدة، ويدير المالك كل شيء من لوحة واحدة. بنيته باستخدام التطوير بمساعدة الذكاء الاصطناعي.",
+tyDemo:"اطلب عرضاً تجريبياً",
+tyWhat:"ماذا يقدم",
+tyHow:"كيف بُني",
+tyGallery:"معرض الصور",
+tyNote:"الشاشات تعرض بيانات تجريبية. ما زال ربط واتساب والدفع المباشر قيد الاختبار.",
+gClose:"إغلاق",
+gPrev:"السابق",
+gNext:"التالي",
+tyF1:"يتصفح العملاء القائمة ويختارون الحجم والإضافات ويطلبون داخل المحادثة",
+tyF2:"يقبل الموظف الطلب بضغطة واحدة، وإن لم يرد أحد ينتقل الطلب إلى الشخص التالي",
+tyF3:"المندوبون ومناطق التوصيل وساعات العمل والإيصالات مع الضريبة وتقارير المبيعات",
+tyF4:"الإنجليزية والعربية والأردية للعملاء، وبيانات منفصلة لكل مطعم",
+tyS1:"بُني باستخدام",
+tyS2:"يعمل على",
+tyS3:"قاعدة البيانات",
+tyS4:"المراسلة",
+tyS5:"الدفع الإلكتروني",
+tyS6:"الأمان",
+tyS7:"الاختبار والنشر",
+tyG1:"لوحة الطلبات",
+tyG2:"عميل يطلب وموظف يقبل الطلب",
+tyG3:"محادثات العملاء",
+tyG4:"تقارير المبيعات",
+tyG5:"القائمة والتوفر",
+tyG6:"تفاصيل الطلب",
+tyG7:"على الهاتف",
 elorawellDesc:"متجر إلكتروني متكامل لبيع الكتب الإلكترونية المسيحية. صممته وبنيته بالكامل بنفسي باستخدام التطوير بمساعدة الذكاء الاصطناعي (Vibe Engineering)، من الكتالوج وصفحات المنتجات إلى السلة والدفع.",
 ecoGreenVideo:"شاهد فيديو الموقع ونظام إدارة العملاء",
 ecoGreenDesc:"موقع لجذب العملاء المحتملين لشركة بريطانية للعزل والأسقف والطاقة الشمسية. كل شيء مبني بشكل مخصص دون نظام إدارة محتوى: صفحات الخدمات ونماذج حجز المعاينة والاستفسار، ونظام CRM يجمع كل عميل محتمل ويتابعه.",
 docvelioDesc:"أدوات مجانية لملفات PDF وWord والصور تعمل في المتصفح. بنيت المنصة وأطلقتها، بما في ذلك مئات صفحات الأدوات والأدلة بعشر لغات وبنية السيو الخاصة بها.",
 applinovoDesc:"متجر إلكتروني يتصفح فيه العملاء المنتجات حسب العلامة التجارية والطراز. طورت المتجر وبنية الكتالوج وسير عمل الإدارة.",
 asanDesc:"موقع تعليمي يستكشف فيه الطلاب البرامج ويرسلون استفساراتهم. بنيت الموقع وطريقة عرض البرامج ونماذج الاستفسار.",
-rabitaDemo:"اطلب عرضاً تجريبياً",
 rabitaDesc:"نظامي الخاص للبحث عن العملاء والتواصل معهم. يجد الأنشطة التجارية، ويفحص مواقعها، ويكتب رسالة خاصة لكل نشاط ثم يتابع معه. بنيته بمساعدة الذكاء الاصطناعي ويعمل على الإنترنت ليلاً ونهاراً.",
 rabitaNote:"الأنشطة الظاهرة في هذه الشاشات أمثلة غير حقيقية.",
 rabitaFindT:"يجد العملاء بنفسه",
@@ -151,3 +178,23 @@ document.querySelectorAll("a[data-youtube]").forEach(link=>link.addEventListener
   link.replaceWith(frame);
   frame.focus();
 }));
+
+/* Product gallery: opens pictures in a dialog. Without JavaScript each link opens the full picture. */
+document.querySelectorAll(".product-gallery").forEach(gallery=>{
+ const items=[...gallery.querySelectorAll(".gallery-item")];
+ if(!items.length||!window.HTMLDialogElement)return;
+ const label=(key,en)=>root.lang==="ar"?translations.ar[key]:en;
+ const box=document.createElement("dialog");box.className="lightbox";
+ box.innerHTML='<img alt=""><div class="lightbox-bar"><p aria-live="polite"></p><button type="button" class="control-btn" data-go="-1"></button><button type="button" class="control-btn" data-go="1"></button><button type="button" class="control-btn" data-close></button></div>';
+ document.body.append(box);
+ const img=box.querySelector("img"),text=box.querySelector("p"),[prev,next,close]=box.querySelectorAll("button");
+ let at=0;
+ function show(i){at=(i+items.length)%items.length;const a=items[at];img.src=a.href;img.alt=a.querySelector("img").alt;text.textContent=a.querySelector("span").textContent+" ("+(at+1)+"/"+items.length+")"}
+ items.forEach((a,i)=>a.addEventListener("click",e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();prev.textContent=label("gPrev","Previous");next.textContent=label("gNext","Next");close.textContent=label("gClose","Close");show(i);box.showModal();
+ }));
+ box.addEventListener("click",e=>{const b=e.target.closest("button");if(b?.dataset.go)show(at+Number(b.dataset.go));else if(b||e.target===box)box.close()});
+ box.addEventListener("keydown",e=>{const step=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(step){e.preventDefault();show(at+(root.dir==="rtl"?-step:step))}});
+ box.addEventListener("close",()=>{img.removeAttribute("src");items[at].focus()});
+});
