@@ -63,3 +63,13 @@ test('@smoke analytics defaults are denied and privacy choices never grant adver
  });
  expect(latest).toBe('denied');
 });
+test('@smoke portfolio video loads the YouTube player only after a click',async({page})=>{
+ await page.route(/youtube|ytimg/,r=>r.fulfill({status:200,contentType:'text/html',body:''}));
+ await page.goto('/ali-hamza/');
+ const video=page.locator('.project-video');
+ await expect(video.locator('a')).toHaveAttribute('href','https://www.youtube.com/watch?v=EbheD0j9umw');
+ await expect(page.locator('iframe[src*="youtube"]')).toHaveCount(0);
+ await video.locator('a').click();
+ await expect(video.locator('iframe')).toHaveAttribute('src',/youtube-nocookie\.com\/embed\/EbheD0j9umw/);
+ const box=await video.boundingBox();expect(Math.abs(box.width/box.height-16/9)).toBeLessThan(0.02);
+});

@@ -9,6 +9,7 @@ ctaWhatsapp:"راسلني على واتساب",ctaCv:"اطلب سيرتي الذ
 factPlace:"مقيم في الرياض، المملكة العربية السعودية، بإقامة قابلة للنقل.",factAvailable:"متاح فوراً للعمل بدوام كامل أو عن بُعد.",
 workTitle:"الأعمال",workIntro:"بعض المشاريع التي صممتها وبنيتها وما زلت أديرها. 18 مشروعاً في المجموع.",
 elorawellDesc:"متجر إلكتروني متكامل لبيع الكتب الإلكترونية المسيحية. صممته وبنيته بالكامل بنفسي باستخدام التطوير بمساعدة الذكاء الاصطناعي (Vibe Engineering)، من الكتالوج وصفحات المنتجات إلى السلة والدفع.",
+ecoGreenVideo:"شاهد فيديو الموقع ونظام إدارة العملاء",
 ecoGreenDesc:"موقع لجذب العملاء المحتملين لشركة بريطانية للعزل والأسقف والطاقة الشمسية. كل شيء مبني بشكل مخصص دون نظام إدارة محتوى: صفحات الخدمات ونماذج حجز المعاينة والاستفسار، ونظام CRM يجمع كل عميل محتمل ويتابعه.",
 docvelioDesc:"أدوات مجانية لملفات PDF وWord والصور تعمل في المتصفح. بنيت المنصة وأطلقتها، بما في ذلك مئات صفحات الأدوات والأدلة بعشر لغات وبنية السيو الخاصة بها.",
 applinovoDesc:"متجر إلكتروني يتصفح فيه العملاء المنتجات حسب العلامة التجارية والطراز. طورت المتجر وبنية الكتالوج وسير عمل الإدارة.",
@@ -113,3 +114,17 @@ if(deck&&intro&&matchMedia("(pointer:fine)").matches&&!matchMedia("(prefers-redu
  intro.addEventListener("pointermove",e=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const r=intro.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;deck.style.setProperty("--ty",(x*10).toFixed(2)+"deg");deck.style.setProperty("--tx",(-y*8).toFixed(2)+"deg")})});
  intro.addEventListener("pointerleave",()=>{cancelAnimationFrame(raf);deck.style.setProperty("--ty","0deg");deck.style.setProperty("--tx","0deg")});
 }
+
+/* Videos: nothing from the YouTube player loads until the visitor presses play. Without JavaScript the link opens YouTube. */
+document.querySelectorAll("a[data-youtube]").forEach(link=>link.addEventListener("click",e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  const frame=document.createElement("iframe");
+  frame.src="https://www.youtube-nocookie.com/embed/"+link.dataset.youtube+"?autoplay=1&rel=0&playsinline=1";
+  frame.title=link.dataset.title;
+  frame.allow="autoplay; encrypted-media; fullscreen; picture-in-picture";
+  frame.allowFullscreen=true;
+  frame.referrerPolicy="strict-origin-when-cross-origin";
+  link.replaceWith(frame);
+  frame.focus();
+}));

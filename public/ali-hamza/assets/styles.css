@@ -107,6 +107,14 @@ html[dir=rtl] .deck-stage{transform:rotateX(calc(12deg + var(--tx))) rotateY(cal
 html[dir=rtl] .project-card .shot{transform:rotateY(-14deg) rotateX(5deg);transform-origin:right center}
 html[dir=rtl] .project-card:nth-child(even) .shot{transform:rotateY(14deg) rotateX(5deg);transform-origin:left center}
 html body .project-card:hover .shot,html body .project-card:focus-within .shot{transform:none}
+.project-video{grid-column:1/-1;order:3;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#0E1630;box-shadow:0 18px 30px -18px rgb(var(--depth) / .35)}
+.project-video iframe,.video-link,.video-link img{display:block;width:100%;height:100%;border:0}
+.video-link{position:relative}
+.video-link img{object-fit:cover}
+.video-link:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
+.video-label{position:absolute;inset-inline-start:16px;bottom:16px;display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:12px;background:#2D5BFF;color:#fff;font-weight:600}
+.video-link:hover .video-label{background:#1B44DB}
+.video-label svg{flex:none}
 .shot-blank{aspect-ratio:1152/720;display:grid;place-items:center;background:linear-gradient(#fff,#F1F4F9)}
 .shot-blank img{width:30%;max-width:160px}
 .project-info{min-width:0}
