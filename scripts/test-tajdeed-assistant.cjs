@@ -29,5 +29,19 @@ const assert=require('node:assert/strict'),path=require('node:path'),{pathToFile
  const total=(rate,m)=>rate*m+650*m/12+100*m/12,f=x=>x.toLocaleString('en-US',{minimumFractionDigits:x%1?2:0});
  for(const [rate,m] of [[800,3],[800,6],[800,12],[700,3],[700,6],[700,12]])assert.ok(facts.includes(`${m} months = SAR ${f(total(rate,m))}`),`${rate}/${m}`);
  assert.equal(clean('<think>never closed'),'');
- console.log('Tajdeed assistant tests passed: origin, limits, redaction, fallback.');
+ // Preset questions come from memory the second time. Typed questions never do.
+ let runs=0;const count=async()=>{runs++;return {response:'The levy is SAR 800.'};};
+ await call({message:'What is the levy?'},{ip:'6',ai:count});r=await call({message:'What is the levy?'},{ip:'6',ai:count});
+ assert.equal((await r.json()).cached,true);assert.equal(runs,1);
+ await call({message:'my own question'},{ip:'6',ai:count});await call({message:'my own question'},{ip:'6',ai:count});assert.equal(runs,3);
+ await call({message:'What is the levy?',history:[{role:'user',content:'x'}]},{ip:'6',ai:count});assert.equal(runs,4,'A follow-up is answered fresh');
+ // A model that hangs is cut off and the next one answers.
+ const slow=async m=>m.includes('qwen')?new Promise(()=>{}):{response:'Backup answer'};
+ const quick=body=>worker.fetch(new Request('https://docvelio.com/api/tajdeed/assistant',{method:'POST',headers:{Origin:'https://docvelio.com','Content-Type':'application/json','CF-Connecting-IP':'7'},body:JSON.stringify(body)}),{AI:{run:slow},TAJDEED_TIMEOUT:20});
+ assert.equal((await (await quick({message:'hello'})).json()).answer,'Backup answer');
+ // After 3 failures in a row the broken model is skipped.
+ const tried=[];const half=async m=>{tried.push(m);if(m.includes('qwen'))throw Error('down');return {response:'ok answer'};};
+ for(let i=0;i<5;i++)assert.equal((await call({message:'hello'},{ip:'8',ai:half})).status,200);
+ const q=tried.filter(m=>m.includes('qwen')).length;assert.ok(q>=1&&q<=3,`tried the broken model ${q} times`);assert.ok(!tried.slice(-1)[0].includes('qwen'));
+ console.log('Tajdeed assistant tests passed: origin, limits, redaction, fallback, cache, timeout, circuit breaker.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

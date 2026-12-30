@@ -53,6 +53,18 @@ If you mention the exemption end date, the exemption conditions, the SAR 650 iqa
 Use the visitor's language and script. At most 90 words.`;
 /** The page adds a fixed warning for these, so it never depends on the model remembering. */
 export const isReported=s=>/2027|(?<![\d,.])(?:650|400)(?![\d,])|exempt|إعفاء|اعفاء|معفي|معفى|استثناء|استثنیٰ|معافی|٦٥٠|٤٠٠/i.test(s);
+/** Answers to the page's own preset questions are kept for an hour. Text that a visitor writes is never kept. */
+const PRESET=new Set(['What is the levy?','Who can use the small-business exemption?','ما هو المقابل المالي؟','من يستفيد من إعفاء المنشآت الصغيرة؟']);
+const answers=new Map();
+/** A model that fails 3 times in a row is skipped for a minute, so visitors do not wait for it. */
+const MODEL_TIMEOUT=12000,TRIP=3,REST=60000;
+const health=new Map();
+const isOpen=(model,now)=>(health.get(model)?.until||0)>now;
+const failed=(model,now)=>{const h=health.get(model)||{fails:0,until:0};h.fails++;if(h.fails>=TRIP){h.until=now+REST;h.fails=TRIP-1;}health.set(model,h);};
+export function withTimeout(promise,ms){
+ let timer;
+ return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('timeout')),ms);})]).finally(()=>clearTimeout(timer));
+}
 export async function tajdeedAssistant(request,env){
  if(request.method!=='POST')return reply({error:'method'},405);
  if(request.headers.get('Origin')!=='https://docvelio.com')return reply({error:'origin'},403);
@@ -61,6 +73,9 @@ export async function tajdeedAssistant(request,env){
  try{const raw=await request.text();if(raw.length>6000)return reply({error:'size'},413);b=JSON.parse(raw);}catch{return reply({error:'json'},400);}
  const text=typeof b?.message==='string'?b.message.trim():'';
  if(text.length<2||text.length>500)return reply({error:'length'},400);
+ const alone=!(Array.isArray(b.history)&&b.history.length),preset=alone&&PRESET.has(text);
+ const kept=preset&&answers.get(text);
+ if(kept&&Date.now()-kept.at<HOUR)return reply({...kept.data,cached:true});
  if(!env.AI)return reply({error:'unavailable'},503);
  if(limited((request.headers.get('CF-Connecting-IP')||'unknown').slice(0,80),Date.now()))return reply({error:'limit'},429);
  const history=(Array.isArray(b.history)?b.history:[]).slice(-6)
@@ -68,13 +83,20 @@ export async function tajdeedAssistant(request,env){
   .map(m=>({role:m.role,content:redact(m.content.slice(0,700))}));
  const messages=[{role:'system',content:system},...history,{role:'user',content:redact(text)},{role:'system',content:reminder}];
  for(const model of MODELS){
+  if(isOpen(model,Date.now()))continue;
   try{
    const extra=model.includes('qwen3')?messages.map(m=>m.role==='system'?{...m,content:m.content+'\n/no_think'}:m):messages;
-   const r=await env.AI.run(model,{messages:extra,max_tokens:420,temperature:0.2});
+   const r=await withTimeout(env.AI.run(model,{messages:extra,max_tokens:420,temperature:0.2}),env.TAJDEED_TIMEOUT||MODEL_TIMEOUT);
    const out=clean(r?.response??r?.choices?.[0]?.message?.content);
    if(out&&offTopic(out))return reply({answer:refusal(text),reported:false,model:'guard'});
-   if(out)return reply({answer:out,reported:isReported(out),model:model.split('/').pop()});
-  }catch(error){console.error('tajdeed assistant',model,String(error?.message||error).slice(0,160));}
+   if(out){
+    health.delete(model);
+    const data={answer:out,reported:isReported(out),model:model.split('/').pop()};
+    if(preset)answers.set(text,{at:Date.now(),data});
+    return reply(data);
+   }
+   failed(model,Date.now());
+  }catch(error){failed(model,Date.now());console.error('tajdeed assistant',model,String(error?.message||error).slice(0,160));}
  }
  return reply({error:'unavailable'},503);
 }
