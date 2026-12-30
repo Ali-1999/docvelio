@@ -13,4 +13,5 @@ for(const p of pages){
  fs.mkdirSync(path.dirname(path.join(out,p)),{recursive:true});
  fs.writeFileSync(path.join(out,p),html);
 }
+fs.copyFileSync(path.join(src,'share.png'),path.join(out,'share.png'));
 console.log('Tajdeed installed: '+pages.length+' pages at /tajdeed/.');

@@ -51,6 +51,13 @@ If it is not about Saudi iqamas, work permits, the expat levy, their fees, fines
 For any total cost, copy the number from the TOTAL COST TABLE. Do not calculate it yourself. For several workers, give the cost for one worker and say the planner adds up the whole list.
 If you mention the exemption end date, the exemption conditions, the SAR 650 iqama fee or the SAR 400 dependent fee, say it is reported and not officially confirmed. The exemption is for firms of 9 people or fewer (9 is included).
 Use the visitor's language and script. At most 90 words.`;
+/** Totals exist at two levy rates. If the model gives only one, the other is added, so nobody plans with the wrong rate. */
+const TOTALS=[['2,587.50','2,287.50'],['5,175','4,575'],['10,350','9,150']];
+export function bothRates(s){
+ const has=x=>new RegExp('(?<![\\d,])'+x.replace('.50','\\.50?')+'(?![\\d,])').test(s);
+ const missing=TOTALS.filter(([a,b])=>has(a)!==has(b));
+ return missing.length?s+'\n\n'+missing.map(([a,b])=>`SAR 800/month: SAR ${a}\nSAR 700/month: SAR ${b}`).join('\n'):s;
+}
 /** The page adds a fixed warning for these, so it never depends on the model remembering. */
 export const isReported=s=>/2027|(?<![\d,.])(?:650|400)(?![\d,])|exempt|إعفاء|اعفاء|معفي|معفى|استثناء|استثنیٰ|معافی|٦٥٠|٤٠٠/i.test(s);
 /** Answers to the page's own preset questions are kept for an hour. Text that a visitor writes is never kept. */
@@ -91,7 +98,7 @@ export async function tajdeedAssistant(request,env){
    if(out&&offTopic(out))return reply({answer:refusal(text),reported:false,model:'guard'});
    if(out){
     health.delete(model);
-    const data={answer:out,reported:isReported(out),model:model.split('/').pop()};
+    const data={answer:bothRates(out),reported:isReported(out),model:model.split('/').pop()};
     if(preset)answers.set(text,{at:Date.now(),data});
     return reply(data);
    }
