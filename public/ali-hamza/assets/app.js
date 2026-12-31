@@ -147,7 +147,7 @@ menuToggle?.addEventListener("click",()=>setMenu(!nav?.classList.contains("open"
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nav?.classList.contains("open")){setMenu(false);menuToggle?.focus()}});
 document.addEventListener("click",e=>{if(nav?.classList.contains("open")&&!nav.contains(e.target)&&!menuToggle?.contains(e.target))setMenu(false)});
 
-const navLinks=[...document.querySelectorAll(".side-nav a")];
+const navLinks=[...document.querySelectorAll(".side-nav a[href^=\"#\"]")];
 function setActive(id){navLinks.forEach(a=>{const on=a.getAttribute("href")==="#"+id;a.classList.toggle("active",on);if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")})}
 navLinks.forEach(a=>a.addEventListener("click",()=>{setActive(a.getAttribute("href").slice(1));setMenu(false)}));
 if("IntersectionObserver" in window){
