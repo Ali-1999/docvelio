@@ -51,7 +51,7 @@ function walk(dir){
  }
 }
 walk(base);
-fs.writeFileSync(path.join(base,'robots.txt'),'User-agent: *\nAllow: /\n\nSitemap: https://docvelio.com/sitemap.txt\nSitemap: https://docvelio.com/sitemap.xml\n');
+fs.writeFileSync(path.join(base,'robots.txt'),'User-agent: *\nAllow: /\n\nSitemap: https://docvelio.com/sitemap.txt\nSitemap: https://docvelio.com/sitemap.xml\nSitemap: https://docvelio.com/sitemap-marketing.xml\n');
 fs.writeFileSync(path.join(base,'_headers'),'/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  X-Frame-Options: SAMEORIGIN\n  Strict-Transport-Security: max-age=31536000\n\n/sitemap.xml\n  Content-Type: application/xml; charset=utf-8\n\n/sitemap.txt\n  Content-Type: text/plain; charset=utf-8\n\n/robots.txt\n  Content-Type: text/plain; charset=utf-8\n');
 // Keep the checked-in declaration correct even before install-adsense.cjs runs.
 fs.writeFileSync(path.join(base,'ads.txt'),'google.com, pub-1566581424297065, DIRECT, f08c47fec0942fa0\n');

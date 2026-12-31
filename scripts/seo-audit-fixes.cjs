@@ -121,7 +121,7 @@ if(urls.size!==files.length||urls.size>50000)throw Error('Sitemap exceeds allowe
 if(Buffer.byteLength(xml,'utf8')>50*1024*1024)throw Error('Sitemap exceeds Google 50 MiB uncompressed size limit');
 fs.writeFileSync(path.join(root,'sitemap.xml'),xml,{encoding:'utf8'});
 fs.writeFileSync(path.join(root,'sitemap.txt'),[...urls].sort().join('\n')+'\n',{encoding:'utf8'});
-fs.writeFileSync(path.join(root,'robots.txt'),'User-agent: *\nAllow: /\n\nSitemap: https://docvelio.com/sitemap.txt\nSitemap: https://docvelio.com/sitemap.xml\n');
+fs.writeFileSync(path.join(root,'robots.txt'),'User-agent: *\nAllow: /\n\nSitemap: https://docvelio.com/sitemap.txt\nSitemap: https://docvelio.com/sitemap.xml\nSitemap: https://docvelio.com/sitemap-marketing.xml\n');
 const headers=fs.readFileSync(path.join(root,'_headers'),'utf8');
 if(/X-Robots-Tag:\s*noindex/i.test(headers))throw Error('Page indexing is blocked');
 fs.writeFileSync(path.join(root,'assets','seo-content.css'),[
