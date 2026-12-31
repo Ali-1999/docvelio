@@ -73,3 +73,15 @@ test('@smoke portfolio video loads the YouTube player only after a click',async(
  await expect(video.locator('iframe')).toHaveAttribute('src',/youtube-nocookie\.com\/embed\/EbheD0j9umw/);
  const box=await video.boundingBox();expect(Math.abs(box.width/box.height-16/9)).toBeLessThan(0.02);
 });
+test('@smoke marketing site changes its example and builds the quote message',async({page})=>{
+ await page.goto('/ali-hamza/marketing/');
+ await page.getByRole('button',{name:'Garage'}).click();
+ await expect(page.locator('#ph')).toHaveText('Car AC not cooling?');
+ await expect(page.locator('#cpl')).toHaveText('SAR 75');
+ await page.evaluate(()=>{window.open=u=>{window.sent=u;return {}}});
+ await page.getByRole('button',{name:'Send on WhatsApp'}).click();
+ await expect(page.locator('#err')).toHaveText('Tell me what kind of business you have.');
+ await page.fill('#biz','Garage');await page.check('#n0');await page.fill('#city','Riyadh');await page.fill('#name','Test');
+ await page.getByRole('button',{name:'Send on WhatsApp'}).click();
+ expect(decodeURIComponent(await page.evaluate(()=>window.sent))).toContain('I need: Google Ads');
+});

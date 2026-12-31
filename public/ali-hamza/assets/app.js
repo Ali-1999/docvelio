@@ -1,7 +1,7 @@
 /* Ali Hamza Sabir portfolio: language, theme, menu and section highlighting.
    English text lives in the HTML; switching back to English restores it exactly. */
 const translations={ar:{
-navWork:"الأعمال",navSeo:"السيو والإعلانات",experience:"الخبرات",skills:"المهارات",certifications:"الشهادات",contact:"تواصل",
+navWork:"الأعمال",navSeo:"السيو والإعلانات",navMarketing:"التسويق",marketingLink:"شاهد خدماتي التسويقية",experience:"الخبرات",skills:"المهارات",certifications:"الشهادات",contact:"تواصل",
 introName:"علي حمزة صابر، مطور Full Stack في الرياض",
 headline:"أبني مواقع يجدها الناس ويثقون بها ويشترون منها.",
 lead:"منذ عام 2022 أبني وأدير متاجر إلكترونية ومواقع لجذب العملاء المحتملين وتطبيقات ويب لعملاء في باكستان والمملكة المتحدة وكندا، إلى جانب أعمال السيو وإعلانات Google التي تجلب الزوار إليها.",
