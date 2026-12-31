@@ -1,7 +1,7 @@
 /* Ali Hamza Sabir portfolio: language, theme, menu and section highlighting.
    English text lives in the HTML; switching back to English restores it exactly. */
 const translations={ar:{
-navWork:"الأعمال",navSeo:"السيو والإعلانات",experience:"الخبرات",skills:"المهارات",certifications:"الشهادات",contact:"تواصل",
+navWork:"الأعمال",navSeo:"السيو والإعلانات",navMarketing:"التسويق",marketingLink:"شاهد خدماتي التسويقية",experience:"الخبرات",skills:"المهارات",certifications:"الشهادات",contact:"تواصل",
 introName:"علي حمزة صابر، مطور Full Stack في الرياض",
 headline:"أبني مواقع يجدها الناس ويثقون بها ويشترون منها.",
 lead:"منذ عام 2022 أبني وأدير متاجر إلكترونية ومواقع لجذب العملاء المحتملين وتطبيقات ويب لعملاء في باكستان والمملكة المتحدة وكندا، إلى جانب أعمال السيو وإعلانات Google التي تجلب الزوار إليها.",
@@ -147,7 +147,7 @@ menuToggle?.addEventListener("click",()=>setMenu(!nav?.classList.contains("open"
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nav?.classList.contains("open")){setMenu(false);menuToggle?.focus()}});
 document.addEventListener("click",e=>{if(nav?.classList.contains("open")&&!nav.contains(e.target)&&!menuToggle?.contains(e.target))setMenu(false)});
 
-const navLinks=[...document.querySelectorAll(".side-nav a")];
+const navLinks=[...document.querySelectorAll(".side-nav a[href^=\"#\"]")];
 function setActive(id){navLinks.forEach(a=>{const on=a.getAttribute("href")==="#"+id;a.classList.toggle("active",on);if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")})}
 navLinks.forEach(a=>a.addEventListener("click",()=>{setActive(a.getAttribute("href").slice(1));setMenu(false)}));
 if("IntersectionObserver" in window){
