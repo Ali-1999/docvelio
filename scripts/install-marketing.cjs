@@ -15,4 +15,7 @@ for(const p of pages){
  for(const [,u] of h.matchAll(/(?:href|src)="(\/ali-hamza\/[^"#?]*)/g)){const f=path.join(root,'public',u);assert(fs.existsSync(u.endsWith('/')?path.join(f,'index.html'):f),'Missing '+u+' on /'+p.path)}
  for(const [,i] of h.matchAll(/href="#([^"]+)"/g))assert(ids.includes(i),'Missing #'+i+' on /'+p.path);
 }
+// The main sitemap is closed before this stage, so these pages get their own, listed in robots.txt.
+fs.writeFileSync(path.join(root,'public','sitemap-marketing.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+pages.map(p=>'<url><loc>https://docvelio.com/ali-hamza/marketing/'+p.path+'</loc></url>').join('\n')+'\n</urlset>\n');
+assert(fs.readFileSync(path.join(root,'public','robots.txt'),'utf8').includes('/sitemap-marketing.xml'),'robots.txt omits the marketing sitemap');
 console.log('Marketing site installed: '+pages.length+' pages at /ali-hamza/marketing/.');
