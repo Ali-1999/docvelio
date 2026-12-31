@@ -90,7 +90,7 @@ const recruitmentLimits=new Map();
 const candidateEmail='alihamzasbr@gmail.com';
 const candidateTimezone='Asia/Riyadh';
 const candidateFacts=[
-'Candidate: Ali Hamza Sabir. Based in Riyadh, Saudi Arabia. Pakistani national; transferable Iqama; CV states immediate availability. Contact: alihamzasbr@gmail.com, +966 570 826 521. LinkedIn https://www.linkedin.com/in/ali-hamza-19b014169/ ; GitHub https://github.com/Ali-1999 ; portfolio https://docvelio.com/ali-hamza/.',
+'Candidate: Ali Hamza Sabir. Based in Riyadh, Saudi Arabia. Pakistani national; transferable Iqama; CV states immediate availability. Contact: alihamzasbr@gmail.com, +966 570 826 521. LinkedIn https://www.linkedin.com/in/ali-hamza-19b014169/ ; Upwork https://www.upwork.com/freelancers/~01a22506fc57253b1f ; GitHub https://github.com/Ali-1999 ; portfolio https://docvelio.com/ali-hamza/.',
 'Education: BS Software Engineering, Riphah International University, Islamabad, Pakistan, February 2019–July 2023, GPA 2.90.',
 'Technical profile: HTML5, CSS3, JavaScript, jQuery, Bootstrap, PHP, CodeIgniter, MySQL, MongoDB, WordPress, custom themes/plugins, WooCommerce, Webflow, REST/API integrations, Git/GitHub, DNS, cPanel, WHM, hosting setup, website migration, CLI deployment, technical/on-page SEO, GA4, Meta and LinkedIn pixels, Google Ads, CRM/forms integrations. Tools include Postman, Figma, Canva, Adobe Photoshop, Zoho CRM, Odoo and SAP.',
 'Experience: Frontend Developer, Degenrex Inc. (Canada, remote), Aug 2024–Present in the full-stack CV: responsive SEO-focused pages using HTML/CSS/JavaScript/jQuery; WordPress/Webflow; CMS, DNS, hosting and deployments; GA4/ad pixels; SEO and image optimisation; CRM/forms/API integrations and troubleshooting.',
