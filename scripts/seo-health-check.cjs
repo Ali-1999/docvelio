@@ -1,5 +1,6 @@
 // Post-build SEO and image checks. No external dependencies.
 'use strict';
+const {isUnlisted}=require('./unlisted-pages.cjs');
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve('public'),errors=[],warnings=[],pageUrls=new Set(),titles=new Map();
 function walk(dir){return fs.readdirSync(dir,{withFileTypes:true}).filter(e=>!['profile-template','tajdeed','marketing'].includes(e.name)).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):[path.join(dir,e.name)]);}
@@ -41,7 +42,7 @@ for(const file of pages){
   }
  }
  const robot=meta.find(t=>attr(t,'name').toLowerCase()==='robots');
- if(robot&&/noindex/i.test(attr(robot,'content')))
+ if(robot&&/noindex/i.test(attr(robot,'content'))&&!isUnlisted(rel))
   mark('warning',rel+': page contains noindex (confirm intentional exclusion)');
  const langLinks=links.filter(t=>attr(t,'rel').toLowerCase()==='alternate'&&attr(t,'hreflang'));
  for(const link of langLinks){
@@ -63,7 +64,7 @@ if(fs.existsSync(path.join(root,'sitemap.xml'))){
  const unique=new Set(listed);
  if(unique.size!==listed.length)mark('error','duplicate URLs in sitemap');
  for(const url of unique)if(!pageUrls.has(url))mark('error','sitemap URL missing from generated pages: '+url);
- for(const url of pageUrls)if(!unique.has(url))mark('warning','generated page not in sitemap: '+url);
+ for(const url of pageUrls)if(!unique.has(url)&&!isUnlisted(url))mark('warning','generated page not in sitemap: '+url);
 }
 // AdSense ownership verification is retained, but ad delivery stays disabled pending CMP.
 const adsense='ca-pub-1566581424297065';

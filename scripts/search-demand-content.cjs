@@ -97,6 +97,47 @@ for(const lang of Object.keys(capacity)){
   +'<h3>'+esc(fHeading)+'</h3>'+table(['cm / mm / in / ft','m³'],units.map((u,i)=>[u,'L × W × H ÷ '+divisors[i]]))));
 }
 
+/* English calculator pages: the worked figures people search for, computed here rather than typed. */
+const box=(l,w,h)=>l+' × '+w+' × '+h;
+edit('shipping-tools/volumetric-weight-calculator',(h,f)=>{
+ h=editHead(h,f,'Volumetric Weight Calculator: kg, cm and Inches','Calculate volumetric (dimensional) weight from box size in cm or inches. Set the divisor to 5,000 or 6,000 and compare it with actual weight.');
+ if(!/<h1>[^<]*<\/h1>/.test(h))throw Error('Missing H1: '+f);
+ h=h.replace(/<h1>[^<]*<\/h1>/,'<h1>Volumetric Weight Calculator</h1>');
+ const cm=[[30,20,10],[40,30,20],[50,40,30],[60,40,40],[80,60,50],[120,80,100]];
+ const inch=[[12,12,12],[16,12,10],[18,18,16],[24,18,18],[30,20,20]];
+ return afterCalculator(h,f,'volumetric-table',
+  '<h2>Volumetric weight formula in cm and inches</h2><p>Multiply length, width and height, then divide by the divisor your carrier uses. UPS, FedEx and DHL Express commonly use 5,000 for centimetres and 139 for inches. Some services use 6,000 or 166.</p>'
+  +table(['Box size (cm)','Volume (m³)','Divisor 5,000 (kg)','Divisor 6,000 (kg)'],cm.map(b=>{const v=b[0]*b[1]*b[2];return[box(...b),num('en',v/1e6,3),num('en',v/5000,2),num('en',v/6000,2)]}))
+  +'<h3>Volumetric weight in inches and pounds</h3>'
+  +table(['Box size (in)','Volume (in³)','Divisor 139 (lb)','Divisor 166 (lb)'],inch.map(b=>{const v=b[0]*b[1]*b[2];return[box(...b),num('en',v,0),num('en',v/139,2),num('en',v/166,2)]}))
+  +'<p class="dv-ref-note">Figures are before rounding. Carriers usually round up, and some round each side first. Check the current divisor in your contract.</p>');
+});
+edit('shipping-tools/cubic-feet-calculator',(h,f)=>afterCalculator(h,f,'cbm-cubic-feet',
+ '<h2>CBM to cubic feet conversion table</h2><p>One cubic metre is '+num('en',CBM_TO_CFT,4)+' cubic feet. Multiply CBM by that figure to get cubic feet, or divide cubic feet by it to get CBM. The last column shows the share of a 20ft container ('+containers[0].volume+' m³).</p>'
+ +table(['CBM (m³)','Cubic feet (ft³)','Share of a 20ft container'],[1,2,5,10,13,14,15,20,25,27,28,30].map(v=>[String(v),num('en',v*CBM_TO_CFT,1),num('en',v/containers[0].volume*100,0)+'%']))));
+edit('shipping-tools/cubic-meter-calculator',(h,f)=>afterCalculator(h,f,'carton-volume-table',
+ '<h2>Cubic metres of common carton sizes</h2><p>The volume of one carton, and how many of them make one cubic metre by volume alone.</p>'
+ +table(['Carton (cm)','One carton (m³)','100 cartons (m³)','Cartons per 1 m³'],[[30,20,20],[30,30,30],[40,30,20],[40,40,40],[50,40,30],[60,40,40],[60,50,40],[80,60,60]].map(b=>{const v=b[0]*b[1]*b[2]/1e6;return[box(...b),num('en',v,3),num('en',v*100,1),num('en',Math.floor(1/v+1e-9),0)]}))));
+{
+ const pallet=require('../public/assets/europe-tools-core.js').pallet;
+ edit('calculators/euro-pallet-stacking-calculator',(h,f)=>{
+  if(!h.includes('</main>')||h.includes('id="pallet-table"'))throw Error('Cannot add pallet table: '+f);
+  const rows=[[600,400,400],[600,400,300],[400,300,300],[400,300,200],[300,200,200],[500,400,300]].map(b=>{const p=pallet({length:b[0],width:b[1],height:b[2],kg:.001,maxHeight:1500,loadLimit:1500});return[box(...b),String(p.perLayer),String(p.fullLayers),String(p.boxes)]});
+  return addStyles(h.replace('</main>',()=>'<section class="dv-ref-section" id="pallet-table"><div class="container"><h2>How many boxes fit on a Euro pallet?</h2><p>Boxes on a 1200 × 800 mm Euro pallet with a total height of 1,500 mm including the pallet. All boxes face the same way and weight is not limited here, so enter your carton weight above.</p>'
+   +table(['Box (mm)','Per layer','Layers','Boxes per pallet'],rows)
+   +'<h3>Standard pallet sizes</h3>'+table(['Pallet','Footprint (mm)','Common in'],[['Euro pallet (EUR 1)','1200 × 800','Europe'],['UK / industrial pallet','1200 × 1000','UK and Europe'],['GMA pallet','1219 × 1016','North America'],['Asia pallet','1100 × 1100','Asia']])
+   +'<p class="dv-ref-note">The calculator on this page covers the Euro pallet only.</p></div></section></main>'));
+ });
+}
+/* Split PDF can now save each page as its own file (public/assets/tools.js), so the page must say so. */
+edit('tools/split-pdf',(h,f)=>{
+ const swap=(a,b)=>{if(h.split(a).length!==2)throw Error('Split page copy changed: '+a);h=h.replace(a,()=>b);};
+ swap('This starter exports one PDF with selected pages. Separate downloads are not yet supported.','Yes. Under “Save as”, choose a separate PDF for each page. The selected pages download together as a ZIP file.');
+ swap('This tool creates a single output file containing the selected pages, not one file per page.','By default you get one file with the selected pages. To get one file per page, choose the separate PDF option under “Save as”.');
+ h=editHead(h,f,'Extract Pages from PDF Online: Split PDF Pages','Extract pages from a PDF into one new file, or save each page as a separate PDF in a ZIP. Free, no account, processed in your browser.');
+ return h.replace('</head>',()=>'<script defer src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script></head>');
+});
+
 /* QR and barcode pages had two inbound links each. Link them from pages where the next step is a code. */
 const next={
  'tools/barcode-generator':['tools/qr-code-generator','Need a code that opens a link or joins Wi-Fi?','Create a QR code'],

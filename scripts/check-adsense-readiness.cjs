@@ -2,6 +2,7 @@
  * Run AFTER install-adsense.cjs, install-ga4.cjs and all page generators.
  */
 'use strict';
+const {isUnlisted}=require('./unlisted-pages.cjs');
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'../public');
 const host='https://docvelio.com';
@@ -38,7 +39,7 @@ for(const file of pages){
  const accountTags=[...head.matchAll(/<meta\b[^>]*name=["']google-adsense-account["'][^>]*>/gi)];
  if(adTags.length!==0)bad('AdSense ad-delivery script must remain disabled until a certified CMP is configured: '+rel);
  if(accountTags.length!==1||!accountTags[0][0].includes(client))bad('AdSense ownership meta missing, duplicated or incorrect on '+rel);
- if(/<meta\b[^>]*\bname=["']robots["'][^>]*\bcontent=["'][^"']*noindex/i.test(head))bad('Page has noindex: '+rel);
+ if(/<meta\b[^>]*\bname=["']robots["'][^>]*\bcontent=["'][^"']*noindex/i.test(head)&&!isUnlisted(rel))bad('Page has noindex: '+rel);
  const consentAt=head.indexOf('src="/assets/docvelio-ga4.js"');
  const adsenseAt=head.indexOf('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js');
  const gaAt=head.indexOf('www.googletagmanager.com/gtag/js?id=G-1RNSZ473TY');

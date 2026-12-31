@@ -3,6 +3,7 @@
  * This is a generated-source audit; real browser, WAF and Google checks are separate.
  */
 'use strict';
+const {isUnlisted}=require('./unlisted-pages.cjs');
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const root=path.resolve(__dirname,'../public'),base='https://docvelio.com';
 const langs=new Set(['es','fr','de','pt','ar','hi','id','tr','zh']);
@@ -77,7 +78,7 @@ for(const file of files){
  if(!main)flag('high',relative,'Missing main landmark');
  if(!footer)flag('medium',relative,'Missing footer landmark');
  if(foundLang.split('-')[0]!==locale)flag('medium',relative,'HTML lang mismatch',foundLang+' expected '+locale);
- if(/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(head))flag('critical',relative,'Unexpected noindex');
+ if(/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(head)&&!isUnlisted(relative))flag('critical',relative,'Unexpected noindex');
  if(/\{\{(?:CONTACT_EMAIL|OPERATOR_NAME|JURISDICTION)\}\}/.test(src))flag('high',relative,'Unresolved operator placeholder');
  if(main&&words<60&&locale==='en')flag('review',relative,'Very short English main content','Only '+words+' whitespace-delimited words; assess real value, not padding');
  if(locale==='zh'&&text.length<100)flag('review',relative,'Very short Chinese main content','Only '+text.length+' characters');
@@ -123,7 +124,7 @@ const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
 const listed=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
 const sitemapSet=new Set(listed),pageSet=new Set(records.map(r=>r.url));
 if(listed.length!==sitemapSet.size)flag('high','sitemap.xml','Duplicate canonical sitemap URLs',listed.length+' entries, '+sitemapSet.size+' unique');
-for(const u of pageSet)if(!sitemapSet.has(u))flag('high','sitemap.xml','Generated page absent from XML sitemap',u);
+for(const u of pageSet)if(!sitemapSet.has(u)&&!isUnlisted(u))flag('high','sitemap.xml','Generated page absent from XML sitemap',u);
 for(const u of sitemapSet)if(!pageSet.has(u))flag('high','sitemap.xml','XML URL lacks generated HTML page',u);
 const perLocale={};
 for(const r of records){perLocale[r.locale]??={pages:0,tools:0,articles:0};perLocale[r.locale].pages++;if(r.type==='tool')perLocale[r.locale].tools++;if(r.type==='article')perLocale[r.locale].articles++;}
