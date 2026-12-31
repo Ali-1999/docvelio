@@ -15,6 +15,11 @@
     'remove-pages':'<label for="ranges">Pages to remove</label><input type="text" id="ranges" value="2" placeholder="e.g. 2,5-7"><p class="help">Use page numbers such as 2,5-7. At least one page must remain.</p>'
   };
   options.innerHTML = toolOptions[type] || '';
+  // English page only: the page also loads JSZip there.
+  if (type === 'split-pdf' && document.documentElement.lang === 'en') {
+    options.querySelector('.help').textContent = 'Enter the pages to keep, such as 1-3,5.';
+    options.insertAdjacentHTML('beforeend','<label for="split-output">Save as</label><select id="split-output"><option value="one">One PDF with the selected pages</option><option value="each">A separate PDF for each page (ZIP)</option></select>');
+  }
   const multi = ['merge-pdf','images-to-pdf'].includes(type);
   fileInput.multiple = multi;
   fileInput.accept = type === 'images-to-pdf' ? 'image/jpeg,image/png,.jpg,.jpeg,.png' : 'application/pdf,.pdf';
@@ -54,17 +59,18 @@
     if (resultUrl) URL.revokeObjectURL(resultUrl);
     resultUrl = null;
   }
-  const save = async (doc,name) => {
-    const bytes = await doc.save();
+  const save = async (doc,name) => showResult(new Blob([await doc.save()], {type:'application/pdf'}),name);
+  const showResult = (blob,name) => {
     clearResult();
-    const blob = new Blob([bytes], {type:'application/pdf'});
+    const isZip = blob.type === 'application/zip';
     resultUrl = URL.createObjectURL(blob);
     const heading = document.createElement('strong');
-    heading.textContent = window.dvT?.('Your PDF is ready') || 'Your PDF is ready';
+    heading.textContent = isZip ? 'Your ZIP file is ready' : window.dvT?.('Your PDF is ready') || 'Your PDF is ready';
     const download = document.createElement('a');
     download.href = resultUrl;
     download.download = name;
-    download.textContent = '↓ '+(window.dvT?.('Download PDF') || 'Download PDF');
+    download.textContent = '↓ '+(isZip ? 'Download ZIP' : window.dvT?.('Download PDF') || 'Download PDF');
+    if (isZip) { resultBox.append(heading,download); resultBox.classList.add('ready'); download.focus(); return; }
     const preview = document.createElement('a');
     preview.href = resultUrl;
     preview.target='_blank';
@@ -117,6 +123,18 @@
           const chosen = pageSelection(document.getElementById('ranges').value,total);
           const pages = type === 'split-pdf' ? chosen : input.getPageIndices().filter(i=>!chosen.includes(i));
           if (pages.length === 0) throw Error('At least one page must remain in the output.');
+          if (type === 'split-pdf' && document.getElementById('split-output')?.value === 'each') {
+            if (typeof JSZip === 'undefined') throw Error('The ZIP library did not load. Check your connection and refresh.');
+            const zip = new JSZip(), width = String(total).length;
+            for (const index of pages) {
+              const single = await PDFLib.PDFDocument.create();
+              single.addPage((await single.copyPages(input,[index]))[0]);
+              zip.file('page-'+String(index+1).padStart(width,'0')+'.pdf',await single.save());
+            }
+            showResult(await zip.generateAsync({type:'blob',mimeType:'application/zip'}),'pdf-pages.zip');
+            setMessage('Finished! Select Download ZIP below.','good');
+            return;
+          }
           const output=await PDFLib.PDFDocument.create();
           (await output.copyPages(input,pages)).forEach(p=>output.addPage(p));
           await save(output,type==='split-pdf'?'selected-pages.pdf':'pages-removed.pdf');

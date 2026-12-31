@@ -42,6 +42,25 @@ test('@smoke Split PDF creates a downloadable two-page PDF from a three-page inp
  expect(await PDFPageCount(page,result)).toBe(2);
  expect(documentUploads,'Selected PDF bytes must not be uploaded').toEqual([]);
 });
+test('@smoke Split PDF saves each selected page as its own PDF in a ZIP',async({page})=>{
+ await page.goto('/tools/split-pdf/');
+ await dismiss(page);
+ await expect.poll(async()=>page.evaluate(()=>typeof window.PDFLib+typeof window.JSZip)).toBe('objectfunction');
+ await page.locator('#documents').setInputFiles({name:'three.pdf',mimeType:'application/pdf',buffer:makePdf(3)});
+ await page.locator('#ranges').fill('1,3');
+ await page.locator('#split-output').selectOption('each');
+ await page.locator('#process').click();
+ const link=page.locator('#file-result.ready a[download]');await expect(link).toBeVisible();
+ const [download]=await Promise.all([page.waitForEvent('download'),link.click()]);
+ expect(download.suggestedFilename()).toBe('pdf-pages.zip');
+ const base64=(await fs.readFile(await download.path())).toString('base64');
+ const files=await page.evaluate(async b=>{
+  const zip=await window.JSZip.loadAsync(b,{base64:true}),out=[];
+  for(const name of Object.keys(zip.files))out.push([name,(await window.PDFLib.PDFDocument.load(await zip.files[name].async('uint8array'))).getPageCount()]);
+  return out;
+ },base64);
+ expect(files).toEqual([['page-1.pdf',1],['page-3.pdf',1]]);
+});
 test('@smoke Merge PDF combines two single-page files into one downloadable PDF',async({page})=>{
  await page.goto('/tools/merge-pdf/');
  await dismiss(page);

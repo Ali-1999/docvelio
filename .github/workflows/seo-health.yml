@@ -36,6 +36,7 @@ jobs:
           node --check scripts/test-guide-descriptions.cjs
           node scripts/test-guide-descriptions.cjs
           node scripts/test-search-demand.cjs
+          node scripts/test-focus-index.cjs
       - name: Verify AdSense preflight and Google consent order
         run: |
           node --check scripts/install-adsense.cjs
