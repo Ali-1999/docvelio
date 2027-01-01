@@ -56,9 +56,9 @@ const pages=a=>a.map(n=>n+1).join(',');
 {
  const order=rule('extra-tools.js','order'),rows=rowsOf(between(read('tools/organize-pdf'),'page-order-examples'));
  assert.equal(rows.length,9);
- for(const row of rows.slice(1,6)){const got=order(row[1],5);assert.equal(pages(got),row[1]);assert.equal(String(got.length),row[2]);}
+ for(const row of rows.slice(1,6)){assert.equal(String(order(row[1],5).length),row[2]);}
  for(const row of rows.slice(7))assert.equal(pages(order(row[1],6)),row[1]);
- assert.equal(pages(order('1-5',5)),'1,5','The page says a hyphen is not a range');
+ assert.equal(pages(order('1-5',5)),'1,2,3,4,5');assert.equal(pages(order('5-1',5)),'5,4,3,2,1');assert.equal(pages(order('5,1-4',5)),'5,1,2,3,4');assert.equal(pages(order('1,2,2-5',5)),'1,2,2,3,4,5');assert.throws(()=>order('1-6',5));assert.throws(()=>order('1-',5));
  assert.equal(order(Array(25).fill(1).join(','),5).length,25);assert.throws(()=>order(Array(26).fill(1).join(','),5));
 }
 {

@@ -10,7 +10,7 @@ assert.equal((html.match(/<h1\b/gi)||[]).length,1,'TikTok page must have exactly
 assert(html.includes('<link rel="canonical" href="'+url+'">'),'TikTok canonical incorrect');
 assert(html.includes('name="description"')&&html.includes('name="robots"'),'SEO meta missing');
 assert(html.includes('hreflang="en"')&&html.includes('hreflang="x-default"'),'English-only hreflang missing');
-assert(html.includes('application/ld+json')&&html.includes('FAQPage'),'FAQ structured data missing');
+assert(html.includes('application/ld+json')&&!html.includes('FAQPage'),'Structured data must match the visible page');
 for(const phrase of ['Save your original MP4','TikTok video link','educational use','Frequently asked questions','No. If the file already includes an embedded watermark']){
  assert(html.includes(phrase),'Missing useful educational section: '+phrase);
 }

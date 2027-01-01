@@ -30,4 +30,4 @@ const lines=fs.readFileSync(txtFile,'utf8').trim().split(/\r?\n/).filter(u=>!isU
 fs.writeFileSync(txtFile,lines.join('\n')+'\n','utf8');
 const locs=(xml.match(/<loc>/g)||[]).length;
 if(locs!==lines.length)throw Error('Sitemaps disagree: '+locs+' and '+lines.length);
-console.log('Focus index: '+marked+' translated tool and blog pages set to noindex; '+locs+' URLs left in the sitemaps.');
+console.log('Focus index: '+marked+' translated pages set to noindex; '+locs+' URLs left in the sitemaps.');

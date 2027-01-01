@@ -3,6 +3,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'../public');
 const tag='<script src="/assets/docvelio-ga4.js"></script><script src="/assets/optional-analytics.js"></script><script async src="https://www.googletagmanager.com/gtag/js?id=G-1RNSZ473TY"></script>';
+const policyHeadings={"en": "Analytics and advertising status", "es": "Estado de analítica y publicidad", "fr": "État des mesures d’audience et de la publicité", "de": "Status von Analyse und Werbung", "pt": "Estado de análise e publicidade", "ar": "حالة التحليلات والإعلانات", "hi": "एनालिटिक्स और विज्ञापन की स्थिति", "id": "Status analitik dan iklan", "tr": "Analiz ve reklam durumu", "zh": "分析与广告状态"};
 const policyNotes={
  en:'Google Analytics 4 uses Consent Mode v2. Analytics storage is denied by default; before a choice, the Google tag may send limited cookieless signals. Accepting enables analytics cookies and loads Ahrefs Analytics. Declining keeps analytics cookies off and does not load Ahrefs Analytics. This choice is not advertising consent. The AdSense ownership meta tag and ads.txt seller record are verification records; the AdSense ad-delivery script is disabled until an appropriate Google-certified consent management platform is configured where required.',
  es:'Google Analytics 4 utiliza Consent Mode v2. El almacenamiento analítico se deniega de forma predeterminada; antes de elegir, la etiqueta de Google puede enviar señales limitadas sin cookies. Aceptar activa las cookies analíticas y carga Ahrefs Analytics. Rechazar mantiene desactivadas las cookies analíticas y no carga Ahrefs Analytics. Esta elección no constituye consentimiento publicitario. La etiqueta de propiedad de AdSense y el registro ads.txt son datos de verificación; el script de anuncios permanece desactivado hasta configurar una plataforma de consentimiento certificada por Google cuando sea necesaria.',
@@ -46,7 +47,7 @@ function walk(dir){
   }
   if(/(?:^|\/)(?:privacy|cookies)\/index\.html$/.test(relative)){
    const parts=relative.split('/'),first=parts[0],lang=policyNotes[first]?first:'en',note=policyNotes[lang];
-   const block='<section id="dv-ga4-policy" class="container" aria-label="Analytics and advertising status"><h2>Analytics and advertising status</h2><p>'+note+'</p></section>';
+   const block='<section id="dv-ga4-policy" class="container" aria-label="'+policyHeadings[lang]+'"><h2>'+policyHeadings[lang]+'</h2><p>'+note+'</p></section>';
    if(/<section\b[^>]*id=["']dv-ga4-policy["'][\s\S]*?<\/section>/i.test(html))html=html.replace(/<section\b[^>]*id=["']dv-ga4-policy["'][\s\S]*?<\/section>/i,block);
    else if(html.includes('</main>'))html=html.replace('</main>',block+'</main>');
   }

@@ -3,7 +3,7 @@
 const {resolve4,resolve6}=require('node:dns').promises;
 const fs=require('node:fs');
 const root='https://docvelio.com',host='docvelio.com';
-const expectedUrls=330; // 591 pages less the 261 in unlisted-pages.cjs.
+const expectedUrls=290; // 591 pages less the 301 in unlisted-pages.cjs.
 const pages=['/','/tools/edit-pdf/','/image-editor/','/image-tools/resize-image/','/cbm-calculator/','/shipping-tools/volumetric-weight-calculator/','/blog/','/wheel-of-names/','/tools/tiktok-video-downloader/','/ar/','/es/image-tools/resize-image/'];
 const results=[],failures=[],warnings=[];
 function problem(s){failures.push(s);console.error('FAIL: '+s);}

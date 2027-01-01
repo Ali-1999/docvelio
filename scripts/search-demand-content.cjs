@@ -14,9 +14,9 @@ const FILL=0.85;
 const tools={
  'compress-pdf':['Compress PDF Online: Make Scanned PDFs Smaller','Reduce the size of a scanned or image-heavy PDF in your browser. Pages become compressed images, so searchable text and form fields are removed.'],
  'merge-pdf':['Merge PDF Files Online: Combine PDFs in Order','Combine two or more PDF files into one document, in the order you select them. Free, no account, and the files are processed in your browser.'],
- 'sign-pdf':['Sign PDF Online: Draw and Place a Signature','Draw your signature with a mouse or finger, place it on the PDF and download a signed copy. Free, no account, processed in your browser.'],
+ 'sign-pdf':['Sign PDF Online: Draw a Signature on Your PDF','Draw your signature with a mouse or finger, add it to the first or last page and download a signed copy. Free, no account, processed in your browser.'],
  'fill-pdf':['Fill PDF Forms Online: Text Fields and Checkboxes','Fill in the text fields and checkboxes of an interactive PDF form, then download the completed copy. Free, no account, processed in your browser.'],
- 'pdf-to-jpg':['PDF to JPG Converter: Save PDF Pages as Images','Convert PDF pages to high-resolution JPG images. Several pages download together as a ZIP. Free, no account, processed in your browser.'],
+ 'pdf-to-jpg':['PDF to JPG Converter: Save PDF Pages as Images','Convert PDF pages to JPG images you can share or upload. Several pages download together as a ZIP. Free, no account, processed in your browser.'],
  'pdf-to-png':['PDF to PNG Converter: Save PDF Pages as PNG','Convert PDF pages to clear PNG images, one file per page. Free, no account, and the PDF is processed in your browser.'],
  'pdf-to-text':['Extract Text from PDF Online: PDF to TXT','Pull the selectable text out of a PDF and save it as a TXT file. Free and processed in your browser. Scanned pages need separate OCR software.'],
  'images-to-pdf':['JPG to PDF and PNG to PDF: Combine Images','Turn JPG and PNG photos, scans or receipts into a single A4 PDF. Free, no account, and the images are processed in your browser.'],
@@ -161,12 +161,12 @@ const toolHelp=(slug,id,body)=>beforeSection('tools/'+slug,'<section class="dv-s
 toolHelp('organize-pdf','page-order-examples',
  '<h2>Page order examples you can copy</h2><p>These examples are for a PDF with five pages. Type the list into “New page order”.</p>'
  +table(['What you want','Type this','Pages in the new file'],[
-  ['Reverse the page order','5,4,3,2,1'],['Move the last page to the front','5,1,2,3,4'],['Duplicate page 2','1,2,2,3,4,5'],
-  ['Two full copies, one after the other','1,2,3,4,5,1,2,3,4,5'],['Every page twice in a row','1,1,2,2,3,3,4,4,5,5']
- ].map(r=>[...r,String(r[1].split(',').length)]))
+  ['Reverse the page order','5-1','5'],['Move the last page to the front','5,1-4','5'],['Duplicate page 2','1,2,2-5','6'],
+  ['Two full copies, one after the other','1-5,1-5','10'],['Every page twice in a row','1,1,2,2,3,3,4,4,5,5','10']
+ ])
  +'<h3>Collate a double-sided scan</h3><p>Suppose you scanned three sheets one side at a time. Pages 1 to 3 are the fronts and pages 4 to 6 are the backs.</p>'
  +table(['How the backs were scanned','Type this'],[['In the same order as the fronts','1,4,2,5,3,6'],['In reverse, after flipping the stack','1,6,2,5,3,4']])
- +'<h3>Rules for the list</h3><ul><li>List every page you want to keep. The box starts with 1,2,3, so a longer PDF loses its other pages if you leave it unchanged.</li><li>Write each number out. A hyphen is read as a comma here, so 1-5 gives you pages 1 and 5 only.</li><li>The list can hold up to five times as many entries as the PDF has pages.</li></ul>');
+ +'<h3>Rules for the list</h3><ul><li>List every page you want to keep. The box starts with 1,2,3, so a longer PDF loses its other pages if you leave it unchanged.</li><li>Use a hyphen for a range. 1-5 gives pages 1 to 5, and 5-1 gives the same pages in reverse.</li><li>The list can hold up to five times as many entries as the PDF has pages.</li></ul>');
 toolHelp('pdf-to-text','text-layer-check',
  '<h2>Check whether your PDF has text to extract</h2><p>Open the PDF in any reader and try to highlight one word, or search for a word you can see on the page. If that works, the page has text this tool can read. If the whole page highlights as one block, or the search finds nothing, the page is probably a picture.</p>'
  +'<h3>What the TXT file looks like</h3><ul><li>The file is called extracted-text.txt. Pages follow in order with an empty line after each one. The tool adds no page markers.</li><li>Lines break roughly where they break on the page, so a paragraph is usually split over several lines.</li><li>Fonts, images and table borders are left out. Cells in a table row usually end up on one line with spaces between them.</li><li>You can open the file in Word, but it is plain text and not a DOCX copy of the layout.</li></ul>'
