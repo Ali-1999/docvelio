@@ -58,7 +58,7 @@ jobs:
           for attempt in 1 2 3 4 5; do
             page="$(curl -sSL --connect-timeout 10 --max-time 25 -o /tmp/docvelio-tiktok-page -w '%{http_code}' 'https://docvelio.com/tools/tiktok-video-downloader/' || true)"
             status="$(curl -sSL --connect-timeout 10 --max-time 25 -o /tmp/docvelio-tiktok-api -w '%{http_code}' 'https://docvelio.com/api/tiktok/status' || true)"
-            if [[ "$page" == "200" && "$status" == "200" ]] && grep -q 'id="tk-link-download"' /tmp/docvelio-tiktok-page && grep -q '"available"' /tmp/docvelio-tiktok-api; then
+            if [[ "$page" == "200" && "$status" == "200" ]] && grep -q 'id="tk-save"' /tmp/docvelio-tiktok-page && grep -q '"available"' /tmp/docvelio-tiktok-api; then
               echo "Live Docvelio TikTok page and API responded successfully."
               cat /tmp/docvelio-tiktok-api
               exit 0

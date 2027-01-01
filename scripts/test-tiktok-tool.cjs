@@ -15,18 +15,14 @@ for(const phrase of ['Save your original MP4','TikTok video link','educational u
  assert(html.includes(phrase),'Missing useful educational section: '+phrase);
 }
 assert(html.includes('id="tk-file"')&&html.includes('id="tk-save"')&&html.includes('id="tk-open"'),'Main controls absent');
-assert(html.includes('id="tk-link-download"')&&html.includes('id="tk-permission"'),'Permitted public-link download UI missing');
+assert(!/tk-link-download|\/api\/tiktok|backendReady/.test(html),'The page must not offer downloads from TikTok links');
 assert(html.includes('id="tk-paste"')&&html.includes("navigator.clipboard.readText()"),'Clipboard paste flow missing');
-assert(html.includes('id="tk-progress"')&&html.includes('progress.hidden=false')&&html.includes('progress.hidden=true'),'Busy status must be shown and restored');
 assert(html.includes('tk-url-row')&&html.includes('tk-button:focus-visible'),'Responsive accessible input styling missing');
 assert(html.includes('TikTok video, MP3 audio, photo slideshow or Story'),'Honest capabilities and format SEO section missing');
 assert(html.includes('MP3 requires actual audio extraction'),'Unsupported format must not be presented as working');
 
-assert(html.includes("fetch('/api/tiktok/download'")&&html.includes("fetch('/api/tiktok/status'"),'Gateway routes missing from UI');
-assert(html.includes("backendReady=false")&&html.includes("button.disabled=!backendReady"),'Downloader must fail closed while backend is not configured');
 const worker=fs.readFileSync(path.join(root,'..','src','excel-formula-worker.js'),'utf8');
-assert(worker.includes("'/api/tiktok/download'")&&worker.includes("'/api/tiktok/status'"),'Cloudflare backend gateway missing');
-assert(worker.includes('TIKTOK_BACKEND_URL')&&worker.includes('TIKTOK_BACKEND_TOKEN'),'Backend binding configuration missing');
+assert(worker.includes('const TIKTOK_LINK_DOWNLOADS=false'),'Link downloads must stay off in the Worker');
 
 assert(html.includes('URL.createObjectURL')&&html.includes('URL.revokeObjectURL'),'Local-only saver missing cleanup');
 assert(html.includes("'vm.tiktok.com'")&&html.includes("'vt.tiktok.com'")&&html.includes("u.protocol!=='https:'"),'TikTok URL allowlist missing');
@@ -57,4 +53,11 @@ for(const tool of ['tools/tiktok-video-downloader','tools/qr-code-generator','to
   assert(content.includes(asset),'Missing shared navigation asset '+asset+': '+tool);
 }
 
+(async()=>{
+ const mod=await import(require('node:url').pathToFileURL(path.join(root,'..','src','excel-formula-worker.js')));
+ const call=(p,init)=>mod.default.fetch(new Request('https://docvelio.com'+p,init),{},{});
+ assert.equal((await (await call('/api/tiktok/status')).json()).available,false);
+ const res=await call('/api/tiktok/download',{method:'POST',headers:{'Origin':'https://docvelio.com','Content-Type':'application/json'},body:JSON.stringify({url:'https://www.tiktok.com/@a/video/1',authorized:true})});
+ assert.equal(res.status,410,'Direct calls must be refused too');
+})().catch(e=>{console.error(e);process.exitCode=1;});
 console.log('PASS: TikTok educational page, original MP4 workflow, SEO, verified sitemap URLs, GA4, and internal links.');
