@@ -1,0 +1,22 @@
+name: Build 12 Shabd APK (unsigned)
+# Lives on this branch only. The result goes to the apk-output branch and is signed elsewhere:
+# the signing key must never be in this public repository.
+on:
+  push:
+    branches: [android/12-shabd]
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build
+        run: bash android-12-shabd/build.sh "$GITHUB_WORKSPACE/games/12-shabd" 2>&1 | tee /tmp/build.log
+      - name: Publish to the apk-output branch
+        if: always()
+        run: |
+          mkdir /tmp/o && cp /tmp/build.log /tmp/o/ && cp android-12-shabd/out/unsigned.apk android-12-shabd/out/apksigner.jar /tmp/o/ || true
+          cd /tmp/o && git init -q -b apk-output && git add . && git -c user.name=github-actions -c user.email=actions@github.com commit -qm "Unsigned build of $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" apk-output
