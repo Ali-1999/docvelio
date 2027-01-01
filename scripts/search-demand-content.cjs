@@ -14,9 +14,9 @@ const FILL=0.85;
 const tools={
  'compress-pdf':['Compress PDF Online: Make Scanned PDFs Smaller','Reduce the size of a scanned or image-heavy PDF in your browser. Pages become compressed images, so searchable text and form fields are removed.'],
  'merge-pdf':['Merge PDF Files Online: Combine PDFs in Order','Combine two or more PDF files into one document, in the order you select them. Free, no account, and the files are processed in your browser.'],
- 'sign-pdf':['Sign PDF Online: Draw and Place a Signature','Draw your signature with a mouse or finger, place it on the PDF and download a signed copy. Free, no account, processed in your browser.'],
+ 'sign-pdf':['Sign PDF Online: Draw a Signature on Your PDF','Draw your signature with a mouse or finger, add it to the first or last page and download a signed copy. Free, no account, processed in your browser.'],
  'fill-pdf':['Fill PDF Forms Online: Text Fields and Checkboxes','Fill in the text fields and checkboxes of an interactive PDF form, then download the completed copy. Free, no account, processed in your browser.'],
- 'pdf-to-jpg':['PDF to JPG Converter: Save PDF Pages as Images','Convert PDF pages to high-resolution JPG images. Several pages download together as a ZIP. Free, no account, processed in your browser.'],
+ 'pdf-to-jpg':['PDF to JPG Converter: Save PDF Pages as Images','Convert PDF pages to JPG images you can share or upload. Several pages download together as a ZIP. Free, no account, processed in your browser.'],
  'pdf-to-png':['PDF to PNG Converter: Save PDF Pages as PNG','Convert PDF pages to clear PNG images, one file per page. Free, no account, and the PDF is processed in your browser.'],
  'pdf-to-text':['Extract Text from PDF Online: PDF to TXT','Pull the selectable text out of a PDF and save it as a TXT file. Free and processed in your browser. Scanned pages need separate OCR software.'],
  'images-to-pdf':['JPG to PDF and PNG to PDF: Combine Images','Turn JPG and PNG photos, scans or receipts into a single A4 PDF. Free, no account, and the images are processed in your browser.'],
@@ -138,6 +138,51 @@ edit('tools/split-pdf',(h,f)=>{
  return h.replace('</head>',()=>'<script defer src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script></head>');
 });
 
+/* Worked help on five English tool pages. Every example follows the input rules in public/assets/extra-tools.js
+ * and public/assets/tools.js; scripts/test-search-demand.cjs runs the examples through those same rules. */
+function beforeSection(rel,marker,id,body){edit(rel,(h,f)=>{
+ if(h.includes('id="'+id+'"'))throw Error('Search demand content ran twice: '+f);
+ const at=h.indexOf(marker);
+ if(at<0||h.indexOf(marker,at+1)>=0)throw Error('Expected one "'+marker+'" on '+f);
+ return addStyles(h.slice(0,at)+'<section class="dv-ref-section" id="'+id+'"><div class="container">'+body+'</div></section>'+h.slice(at));
+});}
+const toolHelp=(slug,id,body)=>beforeSection('tools/'+slug,'<section class="dv-search-answer"',id,body);
+{
+ const {paper}=require('../public/assets/europe-tools-core.js');
+ const dpis=[72,150,300,600];
+ const rows=['A5','A4','A3','A2','Letter'].map(size=>[size+' ('+paper({size,dpi:300}).mm.join(' × ')+' mm)',...dpis.map(dpi=>paper({size,dpi}).pixels.join(' × '))]);
+ const photo=[3000,2000],cm=n=>num('en',n/300*2.54,1);
+ beforeSection('image-tools/a4-a3-dpi-pixel-calculator','<section class="dv-eu-related"','paper-pixels-table',
+  '<h2>A5, A4, A3, A2 and Letter size in pixels</h2><p>Width × height in pixels for a portrait page. For landscape, swap the two numbers.</p>'
+  +table(['Paper size',...dpis.map(d=>d+' DPI')],rows)
+  +'<p>Doubling the DPI doubles both sides, so a 600 DPI page has about four times as many pixels as a 300 DPI page. Many printers ask for 300 DPI. Check what yours needs before you start the design.</p>'
+  +'<h3>Is my photo large enough to print?</h3><p>Divide each side of the photo in pixels by the DPI to get the print size in inches, then multiply by 2.54 for centimetres. A '+photo.join(' × ')+' pixel photo at 300 DPI prints at '+photo.map(cm).join(' × ')+' cm. That is smaller than A4. Enlarging the file adds pixels but does not bring back detail the photo never had.</p>');
+}
+toolHelp('organize-pdf','page-order-examples',
+ '<h2>Page order examples you can copy</h2><p>These examples are for a PDF with five pages. Type the list into “New page order”.</p>'
+ +table(['What you want','Type this','Pages in the new file'],[
+  ['Reverse the page order','5-1','5'],['Move the last page to the front','5,1-4','5'],['Duplicate page 2','1,2,2-5','6'],
+  ['Two full copies, one after the other','1-5,1-5','10'],['Every page twice in a row','1,1,2,2,3,3,4,4,5,5','10']
+ ])
+ +'<h3>Collate a double-sided scan</h3><p>Suppose you scanned three sheets one side at a time. Pages 1 to 3 are the fronts and pages 4 to 6 are the backs.</p>'
+ +table(['How the backs were scanned','Type this'],[['In the same order as the fronts','1,4,2,5,3,6'],['In reverse, after flipping the stack','1,6,2,5,3,4']])
+ +'<h3>Rules for the list</h3><ul><li>List every page you want to keep. The box starts with 1,2,3, so a longer PDF loses its other pages if you leave it unchanged.</li><li>Use a hyphen for a range. 1-5 gives pages 1 to 5, and 5-1 gives the same pages in reverse.</li><li>The list can hold up to five times as many entries as the PDF has pages.</li></ul>');
+toolHelp('pdf-to-text','text-layer-check',
+ '<h2>Check whether your PDF has text to extract</h2><p>Open the PDF in any reader and try to highlight one word, or search for a word you can see on the page. If that works, the page has text this tool can read. If the whole page highlights as one block, or the search finds nothing, the page is probably a picture.</p>'
+ +'<h3>What the TXT file looks like</h3><ul><li>The file is called extracted-text.txt. Pages follow in order with an empty line after each one. The tool adds no page markers.</li><li>Lines break roughly where they break on the page, so a paragraph is usually split over several lines.</li><li>Fonts, images and table borders are left out. Cells in a table row usually end up on one line with spaces between them.</li><li>You can open the file in Word, but it is plain text and not a DOCX copy of the layout.</li></ul>'
+ +'<h3>When the result is wrong or empty</h3>'
+ +table(['What you see','Likely cause'],[['Only empty lines','The pages are scanned images'],['Wrong letters or symbols','The PDF font does not map to real characters'],['Columns mixed together','Text is saved in the order the PDF stores it'],['An error about a password','The PDF needs a password to open']]));
+toolHelp('sign-pdf','sign-steps',
+ '<h2>How to sign a PDF step by step</h2><ol><li>Choose your PDF. The limit is 100 MB.</li><li>Pick “Last page” or “First page”. Other pages cannot be selected.</li><li>Draw in the box. Fill most of it, because the whole box is placed on the page and a small drawing stays small.</li><li>Select “Process file”. The signature goes near the bottom right corner, in an area about 9 cm wide on an A4 page.</li><li>Open signed-copy.pdf and check that the signature does not cover any text. This tool cannot move it.</li></ol>'
+ +'<p>For any other page, save your signature as a PNG and use <a href="/tools/add-image-to-pdf/">Add Image to PDF</a>, which accepts a page number.</p>'
+ +'<h3>Drawn signature or certificate signature?</h3><p>A drawn signature is a picture on the page. It does not record who drew it or show whether the file changed later. A certificate signature stores cryptographic data in the PDF, so a PDF reader can detect later changes. This tool cannot create or check one. If your PDF already has one, adding a drawing may stop it validating. Ask the person receiving the document which type they accept.</p>');
+toolHelp('remove-pages','remove-page-examples',
+ '<h2>Page list examples for a 10-page PDF</h2>'
+ +table(['What you want to remove','Type this','Original pages left'],[
+  ['One page','4','1-3, 5-10'],['The first and last page','1,10','2-9'],['A block of pages','3-6','1-2, 7-10'],['Single pages and a block','1,4-6,9','2-3, 7-8, 10'],['Every even page','2,4,6,8,10','1, 3, 5, 7, 9']])
+ +'<h3>Remove duplicate pages</h3><p>The tool does not look for duplicates, so find them first. Scroll through the PDF in a reader and note the position of each extra copy. If page 4 appears again as pages 5 and 8, type 5,8 to keep the first copy.</p><p>All numbers refer to the original file. Page 8 is still page 8 in your list, even though page 5 is removed too.</p>'
+ +'<h3>If the list is not accepted</h3><ul><li>A page number is higher than the last page of the PDF.</li><li>A range runs backwards. Write 5-7, not 7-5.</li><li>There is an empty entry, as in 2,,5 or a comma at the end.</li><li>The list contains words. Write 10, not “last”.</li></ul>');
+
 /* QR and barcode pages had two inbound links each. Link them from pages where the next step is a code. */
 const next={
  'tools/barcode-generator':['tools/qr-code-generator','Need a code that opens a link or joins Wi-Fi?','Create a QR code'],
@@ -152,4 +197,4 @@ for(const [source,[target,question,anchor]] of Object.entries(next))edit(source,
  if(!h.includes('</main>'))throw Error('Missing main: '+f);
  return addStyles(h.replace('</main>',()=>'<section class="dv-ref-section" data-dv-next-tool="1"><div class="container"><p>'+esc(question)+' <a href="/'+target+'/">'+esc(anchor)+'</a>.</p></div></section></main>'));
 });
-console.log('Search demand content: '+Object.keys(tools).length+' tool titles, '+Object.keys(capacity).length+' container tables, '+Object.keys(convert).length+' CBM tables, '+Object.keys(next).length+' tool links.');
+console.log('Search demand content: '+Object.keys(tools).length+' tool titles, '+Object.keys(capacity).length+' container tables, '+Object.keys(convert).length+' CBM tables, 5 tool help sections, '+Object.keys(next).length+' tool links.');

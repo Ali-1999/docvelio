@@ -26,8 +26,13 @@ Check: `node scripts/test-search-demand.cjs` after the production build.
 - Compare Search Console coverage and impressions four and eight weeks after release.
 
 ## Second change: fewer, stronger pages
-- 261 short translated PDF tool and blog pages are now `noindex,follow` and out of the sitemaps and hreflang (`scripts/unlisted-pages.cjs`, `scripts/focus-index.cjs`). They stay online and in the language menu. The owner asked for this on 1 January 2027.
-- Translated home, image, shipping and guide pages stay indexable.
+- 301 short translated PDF tool, blog and guide pages are `noindex,follow` and out of the sitemaps and hreflang (`scripts/unlisted-pages.cjs`, `scripts/focus-index.cjs`). They stay online and in the language menu. The owner asked for this on 1 January 2027.
+- Translated home, image and shipping pages stay indexable, and so do the full-length Chinese guides.
 - To bring a language back, expand its pages, then narrow the pattern and `EXPECTED`.
 - Split PDF can save each page as its own PDF in a ZIP.
 - Worked tables on the volumetric weight, cubic feet, cubic metre and Euro pallet calculators.
+
+## Third change: help sections on five English tool pages
+- Added to the A4/A3 DPI calculator, Organize PDF, PDF to Text, Sign PDF and Remove Pages.
+- Examples use the input format each tool accepts. The test runs the page-list examples through the tools' own parsing functions and compares the pixel table with the calculator.
+- If one of these tools changes its input rules, output name or limits, update its section in `scripts/search-demand-content.cjs`.
