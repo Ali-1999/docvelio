@@ -91,7 +91,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&G.mode==='
 function over(){G.mode='over';G.cmp=false;pipe.hurt=0;pipe.wave=-1;bike.visible=true;snd.S.playing=false;const sc=Math.round(G.score),nb=sc>G.best;if(nb){G.best=sc;store.set('best',sc)}
   $('oh').textContent=G.max>=12?'Cinema complete!':nb?'Naya record!':'Ride khatam';$('os').textContent=sc.toLocaleString('en');
   store.set('bank',G.bank);const nu=BIKES.findIndex(b=>b.need>G.bank0&&b.need<=G.bank);$('ou').hidden=nu<0;if(nu>0)$('ou').textContent='Nayi bike khul gayi: '+BIKES[nu].n;
-  $('send').hidden=!net.ok||sc<1;$('rank').textContent='';$('ol').textContent=`${G.max}/12 shabd, ${(G.dist/1000).toFixed(1)} km, ${G.near} baal baal bache`;
+  $('send').hidden=!net.ok||G.secs<5;$('rank').textContent='';$('ol').textContent=`${G.max}/12 shabd, ${(G.dist/1000).toFixed(1)} km, ${G.near} baal baal bache`;
   poster();ui();$('again').focus()}
 function shareText(){return`12 Shabd: maine ${G.max}/12 shabd jama kiye, score ${Math.round(G.score).toLocaleString('en')}. Aaj ki sarak sab ke liye same hai. Tum kar ke dikhao! https://docvelio.com/games/12-shabd/`}
 $('copy').onclick=async()=>{if(window.App12){App12.share(shareText());return}if(phone&&navigator.share&&!window.claude){try{await navigator.share({text:shareText()})}catch(e){}return}try{await navigator.clipboard.writeText(shareText());$('copy').textContent='Copy ho gaya'}catch(e){$('copy').textContent='Copy nahi hua'}setTimeout(()=>$('copy').textContent='Challenge bhejo',1600)};
