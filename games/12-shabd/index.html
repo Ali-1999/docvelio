@@ -81,5 +81,11 @@ body::before,body::after{content:"";position:absolute;left:0;right:0;height:0;ba
 <section class="lay" id="bd"><div class="bar"><button id="bb2">Wapas</button></div><h1>Top riders</h1><div class="row"><button id="b1" aria-pressed="true">Aaj</button><button id="b2" aria-pressed="false">Hamesha</button></div><ol id="list" aria-live="polite"></ol></section>
 <section class="lay" id="st"><div class="bar"><button class="home">Menu</button><button id="cmp2" aria-pressed="false">Pehle / Baad</button></div><div><div id="say" aria-live="polite"></div><div id="chips"></div></div></section>
 <div id="load" style="z-index:5" role="status">Sarak ban rahi hai…</div>
+<script>
+{ // say so when the game cannot start, instead of loading for ever
+  const say=()=>{if(!document.body.classList.contains('ready'))document.getElementById('load').textContent='Is browser mein 3D (WebGL2) nahi chal raha. Chrome ya Safari ka naya version try karo.'};
+  addEventListener('error',say);addEventListener('unhandledrejection',say);
+}
+</script>
 <script type="module" src="js/game.js"></script>
 </body></html>
