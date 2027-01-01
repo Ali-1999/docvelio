@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ur-Latn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>12 Shabd: Karakoram Ride</title>
+<meta name="claude:search" content="A 3D motorbike game on a mountain highway beside a lake, in Roman Urdu. The world starts as a flat cartoon and the rider collects 12 graphics words, such as textures, reflection and motion blur, each of which upgrades the picture live until it looks like a film. Dodge painted trucks and rocks, collect chai for boost, and use Studio mode to switch each effect on or off. Endless runner, Three.js graphics demo.">
+<meta name="description" content="12 Shabd ek free 3D bike game hai. Cartoon duniya mein ride shuru karo, 12 shabd uthao aur har shabd ke sath graphics ko film jaisa hota dekho.">
+<link rel="canonical" href="https://docvelio.com/games/12-shabd/">
+<meta property="og:title" content="12 Shabd: Karakoram Ride"><meta property="og:description" content="Cartoon se cinema tak. Kitne shabd jama kar sakte ho?"><meta property="og:type" content="website"><meta property="og:url" content="https://docvelio.com/games/12-shabd/"><meta property="og:image" content="https://docvelio.com/games/12-shabd/cover.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#5c0a20">
+<link rel="icon" href="icon.png">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<style>
+@font-face{font-family:"Baloo 2";font-weight:500;font-display:swap;src:url(vendor/baloo-2-latin-500-normal.woff2)}@font-face{font-family:"Baloo 2";font-weight:700;font-display:swap;src:url(vendor/baloo-2-latin-700-normal.woff2)}@font-face{font-family:"Baloo 2";font-weight:800;font-display:swap;src:url(vendor/baloo-2-latin-800-normal.woff2)}
+:root{--red:#d3143a;--deep:#5c0a20;--sun:#ffc21a;--teal:#0e5a63;--milk:#fff6e2}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;position:fixed;inset:0;overflow:hidden;background:#3f86b0;color:#fff;font:500 16px/1.35 "Baloo 2",system-ui,sans-serif;color-scheme:dark;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+canvas#c{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button{font:700 17px/1.1 "Baloo 2",system-ui,sans-serif;min-height:48px;padding:10px 20px;border:0;border-radius:14px;color:#fff;background:var(--teal);cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.go{background:var(--sun);color:#3a0712;font-size:21px;font-weight:800;min-height:58px;box-shadow:0 5px 0 #b3600c}.go:active{transform:translateY(4px);box-shadow:0 1px 0 #b3600c}
+.lay{position:absolute;inset:0;pointer-events:none;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:none}
+.lay button,.lay .pan{pointer-events:auto}
+h1,h2,p{margin:0}h1{font-weight:800;line-height:.95;text-shadow:0 3px 0 #0005,0 2px 18px #0006}
+#load{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;font-size:20px;font-weight:700;background:#3f86b0;transition:opacity .5s}.ready #load{opacity:0;pointer-events:none}
+#split{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--sun);pointer-events:none}
+#split::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:var(--sun) url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44"><path d="M17 14l-8 8 8 8M27 14l8 8-8 8" fill="none" stroke="%235c0a20" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>')}
+#split b{position:absolute;top:calc(50% - 62px);font-size:15px;padding:3px 12px;border-radius:99px;white-space:nowrap}#split b:first-child{right:14px;background:var(--teal)}#split b:last-child{left:14px;background:var(--red)}
+[data-mode=menu] #menu,[data-mode=play] #hud,[data-mode=dying] #hud,[data-mode=pause] #pz,[data-mode=over] #ov,[data-mode=studio] #st,[data-mode=garage] #gr,[data-mode=board] #bd{display:flex}
+#menu{flex-direction:column;justify-content:space-between;align-items:center;text-align:center;background:linear-gradient(#5c0a2099,#5c0a2000 34%,#5c0a2000 58%,#5c0a20d9)}
+#maps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#maps button{padding:6px 4px;font-size:15px;min-height:78px;background:#1c0a10d0;display:grid;gap:4px;justify-items:center;align-content:center}#maps i{width:34px;height:34px;border-radius:50%;border:2px solid #fff9}#maps button[aria-pressed=true]{background:var(--sun);color:#3a0712}#maps [aria-pressed=true] i{border-color:var(--red)}
+#menu h1{font-size:clamp(60px,19vw,104px);color:var(--sun);margin-top:26px}#menu h1+p{font-size:19px;font-weight:700;max-width:23em;text-shadow:0 1px 8px #000a}
+.col{display:grid;gap:12px;width:min(100%,360px)}.col small{font-size:15px;text-shadow:0 1px 6px #000}
+</style></head><body data-mode="boot">
+<canvas id="c" aria-label="Game screen: pahari sarak par bike"></canvas>
+<div id="split" hidden><b>Pehle</b><b>Baad mein</b></div>
+<section class="lay" id="menu"><div><h1>12 Shabd</h1><p>Cartoon duniya mein ride shuru karo. 12 shabd uthao, game ko film bana do.</p></div>
+ <div class="col"><button class="go" id="play">Ride shuru karo</button><div id="maps" role="group" aria-label="Map chuno"></div><div class="row"><button id="garage">Garage</button><button id="studio">Studio</button></div><button id="top" hidden>Top riders</button><small id="mbest"></small></div></section>
+
+<style>
+#hud{flex-direction:column}.top{display:flex;align-items:flex-start;gap:10px}
+#ticks{display:flex;gap:4px;margin-bottom:10px}#ticks i{flex:1;height:7px;border-radius:9px;background:#0006;box-shadow:inset 0 0 0 1px #fff3}#ticks .on{background:var(--sun)}#ticks .nx{background:#fff9}
+#score{font-size:38px;font-weight:800;line-height:1;text-shadow:0 2px 0 #0006,0 0 12px #0006;font-variant-numeric:tabular-nums}#x{background:var(--red);border-radius:9px;padding:1px 9px;font-weight:800;font-size:18px;margin-top:5px}
+#lives{display:flex;gap:3px;margin-left:auto;padding-top:8px}#lives svg{width:27px;fill:var(--red);stroke:#fff;stroke-width:2;overflow:visible}#lives .off{fill:#0006;stroke:#fff8}
+.ic{width:48px;padding:0;background:#3a0712b0;display:grid;place-items:center}.ic svg{width:22px;fill:#fff}
+#card{margin-top:18px;opacity:0;transform:translateY(-10px);transition:.3s;text-shadow:0 2px 10px #000b}#card.in{opacity:1;transform:none}#card h2{font-size:34px;font-weight:800;line-height:1.05}#card h2 span{color:var(--sun);margin-right:10px}#card p{font-size:19px;font-weight:700}
+code{display:inline-block;font:700 15px/1.3 "Baloo 2",sans-serif;background:#3a0712d9;color:var(--sun);border-radius:8px;padding:4px 11px;margin:5px 0;text-shadow:none}
+#toast{position:absolute;left:12px;right:12px;top:37%;text-align:center;font-size:25px;font-weight:800;opacity:0;text-shadow:0 2px 0 #0008,0 0 14px #000a;pointer-events:none}#toast.in{animation:pop .9s both}#toast.bad{color:#ffb3bf}#toast.gold{color:var(--sun)}
+@keyframes pop{0%{opacity:0;transform:scale(.7)}18%{opacity:1;transform:scale(1.06)}75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-20px)}}
+.bot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end}
+#boost{width:96px;height:96px;border-radius:50%;padding:0;font-size:18px;font-weight:800;background:linear-gradient(0deg,#ff7a1a var(--b,0%),#3a0712b8 var(--b,0%));border:4px solid #fff9;touch-action:none}#boost.rdy{border-color:var(--sun)}#boost:active{transform:scale(.94)}
+#sp{position:relative;width:96px;height:96px;text-align:center}#sp svg{position:absolute;inset:0;transform:rotate(135deg)}#sp circle{fill:none;stroke:#0007;stroke-width:9;stroke-linecap:round}#sp #arc{stroke:var(--sun)}#kmh{display:block;font-size:33px;font-weight:800;line-height:1;padding-top:28px;text-shadow:0 2px 6px #000a}#sp small{font-size:14px;font-weight:700}
+body::before,body::after{content:"";position:absolute;left:0;right:0;height:0;background:#000;transition:height .8s;pointer-events:none;z-index:1}body::before{top:0}body::after{bottom:0}.cine::before,.cine::after{height:max(10px,2.2vh)}.lay{z-index:2}
+</style>
+<section class="lay" id="hud"><div id="ticks" aria-hidden="true"></div>
+ <div class="top"><div><div id="score">0</div><span id="x" hidden>x2</span></div><div id="lives" role="img"></div>
+ <button class="ic" id="mute" aria-label="Sound band karo" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9zM16 8a5 5 0 0 1 0 8M18.500 5a9 9 0 0 1 0 14" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button>
+ <button class="ic" id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button></div>
+ <div id="card" aria-live="polite"></div>
+ <div class="bot"><button id="boost" aria-label="Boost, daba kar rakho">Boost</button><div id="sp"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="42" pathLength="100" stroke-dasharray="75 100"/><circle id="arc" cx="48" cy="48" r="42" pathLength="100" stroke-dasharray="0 100"/></svg><span id="kmh">0</span><small>km/h</small></div></div></section>
+<div id="toast" style="z-index:3" role="status"></div>
+
+<style>
+#pz,#ov{flex-direction:column;justify-content:flex-end;align-items:center;gap:12px;text-align:center;background:linear-gradient(#5c0a2000 30%,#5c0a20e6 72%)}
+#pz h1{font-size:46px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}button[aria-pressed=true]{background:var(--red)}.ic[aria-pressed=true]{opacity:.5}
+#ov{justify-content:center;background:#5c0a20e8;overflow:auto;pointer-events:auto}#ov h1{font-size:38px;color:var(--sun)}#pc{width:auto;max-width:min(78vw,330px);max-height:44vh;border-radius:16px;border:4px solid var(--sun);display:block}#os{font-size:54px;font-weight:800;line-height:.9}#ol{font-size:17px}
+#st{flex-direction:column;justify-content:space-between}.bar{display:flex;gap:10px;justify-content:space-between}.bar button{background:#3a0712d0}.bar button[aria-pressed=true]{background:var(--red)}
+#say{font-size:18px;font-weight:700;text-shadow:0 2px 8px #000c;margin-bottom:8px}#say b{display:block;font-size:27px;color:var(--sun);line-height:1.1}#say code{display:table}
+#chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#chips button{font-size:13px;padding:5px 5px;min-height:46px;border-radius:11px;background:#1c0a10c9;color:#ffffffc4;display:flex;gap:4px;align-items:center;text-align:left}#chips b{color:var(--sun);min-width:15px}#chips button[aria-pressed=true]{background:var(--sun);color:#3a0712}#chips [aria-pressed=true] b{color:var(--red)}
+#ou{color:var(--sun);font-weight:800;font-size:19px}#send{display:flex;gap:8px}#send input{flex:1;font:700 17px "Baloo 2",sans-serif;border:0;border-radius:14px;padding:0 14px;min-height:48px;color:#3a0712;background:var(--milk);user-select:text;-webkit-user-select:text}#rank:empty{display:none}#rank{font-weight:700}
+#gr{flex-direction:column;justify-content:space-between;background:linear-gradient(#5c0a2099,#5c0a2000 22%,#5c0a2000 46%,#5c0a20f0 74%)}#gr h2{font-size:32px;font-weight:800;line-height:1;color:var(--sun);text-align:center;flex:1}.sw{display:flex;align-items:center;gap:8px}.sw button{width:52px;padding:0;font-size:26px}#gr .col{margin:0 auto}#gd,#gc{text-align:center}#gc{font-size:15px}#pick:disabled{background:#ffffff38;color:#fff;box-shadow:none}
+#gs{display:grid;gap:5px}#gs div{display:flex;align-items:center;gap:10px;font-weight:700}#gs span{width:86px}#gs i{flex:1;height:12px;border-radius:9px;background:#0007}#gs u{display:block;height:100%;border-radius:9px;background:var(--sun)}
+#bd{flex-direction:column;align-items:center;gap:12px;background:#5c0a20e8;pointer-events:auto;overflow:auto}#bd h1{color:var(--sun);font-size:42px}#bd>*{width:min(100%,440px)}#list{margin:0;padding:0;list-style:none;flex:1;font-weight:700;font-size:18px}#list li{display:flex;gap:12px;align-items:baseline;padding:9px 2px;border-bottom:1px solid #fff3}#list b{color:var(--sun);width:30px}#list span{flex:1;overflow-wrap:anywhere}#list small{font-size:15px}#list strong{font-weight:800}
+@media(min-width:760px){#chips{grid-template-columns:repeat(6,minmax(0,1fr))}#chips button{font-size:15px}#ov{flex-direction:row;gap:44px;text-align:left}#pc{max-height:78vh;max-width:40vw}#ov .col{text-align:left}}
+@media(max-height:480px){#maps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#maps button{padding:6px 4px;font-size:15px;min-height:78px;background:#1c0a10d0;display:grid;gap:4px;justify-items:center;align-content:center}#maps i{width:34px;height:34px;border-radius:50%;border:2px solid #fff9}#maps button[aria-pressed=true]{background:var(--sun);color:#3a0712}#maps [aria-pressed=true] i{border-color:var(--red)}
+#menu h1{font-size:54px;margin-top:0}.col{gap:7px}#menu .col{grid-template-columns:1fr 1fr;width:min(100%,640px)}#maps button{min-height:48px}#maps i{display:none}#menu small{grid-column:1/-1}#boost,#sp{scale:.85}#card h2{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}#toast.in{animation:none;opacity:1}}
+</style>
+<section class="lay" id="pz"><h1>Ruk gaye</h1><div class="col"><button class="go" id="resume">Ride jaari rakho</button><div class="row"><button id="cmp" aria-pressed="false">Pehle / Baad</button><button class="home">Menu</button></div></div></section>
+<section class="lay" id="ov"><canvas id="pc" width="864" height="1080" aria-label="Poster: aadha cartoon, aadha cinema"></canvas>
+ <div class="col"><h1 id="oh">Ride khatam</h1><div id="os">0</div><p id="ol"></p><p id="ou" hidden></p><form id="send" hidden><input id="nm" maxlength="14" autocomplete="nickname" placeholder="Leaderboard ka naam" aria-label="Leaderboard ka naam"><button>Bhejo</button></form><p id="rank" role="status"></p><button class="go" id="again">Phir se ride karo</button><div class="row"><button id="copy">Challenge bhejo</button><button class="home">Menu</button></div><button id="save" hidden>Poster save karo</button></div></section>
+<section class="lay" id="gr"><div class="bar"><button id="gb">Wapas</button></div><div class="col"><div class="sw"><button id="gp" aria-label="Pichli bike">‹</button><h2 id="gn" aria-live="polite"></h2><button id="gx" aria-label="Agli bike">›</button></div><p id="gd"></p><div id="gs"></div><button class="go" id="pick">Is bike se ride karo</button><p id="gc"></p></div></section>
+<section class="lay" id="bd"><div class="bar"><button id="bb2">Wapas</button></div><h1>Top riders</h1><div class="row"><button id="b1" aria-pressed="true">Aaj</button><button id="b2" aria-pressed="false">Hamesha</button></div><ol id="list" aria-live="polite"></ol></section>
+<section class="lay" id="st"><div class="bar"><button class="home">Menu</button><button id="cmp2" aria-pressed="false">Pehle / Baad</button></div><div><div id="say" aria-live="polite"></div><div id="chips"></div></div></section>
+<div id="load" style="z-index:5" role="status">Sarak ban rahi hai…</div>
+<script type="module" src="js/game.js"></script>
+</body></html>

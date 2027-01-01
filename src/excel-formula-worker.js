@@ -1,5 +1,7 @@
 import {workerFreeTikTok} from './tiktok-worker-free.js';
 import {tajdeedAssistant} from './tajdeed-assistant.js';
+import {rideApi} from './ride-board.js';
+export {RideBoard} from './ride-board.js';
 import {clean,grounded,offTopic,refusal,reminder,unsure,withoutRefusals} from './recruitment-guard.js';
 /* Docvelio multilingual Excel formula assistant.
  * Cloudflare Workers AI optional binding; static site files remain asset-first.
@@ -172,6 +174,7 @@ async function recruitmentChat(request,env){
 export default {
  async fetch(request,env){
   const url=new URL(request.url);
+  if(url.pathname.startsWith('/api/ride/'))return rideApi(request,env,url);
   if(url.pathname==='/api/tajdeed/assistant')return tajdeedAssistant(request,env);
   if(url.pathname==='/api/recruitment/chat')return recruitmentChat(request,env);
   if(url.pathname==='/api/recruitment/availability')return interviewAvailability(request,env);
