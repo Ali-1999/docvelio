@@ -28,7 +28,13 @@ function tiktokUrl(value){
  ['tiktok.com','www.tiktok.com','m.tiktok.com','vm.tiktok.com','vt.tiktok.com'].includes(u.hostname.toLowerCase())&&u.pathname.length>1&&value.length<=2048;}
  catch{return false;}
 }
+// Off since January 2027: the retrieval code cannot tell whether the creator allows downloads.
+const TIKTOK_LINK_DOWNLOADS=false;
 async function videoEndpoint(request,env,url){
+ if(!TIKTOK_LINK_DOWNLOADS){
+  if(url.pathname==='/api/tiktok/status')return json({available:false,note:'Downloads from TikTok links are turned off. Use Save Video on TikTok when the creator allows it.'});
+  return json({error:'Downloads from TikTok links are turned off.'},410);
+ }
  const configured=Boolean(env.TIKTOK_BACKEND_URL&&env.TIKTOK_BACKEND_TOKEN);
  if(url.pathname==='/api/tiktok/status'){
   if(request.method!=='GET')return json({error:'Use GET'},405);

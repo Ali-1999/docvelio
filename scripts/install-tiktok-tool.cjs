@@ -21,7 +21,7 @@ if(!paths.includes(url))paths.push(url);
 fs.writeFileSync(txtPath,[...new Set(paths)].sort().join('\n')+'\n','utf8');
 const home=path.join(root,'index.html');let site=fs.readFileSync(home,'utf8');
 if(!site.includes('href="/'+slug+'/')){
- const card='<a class="tool-card dv-toolkit-card" data-category="video" data-title="tiktok video downloader" href="/'+slug+'/"><div class="tool-card-top"><span class="tool-icon" aria-hidden="true">▶</span><span class="tool-pill">New</span></div><h3>TikTok Video Download Guide <span class="card-arrow">↗</span></h3><p>Check TikTok links and save your own original MP4 locally. Educational guidance and no paid API.</p><span class="dv-card-foot">Open tool ↗</span></a>';
+ const card='<a class="tool-card dv-toolkit-card" data-category="video" data-title="original tiktok video saver" href="/'+slug+'/"><div class="tool-card-top"><span class="tool-icon" aria-hidden="true">▶</span><span class="tool-pill">New</span></div><h3>Original TikTok Video Saver <span class="card-arrow">↗</span></h3><p>Preview your own original video file and save it as is, without an upload.</p><span class="dv-card-foot">Open tool ↗</span></a>';
  if(site.includes('<div class="grid tool-grid" id="tool-grid">'))site=site.replace('<div class="grid tool-grid" id="tool-grid">','<div class="grid tool-grid" id="tool-grid">'+card);
  else if(site.includes('</main>'))site=site.replace('</main>','<section class="container" aria-label="Video download tools"><h2>Video download tools</h2>'+card+'</section></main>');
  else throw Error('English homepage has no insertion location');
@@ -57,7 +57,7 @@ for(const page of ['tools/tiktok-video-downloader/index.html','tools/qr-code-gen
 for(const page of ['tools/qr-code-generator/index.html','tools/barcode-generator/index.html']){
  const file=path.join(root,page);let content=fs.readFileSync(file,'utf8');
  if(!content.includes('href="/'+slug+'/')){
-  content=content.replace('</main>','<section class="container" aria-label="Related video tools"><p>Also explore: <a href="/'+slug+'/">TikTok video download guide and original MP4 saver</a>.</p></section></main>');
+  content=content.replace('</main>','<section class="container" aria-label="Related video tools"><p>Also explore: <a href="/'+slug+'/">save your original TikTok video as MP4</a>.</p></section></main>');
   fs.writeFileSync(file,content,'utf8');
  }
 }
