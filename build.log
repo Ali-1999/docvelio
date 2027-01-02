@@ -1,0 +1,42 @@
+/usr/local/lib/android/sdk/build-tools/37.0.0 /usr/local/lib/android/sdk/platforms/android-36
+Note: app/src/com/docvelio/thelastride/MainActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+package: name='com.docvelio.thelastride' versionCode='10' versionName='2.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+minSdkVersion:'24'
+targetSdkVersion:'36'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.VIBRATE'
+application-label:'The Last Ride'
+launchable-activity: name='com.docvelio.thelastride.MainActivity'  label='' icon=''
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/home/runner/work/docvelio/docvelio/android-the-last-ride/out/bundletool.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/home/runner/work/docvelio/docvelio/android-the-last-ride/out/bundletool.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+App Bundle information
+------------
+Feature modules:
+	Feature module: base
+		File: res/mipmap-xhdpi-v4/ic_launcher.png
+		File: res/mipmap-anydpi-v26/ic_launcher.xml
+		File: res/mipmap-xxxhdpi-v4/ic_bg.png
+		File: res/mipmap-xxxhdpi-v4/ic_fg.png
+		File: res/mipmap-xxxhdpi-v4/ic_launcher.png
+		File: dex/classes.dex
+		File: assets/game/logo.svg
+		File: assets/game/index.html
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper (file:/home/runner/work/docvelio/docvelio/android-the-last-ride/out/bundletool.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+WARNING: The APKs won't be signed and thus not installable unless you also pass a keystore via the flag --ks. See the command help for more information.
+Archive:  out/t.apks
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+       95  1981-01-01 01:01   toc.pb
+   379434  1981-01-01 01:01   universal.apk
+---------                     -------
+   379529                     2 files
