@@ -33,7 +33,7 @@ h1,h2,p{margin:0}h1{font-weight:800;line-height:.95;text-shadow:0 3px 0 #0005,0 
 <canvas id="c" aria-label="Game screen: pahari sarak par bike"></canvas>
 <div id="split" hidden><b>Pehle</b><b>Baad mein</b></div>
 <section class="lay" id="menu"><div><h1>12 Shabd</h1><p>Cartoon duniya mein ride shuru karo. 12 shabd uthao, game ko film bana do.</p></div>
- <div class="col"><button class="go" id="play">Ride shuru karo</button><div id="maps" role="group" aria-label="Map chuno"></div><div class="row"><button id="garage">Garage</button><button id="studio">Studio</button></div><button id="top" hidden>Top riders</button><small id="mbest"></small></div></section>
+ <div class="col"><button class="go" id="play">Ride shuru karo</button><div id="maps" role="group" aria-label="Map chuno"></div><div class="row"><button id="garage">Garage</button><button id="studio">Studio</button></div><div class="row"><button class="gfx">Graphics: Auto</button><button id="top" hidden>Top riders</button></div><small id="mbest"></small></div></section>
 
 <style>
 #hud{flex-direction:column}.top{display:flex;align-items:flex-start;gap:10px}
@@ -74,7 +74,7 @@ body::before,body::after{content:"";position:absolute;left:0;right:0;height:0;ba
 #menu h1{font-size:54px;margin-top:0}.col{gap:7px}#menu .col{grid-template-columns:1fr 1fr;width:min(100%,640px)}#maps button{min-height:48px}#maps i{display:none}#menu small{grid-column:1/-1}#boost,#sp{scale:.85}#card h2{font-size:26px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}#toast.in{animation:none;opacity:1}}
 </style>
-<section class="lay" id="pz"><h1>Ruk gaye</h1><div class="col"><button class="go" id="resume">Ride jaari rakho</button><div class="row"><button id="cmp" aria-pressed="false">Pehle / Baad</button><button class="home">Menu</button></div></div></section>
+<section class="lay" id="pz"><h1>Ruk gaye</h1><div class="col"><button class="go" id="resume">Ride jaari rakho</button><div class="row"><button id="cmp" aria-pressed="false">Pehle / Baad</button><button class="home">Menu</button></div><button class="gfx">Graphics: Auto</button></div></section>
 <section class="lay" id="ov"><canvas id="pc" width="864" height="1080" aria-label="Poster: aadha cartoon, aadha cinema"></canvas>
  <div class="col"><h1 id="oh">Ride khatam</h1><div id="os">0</div><p id="ol"></p><p id="ou" hidden></p><form id="send" hidden><input id="nm" maxlength="14" autocomplete="nickname" placeholder="Leaderboard ka naam" aria-label="Leaderboard ka naam"><button>Bhejo</button></form><p id="rank" role="status"></p><button class="go" id="again">Phir se ride karo</button><div class="row"><button id="copy">Challenge bhejo</button><button class="home">Menu</button></div><button id="save" hidden>Poster save karo</button></div></section>
 <section class="lay" id="gr"><div class="bar"><button id="gb">Wapas</button></div><div class="col"><div class="sw"><button id="gp" aria-label="Pichli bike">‹</button><h2 id="gn" aria-live="polite"></h2><button id="gx" aria-label="Agli bike">›</button></div><p id="gd"></p><div id="gs"></div><button class="go" id="pick">Is bike se ride karo</button><p id="gc"></p></div></section>
