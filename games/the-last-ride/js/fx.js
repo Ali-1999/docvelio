@@ -46,6 +46,7 @@ export class Pipeline{
         if(uF[3]>.01&&d<.99999){vec3 P=vp(v);float z=length(P);
           if(z<90.){vec3 n=normalize(cross(dFdx(P),dFdy(P)));float R=clamp(.75*uP[1][1]*.5/z,.004,.13),o=0.;
             for(int i=0;i<10;i++){float a=(float(i)+j)*2.39996,k=sqrt((float(i)+.5)/10.);vec2 q=v+vec2(cos(a)*uRes.y/uRes.x,sin(a))*k*R;
+              if(q.x<0.||q.x>1.||q.y<0.||q.y>1.)continue; // nothing is known beyond the screen edge
               vec3 w=vp(q)-P;float l=dot(w,w);o+=max(dot(w,n)/sqrt(l+1e-4)-.12,0.)*smoothstep(1.6,.1,l);}
             ao=mix(clamp(1.-o*.24,0.,1.),1.,smoothstep(50.,90.,z));ao*=ao;}}
         if(uF[9]>.01&&uSunP.z>0.){vec2 dl=(uSunP.xy-v)/22.,q=v+dl*j;float w=1.;
