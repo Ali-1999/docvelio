@@ -78,7 +78,7 @@ $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 function info(i){$('say').innerHTML=`<b>${FX[i][0]}</b> ${FX[i][2]}<code>prompt: ${FX[i][1]}</code>`}
 let ct;function card(a,b,c,d){$('card').innerHTML=`<h2><span>${a}</span>${b}</h2><code>${c}</code><p>${d}</p>`;$('card').classList.add('in');clearTimeout(ct);ct=setTimeout(()=>$('card').classList.remove('in'),2900)}
 let tt;function toast(t,c=''){const e=$('toast');e.textContent=t;e.className=c;void e.offsetWidth;e.classList.add('in');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('in'),900)}
-function go(m){pipe.theme(G.map);G.sheet=null;G.sent=false;ceil=9;acc=cnt=0;snd.start();snd.S.playing=true;G.cmp=false;reset(m);if(m==='studio'){for(let i=0;i<12;i++)G.on[i]=1;G.f=ONE.slice();snd.S.layers=12;ui();$('say').innerHTML='<b>Studio</b> Kisi bhi shabd ko on/off karo, farq foran dekho.'}
+function go(m){pipe.theme(G.map);G.sheet=null;G.sent=false;bar=good=acc=cnt=0;snd.start();snd.S.playing=true;G.cmp=false;reset(m);if(m==='studio'){for(let i=0;i<12;i++)G.on[i]=1;G.f=ONE.slice();snd.S.layers=12;ui();$('say').innerHTML='<b>Studio</b> Kisi bhi shabd ko on/off karo, farq foran dekho.'}
   else{setTimeout(()=>G.mode==='play'&&toast(phone?'Ungli se bike chalao':'← → se bike chalao, Space se boost'),500)}}
 function pause(){G.mode='pause';G.cmp=false;snd.S.playing=false;ui();$('resume').focus()}
 function resume(){G.mode='play';G.cmp=false;snd.S.playing=true;G.inv=Math.max(G.inv,1);ui()}
@@ -140,9 +140,13 @@ window.appBack=()=>{if(G.mode==='play'){pause();return 1}if(G.sheet){$(G.sheet==
 window.appPause=()=>{if(G.mode==='play')pause();snd.engine(0,0,0)};
 
 /* frame */
-let W=0,Hh=0,pr=0,maxPr=1,ceil=9,acc=0,cnt=0;
-function size(){W=innerWidth;Hh=innerHeight;maxPr=Math.min(devicePixelRatio||1,phone?1.6:1.75);pr=Math.min(pr||maxPr,maxPr);setRes(pr);cam.aspect=W/Hh;cam.updateProjectionMatrix()}
-function setRes(p){pr=p;R.setPixelRatio(p);R.setSize(W,Hh,false);pipe.size(W,Hh,p,4);pts.material.uniforms.uH.value=Hh*p*1.1}
+// quality steps: [share of full resolution, anti-alias samples]. Never below about 1.25x CSS pixels, so the picture stays sharp.
+const Q=[[1,4],[.86,4],[.86,2],[.74,2],[.74,0],[.6,0]],QN=['Auto','HD','Smooth'];
+let W=0,Hh=0,maxPr=1,lv=phone?1:0,bar=0,good=0,skip=0,acc=0,cnt=0,qm=clamp(store.get('gfx',0)|0,0,2);
+function setQ(i){qm=i;store.set('gfx',i);lv=i===1?0:i===2?4:phone?1:0;bar=good=acc=cnt=0;document.querySelectorAll('.gfx').forEach(b=>b.textContent='Graphics: '+QN[i]);if(W)setRes()}
+document.querySelectorAll('.gfx').forEach(b=>b.onclick=()=>setQ((qm+1)%3));
+function size(){W=innerWidth;Hh=innerHeight;maxPr=Math.min(devicePixelRatio||1,phone?2.25:2);setRes();cam.aspect=W/Hh;cam.updateProjectionMatrix()}
+function setRes(){const p=Math.min(maxPr,Math.max(maxPr*Q[lv][0],1.25));skip=8;R.setPixelRatio(p);R.setSize(W,Hh,false);pipe.size(W,Hh,p,Q[lv][1]);pts.material.uniforms.uH.value=Hh*p*1.1}
 addEventListener('resize',size);
 
 function crash(o){if(G.inv>0)return;G.lives--;G.inv=2.8;G.shake=1;pipe.hurt=1;G.v=7;G.combo=0;G.bOn=false;snd.sfx.crash();if(navigator.vibrate)try{navigator.vibrate(120)}catch(e){}
@@ -208,13 +212,15 @@ function frame(t){
   if(!still){U.uTime.value+=dt;step(dt);if(G.mode!=='over'){world.update(G.s,roadX(G.s));pose(dt)}}
   for(let i=0;i<12;i++){const d=G.on[i]-G.f[i];G.f[i]=Math.abs(d)<.004?G.on[i]:G.f[i]+d*(1-Math.exp(-dt*(d>0?3.4:6)))}
   G.shake=Math.max(0,G.shake-dt*2);pipe.hurt=Math.max(0,pipe.hurt-dt*1.2);if(pipe.wave>=0){pipe.wave+=dt*1.25;if(pipe.wave>1||calm)pipe.wave=-1}
-  if(!still)pipe.blur=clamp(.019/dt,.35,1.5)*(calm?.25:G.sheet==='garage'&&G.mode==='menu'?.12:G.bOn?1.35:.85);
+  if(!still)pipe.blur=clamp(.019/dt,.35,1.5)*(calm?.25:G.sheet==='garage'&&G.mode==='menu'?.12:G.bOn?.85:.5);
   if(splitOn()){if(G.mode==='menu'&&!drag&&!calm)G.split=.5+Math.sin(G.time*.55)*.2;const x=G.split;pipe.draw(ZERO,0,x);pipe.draw(ONE,x,1);$('split').style.left=x*100+'%'}else pipe.draw(G.mode==='menu'&&G.sheet==='garage'?SHOW:overlay()?ONE:G.f);
   if(!still)pipe.commit();
   snd.engine(G.v,G.bOn,G.mode==='play'||G.mode==='studio');snd.music();
   if(G.mode==='play'||G.mode==='dying')drawHud();
   // keep it smooth: trade resolution for frame rate
-  if(raw<.25){acc+=raw;cnt++;if(cnt>=50){const a=acc/cnt;acc=cnt=0;if(a>.0235&&pr>.6){ceil=pr*.93;setRes(Math.max(.6,pr*.84))}else if(a<.0172&&pr<Math.min(maxPr,ceil)*.98&&!splitOn())setRes(Math.min(maxPr,ceil,pr*1.1))}}}
-function boot(){setMap(store.get('map',0),1);setBike(BIKES[store.get('bike',0)]?.need<=G.bank?store.get('bike',0):0);size();reset('menu');last=performance.now();
+  // (the split view draws everything twice, so it is never used to judge the phone)
+  if(skip>0)skip--;else if(qm===0&&raw<.25&&!still&&!splitOn()){acc+=raw;cnt++;if(cnt>=60){const a=acc/cnt;acc=cnt=0;
+    if(a>.0255&&lv<Q.length-1){bar=lv+1;good=0;lv++;setRes()}else if(a<.0188&&lv>bar&&++good>=3){good=0;lv--;setRes()}else if(a>=.0188)good=0}}}
+function boot(){setQ(qm);setMap(store.get('map',0),1);setBike(BIKES[store.get('bike',0)]?.need<=G.bank?store.get('bike',0):0);size();reset('menu');last=performance.now();
   G.time=1;pose(.016);pipe.draw(ZERO);pipe.commit();pipe.draw(ONE);document.body.classList.add('ready');requestAnimationFrame(frame)}
 (document.fonts?.load?Promise.race([document.fonts.load('800 40px "Baloo 2"'),new Promise(r=>setTimeout(r,1800))]):Promise.resolve()).catch(()=>{}).then(()=>{try{boot()}catch(e){console.error(e);$('load').textContent='Is browser mein WebGL nahi chal raha. Chrome ya Safari ka naya version try karo.'}});
