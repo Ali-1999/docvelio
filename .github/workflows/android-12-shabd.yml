@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Build
-        run: bash android-12-shabd/build.sh "$GITHUB_WORKSPACE/games/12-shabd" 2>&1 | tee /tmp/build.log
+        run: bash android-12-shabd/build.sh "$GITHUB_WORKSPACE/games/the-last-ride" 2>&1 | tee /tmp/build.log
       - name: Publish to the apk-output branch
         if: always()
         run: |

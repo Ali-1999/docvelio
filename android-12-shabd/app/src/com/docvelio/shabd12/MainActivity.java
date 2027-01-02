@@ -66,7 +66,7 @@ public class MainActivity extends Activity {
         try {
             InputStream in = getAssets().open("game" + path);
             String m = path.endsWith(".js") ? "text/javascript" : path.endsWith(".html") ? "text/html" : path.endsWith(".woff2") ? "font/woff2"
-                : path.endsWith(".png") ? "image/png" : path.endsWith(".jpg") ? "image/jpeg" : "text/plain";
+                : path.endsWith(".svg") ? "image/svg+xml" : path.endsWith(".png") ? "image/png" : path.endsWith(".jpg") ? "image/jpeg" : "text/plain";
             return new WebResourceResponse(m, m.startsWith("text/") ? "utf-8" : null, 200, "OK", h, in);
         } catch (Exception e) {
             return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", h, new ByteArrayInputStream(new byte[0]));
@@ -84,9 +84,9 @@ public class MainActivity extends Activity {
             try {
                 byte[] d = Base64.decode(b64, Base64.DEFAULT);
                 ContentValues v = new ContentValues();
-                v.put(MediaStore.MediaColumns.DISPLAY_NAME, "12-shabd-" + System.currentTimeMillis() + ".jpg");
+                v.put(MediaStore.MediaColumns.DISPLAY_NAME, "the-last-ride-" + System.currentTimeMillis() + ".jpg");
                 v.put(MediaStore.MediaColumns.MIME_TYPE, "image/jpeg");
-                v.put(MediaStore.MediaColumns.RELATIVE_PATH, "Pictures/12 Shabd");
+                v.put(MediaStore.MediaColumns.RELATIVE_PATH, "Pictures/The Last Ride");
                 final Uri u = getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v);
                 try (OutputStream o = getContentResolver().openOutputStream(u)) { o.write(d); }
                 runOnUiThread(() -> Toast.makeText(MainActivity.this, "Poster gallery mein save ho gaya", Toast.LENGTH_SHORT).show());
