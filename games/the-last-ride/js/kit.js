@@ -1,5 +1,7 @@
 // Shared helpers: seeded noise, procedural textures, materials whose realism can be dialled live.
 import * as THREE from 'three';
+// signs and trucks are painted on canvases, so the lettering must be ready first
+if(document.fonts?.load)await Promise.race([Promise.all(['800 40px "Baloo 2"','400 40px Shrikhand'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,1800))]).catch(()=>{});
 export const lerp=(a,b,t)=>a+(b-a)*t, clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 export const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
 export function rng(seed){return()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -32,7 +34,7 @@ export const rock=texPair(512,(u,v)=>ridged(u*5,v*5,5,5)*.7+fbm(u*20,v*20,3,20)*
  (h,u,v)=>{const b=clamp(.26+h*.62,0,1),t=noise(u*6,v*24,6)*.1;return[clamp(b+t*.5),b,clamp(b-t*.5)]},5);
 export const ripple=texPair(256,(u,v)=>fbm(u*8,v*8,4,8),h=>[h,h,h],7)[1];
 
-export const U={uTex:{value:0},uTrans:{value:0},uTime:{value:0},uPz:{value:0},uSnow:{value:0},uSunV:{value:new THREE.Vector3(0,0,-1)}};
+export const U={uTex:{value:0},uTrans:{value:0},uTime:{value:0},uPz:{value:0},uSnow:{value:0},uWet:{value:0},uTint:{value:new THREE.Vector3(1,1,1)},uSunV:{value:new THREE.Vector3(0,0,-1)}};
 export const mats=[];
 // o.kind: '' | 'road' | 'ground' (texture multiplies colour) ; flags: cloth, bike, sink
 export function mat(o){
@@ -43,7 +45,7 @@ export function mat(o){
   m.customProgramCacheKey=()=>key;
   m.onBeforeCompile=s=>{
     Object.assign(s.uniforms,U);
-    let f='varying float vSn;uniform float uSnow,uTex,uTrans,uTime;uniform vec3 uSunV;\n'+s.fragmentShader,v='varying float vSn;uniform float uTime,uPz;\n'+s.vertexShader.replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\n vSn=objectNormal.y;');
+    let f='varying float vSn;uniform vec3 uTint;uniform float uWet,uSnow,uTex,uTrans,uTime;uniform vec3 uSunV;\n'+s.fragmentShader,v='varying float vSn;uniform float uTime,uPz;\n'+s.vertexShader.replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\n vSn=objectNormal.y;');
     if(o.kind==='ground')f=f.replace('#include <map_fragment>',`
       vec3 tx=texture2D(map,vMapUv).rgb*.6+texture2D(map,vMapUv*.23).rgb*.55;
       diffuseColor.rgb*=mix(vec3(1.),tx*1.55,uTex);`);
@@ -58,8 +60,11 @@ export function mat(o){
       rc=mix(rc,vec3(.86),dash*w);rc=mix(rc,vec3(.9,.58,.06),edge*w);
       rc=mix(rc,vec3(.33,.25,.17),uTex*(1.-uSnow)*smoothstep(4.9,5.9,abs(mt.x)+tx.r*.8)*.8);
       rc=mix(rc,vec3(.74,.80,.88),uSnow*smoothstep(3.6,5.3,abs(mt.x)+mix(.3,tx.r*2.6,uTex))*.92);
-      diffuseColor.rgb*=rc;`);
+      diffuseColor.rgb*=rc*(1.-.5*uWet);`);
+    if(o.kind==='road')f=f.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
+      roughnessFactor=mix(roughnessFactor,mix(.10,.42,smoothstep(.10,.22,texture2D(map,vMapUv*.21).r)),uWet);`);
     if(o.snow)f=f.replace('#include <color_fragment>',`#include <color_fragment>
+      ${o.kind==='ground'?'diffuseColor.rgb*=uTint;':''}
       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.80,.86,.94),uSnow*${(+o.snow).toFixed(2)}*smoothstep(.38,.72,vSn+(diffuseColor.r-.3)*.35));`);
     if(o.cloth)f=f.replace('#include <emissivemap_fragment>',`
       float bk=pow(max(dot(normalize(-vViewPosition),uSunV),0.),3.);

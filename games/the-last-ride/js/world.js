@@ -1,7 +1,7 @@
 // The valley: road, terrain chunks, lake with planar reflection, peaks, sky.
 import * as THREE from 'three';
 import {lerp,clamp,smooth,noise,fbm,ridged,rng,mat,asphalt,rock,ripple,U} from './kit.js';
-import {rockGeo,rockMat,treeGeo,treeMat,blockGeo,blockMat,bunting} from './models.js';
+import {rockGeo,rockMat,treeGeos,treeMat,blockGeo,blockMat,bunting,houseGeo,houseMat,glowGeo,glowMat,lampGeo,bulbGeo,poleMat,arch} from './models.js';
 export const WL=0,L=96,N=8;
 export const roadX=s=>70*Math.sin(s*.0028)+24*Math.sin(s*.0094+1);
 export const roadDX=s=>.196*Math.cos(s*.0028)+.2256*Math.cos(s*.0094+1);
@@ -25,9 +25,11 @@ export class World{
   constructor(scene){
     this.scene=scene;this.chunks=[];
     const im=(g,m,n)=>{const o=new THREE.InstancedMesh(g,m,n);o.frustumCulled=false;o.castShadow=o.receiveShadow=true;scene.add(o);return o};
-    this.nr=30;this.nt=20;this.nb=24;
-    this.rocks=im(rockGeo,rockMat,N*this.nr);this.trees=im(treeGeo,treeMat,N*this.nt);this.blocks=im(blockGeo,blockMat,N*this.nb);
+    this.nr=30;this.nt=20;this.nb=24;this.nh=3;this.nl=3;
+    this.rocks=im(rockGeo,rockMat,N*this.nr);this.trees=im(treeGeos[0],treeMat,N*this.nt);this.blocks=im(blockGeo,blockMat,N*this.nb);
     this.trees.setColorAt(0,new THREE.Color());
+    this.houses=im(houseGeo,houseMat,N*this.nh);this.glows=im(glowGeo,glowMat,N*this.nh);this.lamps=im(lampGeo,poleMat,N*this.nl);this.bulbs=im(bulbGeo,glowMat,N*this.nl);this.glows.castShadow=this.bulbs.castShadow=false;
+    this.th={tree:0,hue:[.045,.125],sat:.9,house:.5};this.start=arch(0);this.finish=arch(1);scene.add(this.start,this.finish);this.start.visible=this.finish.visible=false;
     for(let i=0;i<N;i++){
       const t=new THREE.Mesh(blank(rows,cols),groundMat),r=new THREE.Mesh(blank(rows,15),roadMat);
       for(const m of[t,r]){m.receiveShadow=true;m.frustumCulled=false;scene.add(m)}
@@ -57,18 +59,24 @@ export class World{
       D.updateMatrix();this.rocks.setMatrixAt(c.i*this.nr+q,D.matrix)}
     const col=new THREE.Color();
     for(let q=0;q<this.nt;q++){const s=s0+R()*L,left=R()<.25,u=left?-(8.5+R()*7):10+R()*60,y=ground(u,s);
-      if(y<1.4||(!left&&shore(s)<30)||(left&&noise(s*.01,9)<.5))hide();else{D.position.set(roadX(s)+u,y-.15,-s);const z=.75+R()*.75;D.scale.set(z,z*(.9+R()*.4),z);D.rotation.set(0,R()*6,0)}
-      D.updateMatrix();this.trees.setMatrixAt(c.i*this.nt+q,D.matrix);this.trees.setColorAt(c.i*this.nt+q,col.setHSL(lerp(.045,.125,R()),.9,lerp(.32,.46,R())))}
+      if(y<1.4||(!left&&shore(s)<30)||(left&&noise(s*.01,9)<.5))hide();else{D.position.set(roadX(s)+u,y-.15,-s);const z=(this.th.tree===2?.9:.75)+R()*.75;D.scale.set(z,z*(.9+R()*.4),z);D.rotation.set(0,R()*6,0)}
+      D.updateMatrix();this.trees.setMatrixAt(c.i*this.nt+q,D.matrix);this.trees.setColorAt(c.i*this.nt+q,col.setHSL(lerp(...this.th.hue,R()),this.th.sat,lerp(.30,.46,R())))}
     D.rotation.set(0,0,0);
     for(let q=0;q<this.nb;q++){const s=s0+q*4;if(shore(s)>40)hide();else{D.position.set(roadX(s)+6.35,roadY(s)-.12,-s);D.scale.setScalar(1);D.rotation.y=-Math.atan(roadDX(s))}
       D.updateMatrix();this.blocks.setMatrixAt(c.i*this.nb+q,D.matrix)}
+    for(let q=0;q<this.nh;q++){const s=s0+R()*L,left=R()<.35,u=left?-(12+R()*3):13+R()*16,y=ground(u,s);
+      if(R()>this.th.house||y<2.5||(!left&&shore(s)<34)||Math.abs(ground(u+3,s)-ground(u-3,s))>2.2)hide();else{D.position.set(roadX(s)+u,y-.25,-s);const z=.85+R()*.35;D.scale.set(z,z,z);D.rotation.set(0,-Math.atan(roadDX(s))+(left?Math.PI/2:-Math.PI/2)+(R()-.5)*.3,0)}
+      D.updateMatrix();this.houses.setMatrixAt(c.i*this.nh+q,D.matrix);this.glows.setMatrixAt(c.i*this.nh+q,D.matrix)}
+    for(let q=0;q<this.nl;q++){const s=s0+q*32+8;D.scale.setScalar(1);D.position.set(roadX(s)-6.5,roadY(s)-.2,-s);D.rotation.set(0,-Math.atan(roadDX(s)),0);D.updateMatrix();this.lamps.setMatrixAt(c.i*this.nl+q,D.matrix);this.bulbs.setMatrixAt(c.i*this.nl+q,D.matrix)}
     D.rotation.set(0,0,0);
-    for(const o of[this.rocks,this.trees,this.blocks])o.instanceMatrix.needsUpdate=true;this.trees.instanceColor.needsUpdate=true}
+    for(const o of[this.rocks,this.trees,this.blocks,this.houses,this.glows,this.lamps,this.bulbs])o.instanceMatrix.needsUpdate=true;this.trees.instanceColor.needsUpdate=true}
+  theme(t){this.th={tree:t.tree||0,hue:t.hue||[.045,.125],sat:t.sat??.9,house:t.house??.5};this.trees.geometry=treeGeos[this.th.tree];this.water.visible=!t.dry;this.sand.visible=!!t.dry;for(const c of this.chunks)c.id=null}
+  gate(g,s){g.visible=s!=null;if(s!=null){g.position.set(roadX(s),roadY(s)-.1,-s);g.rotation.y=-Math.atan(roadDX(s))}}
   update(s,x,budget=1){
     const a=Math.floor((s-24)/L);
     for(let id=a;id<a+N&&budget>0;id++){const c=this.chunks[((id%N)+N)%N];if(c.id!==id){this.fill(c,id);budget--}}
     const g0=Math.ceil((s-4)/92);this.gates.forEach((g,i)=>{const k=g0+(((i-g0)%6)+6)%6,q=k*92;if(g.k!==k){g.k=k;g.position.set(roadX(q),roadY(q)-.2,-q);g.rotation.y=-Math.atan(roadDX(q))}});
-    this.back.position.set(x*.9,0,-s);this.dome.position.set(x,0,-s);this.water.position.set(x+700,WL,-s-500);U.uPz.value=-s}
+    this.back.position.set(x*.9,0,-s);this.dome.position.set(x,0,-s);this.water.position.set(x+700,WL,-s-500);this.sand.position.set(x+700,-4.3,-s-500);U.uPz.value=-s}
   peaks(){
     const R=rng(21),pk=[];for(let i=0;i<46;i++){const t=lerp(-2.1,2.1,(i+R()*.9)/46),r=lerp(600,830,R());pk.push([Math.sin(t)*r,-Math.cos(t)*r,lerp(70,205,R()**1.3),lerp(75,150,R())])}
     const A=300,B=34,g=blank(B,A+1),p=g.attributes.position.array,c=g.attributes.color.array,uv=g.attributes.uv.array;let k=0;
@@ -81,10 +89,10 @@ export class World{
     g.computeVertexNormals();
     this.back=new THREE.Mesh(g,mat({map:rock[0],nmap:rock[1],rough:.9,kind:'ground',ns:1.6,snow:.9}));this.back.frustumCulled=false;this.back.layers.enable(1);this.scene.add(this.back)}
   sky(){
-    this.su={uG:{value:0},uTex:U.uTex,uSun:{value:new THREE.Vector3(0,1,0)},uT:U.uTime,uStar:{value:0},uC:{value:Array.from({length:8},()=>new THREE.Vector3())}};
+    this.su={uG:{value:0},uTex:U.uTex,uSun:{value:new THREE.Vector3(0,1,0)},uT:U.uTime,uStar:{value:0},uCl:{value:0},uC:{value:Array.from({length:8},()=>new THREE.Vector3())}};
     this.dome=new THREE.Mesh(new THREE.SphereGeometry(2400,40,24),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms:this.su,
       vertexShader:'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-      fragmentShader:`varying vec3 d;uniform vec3 uC[8];uniform float uG,uTex,uT,uStar;uniform vec3 uSun;
+      fragmentShader:`varying vec3 d;uniform vec3 uC[8];uniform float uG,uTex,uT,uStar,uCl;uniform vec3 uSun;
       float h(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*43.);}
       float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
       float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.07+3.1;a*=.5;}return s;}
@@ -95,8 +103,8 @@ export class World{
         g+=uC[6]*(pow(m,14.)*.3+pow(m,120.)*1.5)+uC[7]*smoothstep(.9986,.9997,m);
         day+=uC[7]*.16*uStar*smoothstep(.9986,.9992,m);
         if(uStar>0.){vec2 sg=v.xz/(v.y+.35)*70.,si=floor(sg);float sh=h(si+7.);float st=step(.962,sh)*smoothstep(.34,.0,length(fract(sg)-.5-(vec2(h(si+3.),h(si+9.))-.5)*.5))*smoothstep(.02,.2,v.y);g+=vec3(.9,.95,1.1)*st*(.5+.5*sin(uT*2.+sh*900.))*uStar*1.3;day+=vec3(.9)*st*uStar;}
-        vec2 q=v.xz/(v.y+.22)*1.5+uT*.006;float c=smoothstep(.48,.86,fb(q*vec2(1.,2.2)))*smoothstep(.03,.2,v.y)*uTex;
-        day=mix(day,uC[0]*1.1+.12*(1.-uStar),c*.75);g=mix(g,mix(uC[2]*.95,uC[3]*1.4,pow(m,4.)),c*.7);
+        vec2 q=v.xz/(v.y+.22)*1.5+uT*.006;float c=smoothstep(.48-.34*uCl,.86-.18*uCl,fb(q*vec2(1.,2.2)))*smoothstep(.03,.2,v.y)*uTex;
+        day=mix(day,uC[0]*1.1+.12*(1.-uStar),c*.75);g=mix(g,mix(uC[2]*.95,uC[3]*1.4,pow(m,4.))*(1.-uCl*.55*fb(q*2.3+4.)),c*(.7+.25*uCl));
         gl_FragColor=vec4(mix(day,g,uG),1.);}`}));
     this.dome.renderOrder=-10;this.dome.frustumCulled=false;this.dome.layers.enable(1);this.scene.add(this.dome)}
   lake(){
@@ -116,7 +124,8 @@ export class World{
         float s=pow(max(dot(reflect(-V,normalize(vec3(a.x*.5,1.,a.y*.5))),uSun),0.),260.);
         c+=uC6*s*9.*uG*uR;
         gl_FragColor=vec4(c,1.);}`}));
-    this.water.frustumCulled=false;this.scene.add(this.water)}
+    this.water.frustumCulled=false;this.scene.add(this.water);
+    this.sand=new THREE.Mesh(new THREE.PlaneGeometry(2600,3200).rotateX(-Math.PI/2),mat({color:0xb5834e,vc:false,rough:.95}));this.sand.frustumCulled=false;this.sand.visible=false;this.scene.add(this.sand)}
   reflect(r,cam){
     const v=this.vc,f=new THREE.Vector3(0,0,-1).applyQuaternion(cam.quaternion),u=new THREE.Vector3(0,1,0).applyQuaternion(cam.quaternion);
     v.position.set(cam.position.x,2*WL-cam.position.y,cam.position.z);v.up.set(u.x,-u.y,u.z);

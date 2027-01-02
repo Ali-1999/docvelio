@@ -1,6 +1,7 @@
 // Everything modelled by hand from primitives: bike + rider, painted trucks, cars, rocks, trees, bunting, pickups.
 import * as THREE from 'three';
 import {mat,build,merge,limb,canvasTex,rock,rng,noise} from './kit.js';
+const FC0=[0xe3173e,0xffb300,0x0aa39a,0xf7f3e6,0xf0418a];
 const box=(x,y,z)=>new THREE.BoxGeometry(x,y,z),cyl=(a,b,h,n=18)=>new THREE.CylinderGeometry(a,b,h,n),sph=(r,a=24,b=16)=>new THREE.SphereGeometry(r,a,b),tor=(R,r,a=10,b=28,c)=>new THREE.TorusGeometry(R,r,a,b,c);
 const H=Math.PI/2,LOD=matchMedia('(pointer:coarse)').matches?1:2;
 
@@ -65,7 +66,20 @@ function lump(d,seed,amp){const g=new THREE.IcosahedronGeometry(1,d);const p=g.a
   g.computeVertexNormals();return g}
 export const rockGeo=merge([{g:lump(2,3,.38)}]);
 export const rockMat=mat({color:0x9a7d62,map:rock[0],nmap:rock[1],rough:.88,kind:'ground',sink:true,ns:1.3,snow:.95});
-export const treeGeo=merge([{g:cyl(.1,.17,2,7),c:0x5a4532,p:[0,1,0]},...[[0,3.1,.95,1.7],[.12,4.9,.8,1.8],[-.05,6.7,.5,1.7]].map(([x,y,r,h],i)=>({g:lump(LOD,i*9+1,.34),p:[x,y,0],s:[r,h,r]}))]);
+const poplar=merge([{g:cyl(.1,.17,2,7),c:0x5a4532,p:[0,1,0]},...[[0,3.1,.95,1.7],[.12,4.9,.8,1.8],[-.05,6.7,.5,1.7]].map(([x,y,r,h],i)=>({g:lump(LOD,i*9+1,.34),p:[x,y,0],s:[r,h,r]}))]);
+const pine=merge([{g:cyl(.14,.24,1.6,7),c:0x4a382a,p:[0,.8,0]},...[[1.9,2.3,1.75],[3.4,2.1,1.4],[4.8,1.9,1.0],[6.1,1.6,.62]].map(([y,h,r],i)=>({g:new THREE.ConeGeometry(r,h,LOD>1?14:9,2),p:[0,y+.2,0],r:[0,i,0]}))]);
+const palm=merge([...[0,1,2,3,4].map(i=>({g:cyl(.15-.012*i,.2-.014*i,1.25,8),c:i%2?0x7a5a3a:0x8a6844,p:[.05*i*i*.5,.6+i*1.15,0],r:[0,0,-.05*i]})),...Array.from({length:9},(_,i)=>{const a=i*.698,g=new THREE.ConeGeometry(.42,2.9,4,3);g.scale(1,1,.16);g.translate(0,1.45,0);const p=g.attributes.position;for(let k=0;k<p.count;k++){const t=p.getY(k)/2.9;p.setZ(k,p.getZ(k)-t*t*1.5)}g.computeVertexNormals();
+  return{g,p:[.42,5.85,0],q:new THREE.Quaternion().setFromEuler(new THREE.Euler(0,a,0)).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(-1.15,Math.PI,0)))}})]);
+export const treeGeos=[poplar,pine,palm];
+export const houseGeo=merge([{g:box(5,2.9,4.2),c:0xb08a62,p:[0,1.45,0]},{g:box(5.4,.24,4.6),c:0x6e5138,p:[0,3,0]},{g:box(3.1,2,3.2),c:0xc39b70,p:[-.7,4,.2]},{g:box(3.5,.2,3.6),c:0x6e5138,p:[-.7,5.05,.2]},
+  {g:box(1,1.9,.12),c:0x0e6a72,p:[.9,.98,2.1]},{g:box(1.25,2.15,.06),c:0xf2e6cc,p:[.9,1.07,2.09]},...[[-1.3,1.6,2.1,1.1],[-.7,4,1.8,1]].map(([x,y,z,w])=>({g:box(w+.28,1.2,.08),c:0xf2e6cc,p:[x,y,z]})),
+  {g:box(2.6,.1,1.7),c:0xb3122f,p:[1.2,2.5,2.9],r:[.16,0,0]},...[.05,2.35].map(x=>({g:cyl(.05,.05,2.3,6),c:0x5a4532,p:[x,1.15,3.6]})),...[0,1,2,3,4].map(i=>({g:box(.3,.24,.3),c:FC0[i%5],p:[-2.2+i*.95,3.25,2.05]}))]);
+export const houseMat=mat({rough:.9,sink:true,snow:.85});
+export const glowGeo=merge([[-1.3,1.6,2.15],[-.7,4,1.85]].map(([x,y,z])=>({g:box(1,.9,.06),p:[x,y,z]})));
+export const glowMat=mat({color:0x6b5236,glow:0xffb45a,gi:.25,sink:true});
+export const poleMat=mat({rough:.5,metal:.5,sink:true});
+export const lampGeo=merge([{g:cyl(.05,.08,5.2,8),c:0x2f3438,p:[0,2.6,0]},{g:cyl(.035,.035,1.5,6),c:0x2f3438,p:[.7,5.15,0],r:[0,0,1.45]},{g:cyl(.1,.24,.2,12),c:0x2f3438,p:[1.4,5.14,0]}]);
+export const bulbGeo=merge([{g:sph(.14,10,8),c:0xffffff,p:[1.4,5.0,0]}]);
 export const treeMat=mat({rough:.8,cloth:.45,sink:true,snow:.7});
 export const blockGeo=merge([{g:box(.5,.34,1.7),c:0x1c1c1e,p:[0,.17,0]},{g:box(.5,.34,1.7),c:0xf2eee2,p:[0,.51,0]}]);
 export const blockMat=mat({rough:.75,sink:true,snow:.9});
@@ -85,12 +99,13 @@ export function bunting(){
   return build(P,{c:clothM,p:poleM})}
 
 /* ---------- bike + rider (nose toward -z) ---------- */
-// bags: side boxes, rolls: bedding, high: raised front mudguard, bars: handlebar height
+// bags: side boxes, rolls: bedding, high: raised front mudguard, fair: sport fairing
 export const BIKES=[
- {n:'Lal Toofan',d:'Safar ki purani saathi. Har cheez barabar.',need:0,c:0xb3122f,c2:0xf2a81d,j:0x0e5a63,y:0xf2a81d,r2:0xa51d45,h:0xf5f1e6,h1:0xd3143a,sc:0xe8245a,bags:1,rolls:1,sp:1,st:1,bo:1},
- {n:'Neeli Cafe Racer',d:'Halki aur tez. Mor kaatna asaan.',need:80,c:0x124a9c,c2:0xf3efe4,j:0x3a2418,y:0xd9cdb4,r2:0x3a2418,h:0xe9e2d0,h1:0x124a9c,sc:0xf3efe4,bags:0,rolls:0,sp:1.05,st:1.35,bo:1},
- {n:'Khaki Scrambler',d:'Pathar aur mitti ki ustaad. Boost lamba chalta hai.',need:200,c:0x56653a,c2:0xe8722a,j:0x8a5a2c,y:0x6b6f4a,r2:0xe8722a,h:0x2b2f28,h1:0xe8722a,sc:0xe8722a,bags:0,rolls:1,high:1,sp:1,st:1.1,bo:1.5},
- {n:'Sunehri Dulhan',d:'Poori truck art. Sab se tez, sab se shandaar.',need:400,c:0xd99a1c,c2:0xd3143a,j:0x7d0d3a,y:0xd3143a,r2:0x0aa39a,h:0xf2b632,h1:0xd3143a,sc:0x0aa39a,bags:1,rolls:1,art:1,sp:1.12,st:1.15,bo:1.25}];
+ {n:'Lal Toofan',cost:0,c:0xb3122f,c2:0xf2a81d,j:0x0e5a63,y:0xf2a81d,r2:0xa51d45,h:0xf5f1e6,h1:0xd3143a,sc:0xe8245a,bags:1,rolls:1,sp:1,st:1,bo:1},
+ {n:'Neeli Cafe Racer',cost:250,c:0x124a9c,c2:0xf3efe4,j:0x3a2418,y:0xd9cdb4,r2:0x3a2418,h:0xe9e2d0,h1:0x124a9c,sc:0xf3efe4,bags:0,rolls:0,sp:1.05,st:1.3,bo:1},
+ {n:'Khaki Scrambler',cost:600,c:0x56653a,c2:0xe8722a,j:0x8a5a2c,y:0x6b6f4a,r2:0xe8722a,h:0x2b2f28,h1:0xe8722a,sc:0xe8722a,bags:0,rolls:1,high:1,sp:1.06,st:1.1,bo:1.5},
+ {n:'Sunehri Dulhan',cost:1200,c:0xd99a1c,c2:0xd3143a,j:0x7d0d3a,y:0xd3143a,r2:0x0aa39a,h:0xf2b632,h1:0xd3143a,sc:0x0aa39a,bags:1,rolls:1,art:1,sp:1.1,st:1.15,bo:1.25},
+ {n:'Kaala Shaheen',cost:2200,c:0x15171c,c2:0xd3143a,j:0x1c1f26,y:0xd3143a,r2:0x1c1f26,h:0x15171c,h1:0xd3143a,sc:0xd3143a,bags:0,rolls:0,fair:1,sp:1.18,st:1.35,bo:1.35}];
 export function bike(o=BIKES[0]){
   const B={bike:true},S={paint:mat({...B,rough:.16,metal:.25}),metal:mat({...B,rough:.24,metal:.95}),rubber:mat({...B,rough:.82}),
     cloth:mat({...B,rough:.9,map:rock[0],nmap:rock[1],kind:'ground',ns:.35}),leather:mat({...B,rough:.5,nmap:rock[1],ns:.3}),
@@ -122,6 +137,7 @@ export function bike(o=BIKES[0]){
   for(const x of[-.2,.2]){a('leather',tor(.132,.014,6,20),0x2b1a10,[x,1.08,.7],[0,H,0]);a('leather',tor(.107,.014,6,20),0x2b1a10,[x,1.28,.66],[0,H,0])}}
   else a('paint',sph(.17),o.c,[0,.99,.72],[.1,0,0],[1,.62,1.7]);
   a('paint',tor(o.high?.52:.43,.05,8,14,1.5).rotateZ(.75),o.high?o.c2:o.c,[0,.4,-.78],[0,-H,0],[1,1,1.5]);
+  if(o.fair){a('paint',sph(.27),o.c,[0,1.08,-.62],[.25,0,0],[1,1.05,1.35]);a('paint',sph(.272),o.c2,[0,1.08,-.62],[.25,0,0],[.25,1.06,1.37]);a('helmet',sph(.2),0x10202a,[0,1.3,-.6],[.5,0,0],[1,.9,1.1]);a('paint',sph(.3),o.c,[0,.66,-.35],[0,0,0],[.85,.9,1.35]);a('paint',sph(.15),o.c2,[0,1.1,.95],[.5,0,0],[.9,.4,1.6])}
   if(o.art)for(const x of[-1,1]){a('art',new THREE.PlaneGeometry(.3,.2),0,[x*.2,1.0,-.2],[0,x*H,0]);for(let i=0;i<7;i++)a('cloth',sph(.03,8,6),FC[i%7],[x*(.14+i*.035),1.2+Math.sin(i*.9)*.02,-.52])}
   a('cloth',new THREE.CapsuleGeometry(.2,.34,8,20),J,[0,1.32,.13],[-.2,0,0],[1.12,1,.84]);a('cloth',sph(.2),J,[0,1.56,.06],[0,0,0],[1.5,.66,.85]);
   a('cloth',box(.34,.05,.02),o.c2,[0,1.47,.265],[-.2,0,0]);a('cloth',cyl(.085,.1,.14),0xd3143a,[0,1.67,.0]);
@@ -132,6 +148,25 @@ export function bike(o=BIKES[0]){
   const s=new THREE.Mesh(sc,mat({color:o.sc,vc:false,rough:.9,double:true,cloth:true,bike:true,wave:2}));s.position.set(.05,1.68,.06);s.rotation.x=.12;s.castShadow=true;G.add(s);
   return G}
 
+/* ---------- gates, ramps, power-ups ---------- */
+export function arch(fin){
+  const tex=canvasTex(1024,192,(g,w,h)=>{g.fillStyle=fin?'#111318':'#b3122f';g.fillRect(0,0,w,h);if(fin){for(let y=0;y<2;y++)for(let i=0;i<32;i++)for(const o of[0,h-48])if((i+y)%2){g.fillStyle='#f5f1e6';g.fillRect(i*32,o+y*24,32,24)}}else{g.fillStyle='#ffc21a';g.fillRect(0,0,w,14);g.fillRect(0,h-14,w,14);for(let i=0;i<20;i++){g.fillStyle=['#ffc21a','#17a398','#f4f1de'][i%3];g.beginPath();g.moveTo(i*51.2,14);g.lineTo(i*51.2+51.2,14);g.lineTo(i*51.2+25.6,38);g.fill()}}
+    g.fillStyle=fin?'#ffc21a':'#fff3d6';g.font='400 86px Shrikhand,"Baloo 2",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(fin?'FINISH':'THE LAST RIDE',w/2,h/2+6)});
+  const P=[];for(const x of[-6.6,6.6]){P.push({m:'p',g:box(.7,7,.7),c:fin?0x17181c:0xb3122f,p:[x,3.5,0]},{m:'p',g:box(1.1,.5,1.1),c:0xffc21a,p:[x,.25,0]},{m:'p',g:box(.9,.3,.9),c:0xffc21a,p:[x,7.1,0]});for(let i=0;i<5;i++)P.push({m:'p',g:box(.74,.32,.74),c:i%2?0xf5f1e6:fin?0xf5f1e6:0x0aa39a,p:[x,1.5+i*1.1,0]})}
+  P.push({m:'t',g:new THREE.PlaneGeometry(13.2,2.3),p:[0,6.2,.3]},{m:'p',g:box(13.2,2.3,.4),c:0x222226,p:[0,6.2,.05]});
+  const sign=mat({map:tex,vc:false,rough:.5,glow:0xffffff,gi:.55});sign.emissiveMap=tex;return build(P,{p:mat({rough:.45,metal:.1}),t:sign})}
+const rampM=mat({rough:.6});
+export function ramp(){const s=new THREE.Shape();s.moveTo(-2.3,0);s.lineTo(2.3,0);s.lineTo(2.3,1.15);s.quadraticCurveTo(.6,.25,-2.3,0);
+  const g=new THREE.ExtrudeGeometry(s,{depth:2.5,bevelEnabled:false});g.translate(0,0,-1.25);const P=[{m:'r',g,c:0xe8a11c,r:[0,H,0]}];
+  for(let i=0;i<4;i++){const z=1.2-i*.95,y=[.17,.34,.58,.93][i];for(const q of[-1,1])P.push({m:'r',g:box(1.0,.05,.3),c:0xb3122f,p:[q*.36,y+.05,z],r:[.16+i*.09,q*.5,0]})}
+  const o=build(P,{r:rampM});o.userData={hw:1.25,hl:2.3};return o}
+function icon(c,draw){const t=canvasTex(160,160,(g)=>{g.fillStyle='#fff3d6';g.beginPath();g.arc(80,80,76,0,7);g.fill();g.fillStyle=c;g.beginPath();g.arc(80,80,64,0,7);g.fill();g.fillStyle=g.strokeStyle='#fff';g.lineJoin=g.lineCap='round';draw(g)});
+  const o=new THREE.Group(),s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true}));s.scale.setScalar(1.5);s.position.y=1.25;const r=build([{m:'g',g:tor(.75,.05,8,32),c:0xffd060}],{g:cupSet0});r.rotation.x=H;r.position.y=.12;o.add(s,r);o.userData.s=s;return o}
+const cupSet0=mat({rough:.3,metal:.6,glow:0xffa41c,gi:.8});
+export const powers={shield:()=>icon('#1f6fd6',g=>{g.beginPath();g.moveTo(80,32);g.quadraticCurveTo(100,46,118,46);g.quadraticCurveTo(118,104,80,128);g.quadraticCurveTo(42,104,42,46);g.quadraticCurveTo(60,46,80,32);g.fill()}),
+ magnet:()=>icon('#d3143a',g=>{g.lineWidth=22;g.lineCap='butt';g.beginPath();g.moveTo(54,44);g.lineTo(54,82);g.arc(80,82,26,Math.PI,0,true);g.lineTo(106,44);g.stroke();g.fillStyle='#17181b';g.fillRect(42,40,24,15);g.fillRect(94,40,24,15)}),
+ nitro:()=>icon('#ff7a1a',g=>{g.beginPath();g.moveTo(92,28);g.lineTo(50,90);g.lineTo(76,90);g.lineTo(66,132);g.lineTo(112,68);g.lineTo(84,68);g.fill()})};
+export function bubble(){const m=new THREE.Mesh(new THREE.SphereGeometry(1.35,28,18),new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uA:{value:1}},vertexShader:'varying float r;void main(){vec4 p=modelViewMatrix*vec4(position,1.);r=1.-abs(dot(normalize(normalMatrix*normal),normalize(-p.xyz)));gl_Position=projectionMatrix*p;}',fragmentShader:'varying float r;uniform float uA;void main(){gl_FragColor=vec4(vec3(.25,.65,1.4)*(pow(r,2.5)*1.1+.05)*uA,1.);}'}));m.scale.set(.8,1,1.15);return m}
 /* ---------- pickups ---------- */
 const cupSet={cup:mat({rough:.12,metal:.1,glow:0xffffff,gi:.12}),tea:mat({rough:.1,glow:0xc8661a,gi:.5}),art:mat({rough:.3,metal:.6})};
 export function chai(){
