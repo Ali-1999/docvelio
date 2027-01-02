@@ -1,0 +1,22 @@
+name: Build The Last Ride for Android (unsigned)
+# Lives on this branch only. The result goes to the apk-output branch and is signed elsewhere:
+# the signing key must never be in this public repository.
+on:
+  push:
+    branches: [android/the-last-ride]
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build
+        run: bash android-the-last-ride/build.sh "$GITHUB_WORKSPACE/games/the-last-ride" 2>&1 | tee /tmp/build.log
+      - name: Publish to the apk-output branch
+        if: always()
+        run: |
+          mkdir /tmp/o && cp /tmp/build.log /tmp/o/; for f in unsigned.apk unsigned.aab apksigner.jar; do cp android-the-last-ride/out/$f /tmp/o/ || true; done
+          cd /tmp/o && git init -q -b apk-output && git add . && git -c user.name=github-actions -c user.email=actions@github.com commit -qm "Unsigned build of $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" apk-output
