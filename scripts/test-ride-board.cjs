@@ -1,4 +1,4 @@
-/* Score validation, name filter and API rules for the 12 Shabd leaderboard. */
+/* Score validation, name filter and API rules for the The Last Ride leaderboard. */
 'use strict';
 const assert=require('node:assert'),path=require('node:path'),{pathToFileURL}=require('node:url');
 (async()=>{

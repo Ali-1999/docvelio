@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="ur-Latn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>12 Shabd: Karakoram Ride</title>
+<title>The Last Ride</title>
 <meta name="claude:search" content="A 3D motorbike game on a mountain highway beside a lake, in Roman Urdu. The world starts as a flat cartoon and the rider collects 12 graphics words, such as textures, reflection and motion blur, each of which upgrades the picture live until it looks like a film. Dodge painted trucks and rocks, collect chai for boost, and use Studio mode to switch each effect on or off. Endless runner, Three.js graphics demo.">
-<meta name="description" content="12 Shabd ek free 3D bike game hai. Cartoon duniya mein ride shuru karo, 12 shabd uthao aur har shabd ke sath graphics ko film jaisa hota dekho.">
-<link rel="canonical" href="https://docvelio.com/games/12-shabd/">
-<meta property="og:title" content="12 Shabd: Karakoram Ride"><meta property="og:description" content="Cartoon se cinema tak. Kitne shabd jama kar sakte ho?"><meta property="og:type" content="website"><meta property="og:url" content="https://docvelio.com/games/12-shabd/"><meta property="og:image" content="https://docvelio.com/games/12-shabd/cover.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#5c0a20">
+<meta name="description" content="The Last Ride ek free 3D bike game hai. Cartoon duniya mein ride shuru karo, 12 shabd uthao aur har shabd ke sath graphics ko film jaisa hota dekho.">
+<link rel="canonical" href="https://docvelio.com/games/the-last-ride/">
+<meta property="og:title" content="The Last Ride"><meta property="og:description" content="Cartoon se cinema tak. Kitne shabd jama kar sakte ho?"><meta property="og:type" content="website"><meta property="og:url" content="https://docvelio.com/games/the-last-ride/"><meta property="og:image" content="https://docvelio.com/games/the-last-ride/cover.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#5c0a20">
 <link rel="icon" href="icon.png">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <style>
@@ -27,12 +27,12 @@ h1,h2,p{margin:0}h1{font-weight:800;line-height:.95;text-shadow:0 3px 0 #0005,0 
 [data-mode=menu] #menu,[data-mode=play] #hud,[data-mode=dying] #hud,[data-mode=pause] #pz,[data-mode=over] #ov,[data-mode=studio] #st,[data-mode=garage] #gr,[data-mode=board] #bd{display:flex}
 #menu{flex-direction:column;justify-content:space-between;align-items:center;text-align:center;background:linear-gradient(#5c0a2099,#5c0a2000 34%,#5c0a2000 58%,#5c0a20d9)}
 #maps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#maps button{padding:6px 4px;font-size:15px;min-height:78px;background:#1c0a10d0;display:grid;gap:4px;justify-items:center;align-content:center}#maps i{width:34px;height:34px;border-radius:50%;border:2px solid #fff9}#maps button[aria-pressed=true]{background:var(--sun);color:#3a0712}#maps [aria-pressed=true] i{border-color:var(--red)}
-#menu h1{font-size:clamp(60px,19vw,104px);color:var(--sun);margin-top:26px}#menu h1+p{font-size:19px;font-weight:700;max-width:23em;text-shadow:0 1px 8px #000a}
+#menu h1{margin:4px auto 10px}#menu h1 img{display:block;margin:auto;width:auto;height:min(34vh,64vw,330px);filter:drop-shadow(0 6px 16px #2a061266)}#menu h1+p{font-size:19px;font-weight:700;max-width:23em;text-shadow:0 1px 8px #000a}
 .col{display:grid;gap:12px;width:min(100%,360px)}.col small{font-size:15px;text-shadow:0 1px 6px #000}
 </style></head><body data-mode="boot">
 <canvas id="c" aria-label="Game screen: pahari sarak par bike"></canvas>
 <div id="split" hidden><b>Pehle</b><b>Baad mein</b></div>
-<section class="lay" id="menu"><div><h1>12 Shabd</h1><p>Cartoon duniya mein ride shuru karo. 12 shabd uthao, game ko film bana do.</p></div>
+<section class="lay" id="menu"><div><h1><img src="logo.svg" alt="The Last Ride" width="1200" height="940"></h1><p>Cartoon duniya mein ride shuru karo. 12 shabd uthao, game ko film bana do.</p></div>
  <div class="col"><button class="go" id="play">Ride shuru karo</button><div id="maps" role="group" aria-label="Map chuno"></div><div class="row"><button id="garage">Garage</button><button id="studio">Studio</button></div><div class="row"><button class="gfx">Graphics: Auto</button><button id="top" hidden>Top riders</button></div><small id="mbest"></small></div></section>
 
 <style>
@@ -71,7 +71,7 @@ body::before,body::after{content:"";position:absolute;left:0;right:0;height:0;ba
 #bd{flex-direction:column;align-items:center;gap:12px;background:#5c0a20e8;pointer-events:auto;overflow:auto}#bd h1{color:var(--sun);font-size:42px}#bd>*{width:min(100%,440px)}#list{margin:0;padding:0;list-style:none;flex:1;font-weight:700;font-size:18px}#list li{display:flex;gap:12px;align-items:baseline;padding:9px 2px;border-bottom:1px solid #fff3}#list b{color:var(--sun);width:30px}#list span{flex:1;overflow-wrap:anywhere}#list small{font-size:15px}#list strong{font-weight:800}
 @media(min-width:760px){#chips{grid-template-columns:repeat(6,minmax(0,1fr))}#chips button{font-size:15px}#ov{flex-direction:row;gap:44px;text-align:left}#pc{max-height:78vh;max-width:40vw}#ov .col{text-align:left}}
 @media(max-height:480px){#maps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#maps button{padding:6px 4px;font-size:15px;min-height:78px;background:#1c0a10d0;display:grid;gap:4px;justify-items:center;align-content:center}#maps i{width:34px;height:34px;border-radius:50%;border:2px solid #fff9}#maps button[aria-pressed=true]{background:var(--sun);color:#3a0712}#maps [aria-pressed=true] i{border-color:var(--red)}
-#menu h1{font-size:54px;margin-top:0}.col{gap:7px}#menu .col{grid-template-columns:1fr 1fr;width:min(100%,640px)}#maps button{min-height:48px}#maps i{display:none}#menu small{grid-column:1/-1}#boost,#sp{scale:.85}#card h2{font-size:26px}}
+#menu h1{margin:0}#menu h1 img{height:38vh}.col{gap:7px}#menu .col{grid-template-columns:1fr 1fr;width:min(100%,640px)}#maps button{min-height:48px}#maps i{display:none}#menu small{grid-column:1/-1}#boost,#sp{scale:.85}#card h2{font-size:26px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}#toast.in{animation:none;opacity:1}}
 </style>
 <section class="lay" id="pz"><h1>Ruk gaye</h1><div class="col"><button class="go" id="resume">Ride jaari rakho</button><div class="row"><button id="cmp" aria-pressed="false">Pehle / Baad</button><button class="home">Menu</button></div><button class="gfx">Graphics: Auto</button></div></section>
