@@ -41,7 +41,7 @@ export class Pipeline{
       uSunP:{value:new THREE.Vector3()},uF:{value:new Array(12).fill(0)},uMB:{value:0},uT:U.uTime,uCy:{value:0},uHurt:{value:0},uFl:{value:0},uSp:{value:0},uC:{value:world.su.uC.value},uTh:{value:.4},uFog:{value:1},uHi:{value:new THREE.Vector3(1,1,1)},uWave:{value:-1}};this.u=sh;
     const mk=f=>new THREE.ShaderMaterial({uniforms:sh,vertexShader:quad,fragmentShader:common+f,depthTest:false,depthWrite:false});
     this.half=mk(`uniform float uF[12],uTh;uniform vec3 uSunP;
-      vec3 vp(vec2 u){return rel(u,texture2D(tD,u).x);}
+      vec3 vp(vec2 u){vec2 t=(floor(u*uRes+.25)+.5)/uRes;return rel(t,texture2D(tD,t).x);} // read at a pixel centre: half-size pixels fall between two
       void main(){float d=texture2D(tD,v).x,ao=1.,g=0.,j=ign(gl_FragCoord.xy);
         if(uF[3]>.01&&d<.99999){vec3 P=vp(v);float z=length(P);
           if(z<90.){vec3 n=normalize(cross(dFdx(P),dFdy(P)));float R=clamp(.75*uP[1][1]*.5/z,.004,.13),o=0.;
