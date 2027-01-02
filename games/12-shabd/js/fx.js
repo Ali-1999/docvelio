@@ -51,13 +51,15 @@ export class Pipeline{
       vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
       vec3 srgb(vec3 c){return mix(c*12.92,1.055*pow(max(c,1e-5),vec3(.41666))-.055,step(.0031308,c));}
       void main(){float d=texture2D(tD,v).x;vec3 P=rel(v,d);float z=length(P);vec3 dir=P/z;bool sky=d>.99999;
-        vec4 C=texture2D(tC,v);vec3 c=min(C.rgb,vec3(30.));
-        if(uMB>.001&&C.a>.5){vec4 q=uPP*vec4(P+uDel,1.);vec2 ve=(v-(q.xy/q.w*.5+.5))*uMB;ve*=min(1.,.055/(length(ve)+1e-5));
+        vec4 C=texture2D(tC,v);vec3 c=min(C.rgb,vec3(30.)),c0=c;float bl=0.;
+        if(uMB>.001&&C.a>.5){vec4 q=uPP*vec4(P+uDel,1.);vec2 ve=(v-(q.xy/q.w*.5+.5))*uMB;ve*=smoothstep(.10,.62,length((v-vec2(.5,.56))*vec2(1.,1.15)));ve*=min(1.,.036/(length(ve)+1e-5));bl=smoothstep(.0008,.005,length(ve));
           float W=1.,j=ign(gl_FragCoord.xy);for(int i=0;i<8;i++){vec4 s=texture2D(tC,v+ve*((float(i)+j)/8.-.5));c+=min(s.rgb,vec3(30.))*s.a;W+=s.a;}c/=W;}
+        {vec2 o=1./uRes;vec3 n=(min(texture2D(tC,v+vec2(o.x,0)).rgb,30.)+min(texture2D(tC,v-vec2(o.x,0)).rgb,30.)+min(texture2D(tC,v+vec2(0,o.y)).rgb,30.)+min(texture2D(tC,v-vec2(0,o.y)).rgb,30.))*.25;
+          c=max(c+clamp((c0-n)*.55,-c0*.22,c0*.22)*(1.-bl),0.);} // crisp edges where nothing is moving fast
         vec2 px=1.5/uRes;vec2 F=(texture2D(tF,v+px*vec2(1,.4)).xy+texture2D(tF,v+px*vec2(-.4,1)).xy+texture2D(tF,v+px*vec2(-1,-.4)).xy+texture2D(tF,v+px*vec2(.4,-1)).xy)*.25;
         if(!sky){c*=mix(1.,F.x,uF[3]);
           float G=uF[5],m=max(dot(dir,uSunD),0.),y=max(uCy+P.y,0.);
-          float a=1.-exp(-z*uFog*mix(.00045,.00060,G)-z*uFog*.0007*uF[9]*exp(-y*.02));
+          float a=1.-exp(-z*uFog*mix(.00045,.00060,G)-z*uFog*.00045*uF[9]*exp(-y*.02));
           vec3 fc=mix(uC[0],mix(uC[2]*vec3(.74,.87,.97),uC[3],pow(m,5.)),G);
           c=mix(c,fc,a*step(.5,C.a+.5*step(12.,z)));}
         c+=F.y*uF[9]*uC[6]*vec3(1.15,.97,.86)*.62;
