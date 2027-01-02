@@ -1,4 +1,4 @@
-/* Leaderboard for the 12 Shabd game. One Durable Object holds nickname + score only;
+/* Leaderboard for the The Last Ride game. One Durable Object holds nickname + score only;
  * IP addresses are used in memory for rate limiting and never stored. */
 const ORIGINS=new Set(['https://docvelio.com','https://www.docvelio.com','https://appassets.androidplatform.net']);
 const BAD=/fuck|shit|bitch|cunt|nigg|rape|porn|sex|dick|pussy|nazi|hitler|chut|lund|gand|gaand|madar|behen?ch|bhosd|randi|harami|kutt[aeiy]|https?|www|\.com/;

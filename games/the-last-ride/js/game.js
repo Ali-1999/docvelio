@@ -93,11 +93,12 @@ function over(){G.mode='over';G.cmp=false;pipe.hurt=0;pipe.wave=-1;bike.visible=
   store.set('bank',G.bank);const nu=BIKES.findIndex(b=>b.need>G.bank0&&b.need<=G.bank);$('ou').hidden=nu<0;if(nu>0)$('ou').textContent='Nayi bike khul gayi: '+BIKES[nu].n;
   $('send').hidden=!net.ok||G.secs<5;$('rank').textContent='';$('ol').textContent=`${G.max}/12 shabd, ${(G.dist/1000).toFixed(1)} km, ${G.near} baal baal bache`;
   poster();ui();$('again').focus()}
-function shareText(){return`12 Shabd: maine ${G.max}/12 shabd jama kiye, score ${Math.round(G.score).toLocaleString('en')}. Aaj ki sarak sab ke liye same hai. Tum kar ke dikhao! https://docvelio.com/games/12-shabd/`}
+function shareText(){return`The Last Ride: maine ${G.max}/12 shabd jama kiye, score ${Math.round(G.score).toLocaleString('en')}. Aaj ki sarak sab ke liye same hai. Tum kar ke dikhao! https://docvelio.com/games/the-last-ride/`}
 $('copy').onclick=async()=>{if(window.App12){App12.share(shareText());return}if(phone&&navigator.share&&!window.claude){try{await navigator.share({text:shareText()})}catch(e){}return}try{await navigator.clipboard.writeText(shareText());$('copy').textContent='Copy ho gaya'}catch(e){$('copy').textContent='Copy nahi hua'}setTimeout(()=>$('copy').textContent='Challenge bhejo',1600)};
 let dl=null;
 if(window.App12)$('save').hidden=!App12.canSave();else if(window.claude?.use)window.claude.use('downloads').then(d=>{dl=d;$('save').hidden=!d}).catch(()=>{});else $('save').hidden=false;
-$('save').onclick=()=>window.App12?App12.save($('pc').toDataURL('image/jpeg',.9).split(',')[1]):$('pc').toBlob(async b=>{try{if(dl)await dl.save({filename:'12-shabd.jpg',data:b});else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='12-shabd.jpg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}}catch(e){toast('Save nahi hua')}},'image/jpeg',.9);
+$('save').onclick=()=>window.App12?App12.save($('pc').toDataURL('image/jpeg',.9).split(',')[1]):$('pc').toBlob(async b=>{try{if(dl)await dl.save({filename:'the-last-ride.jpg',data:b});else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='the-last-ride.jpg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}}catch(e){toast('Save nahi hua')}},'image/jpeg',.9);
+const logo=new Image();logo.src='logo.svg';
 function poster(){ // left cartoon / right cinema frame of the moment the ride ended
   R.setRenderTarget(null);pipe.draw(ZERO,0,.5);pipe.draw(ONE,.5,1);
   const p=$('pc'),g=p.getContext('2d'),W=p.width,Hh=p.height,k=Math.max(W/cv.width,Hh/cv.height),w=cv.width*k,h=cv.height*k;
@@ -105,7 +106,7 @@ function poster(){ // left cartoon / right cinema frame of the moment the ride e
   const a=g.createLinearGradient(0,Hh*.66,0,Hh);a.addColorStop(0,'#2a061200');a.addColorStop(.6,'#2a0612ee');g.fillStyle=a;g.fillRect(0,Hh*.6,W,Hh*.4);
   const f=(s)=>`800 ${s}px "Baloo 2",sans-serif`;g.textBaseline='alphabetic';g.font=f(40);g.textAlign='left';
   const tag=(t,x,c)=>{g.fillStyle=c;const q=g.measureText(t).width+44;g.beginPath();g.roundRect(x-q/2,34,q,64,32);g.fill();g.fillStyle='#fff';g.textAlign='center';g.fillText(t,x,80)};tag('PEHLE',W*.25,'#0e5a63');tag('BAAD MEIN',W*.75,'#d3143a');
-  g.textAlign='left';g.fillStyle='#ffc21a';g.font=f(150);g.fillText(Math.round(G.score).toLocaleString('en'),50,Hh-110);g.fillStyle='#fff';g.font=f(46);g.fillText(`12 Shabd   |   ${G.max}/12 unlock`,54,Hh-46)}
+  g.textAlign='left';g.fillStyle='#ffc21a';g.font=f(128);g.fillText(Math.round(G.score).toLocaleString('en'),46,Hh-104);g.fillStyle='#fff';g.font=f(46);g.fillText(`${G.max}/12 shabd unlock`,50,Hh-44);if(logo.complete&&logo.naturalWidth)g.drawImage(logo,W-350,Hh-282,320,251)}
 
 /* maps + garage */
 const SHOW=[1,1,1,1,1,0,1,.4,0,0,0,1];

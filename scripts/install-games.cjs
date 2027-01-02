@@ -12,4 +12,7 @@ for(const g of fs.readdirSync(src)){
  for(const [,u] of h.matchAll(/(?:src|href)="(?!https?:|#)([^"]+)"/g))assert(fs.existsSync(path.join(dir,u)),'Missing '+u+' on '+g);
  const ids=[...h.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,'Duplicate id on '+g);
 }
+// The game was first live as /games/12-shabd/: links people already shared must keep working.
+const redirects=path.join(root,'public','_redirects'),rule='/games/12-shabd/* /games/the-last-ride/:splat 301\n',now=fs.existsSync(redirects)?fs.readFileSync(redirects,'utf8'):'';
+if(!now.includes(rule))fs.writeFileSync(redirects,now+rule);
 console.log('Games installed at /games/: '+fs.readdirSync(src).join(', ')+'.');
